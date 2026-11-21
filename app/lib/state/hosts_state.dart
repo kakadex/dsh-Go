@@ -339,7 +339,9 @@ class ActiveHostController extends Notifier<HostRef> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final restored = HostRef.decode(prefs.getString(prefsKey));
-      final autoConnect = prefs.getBool(RemoteAutoConnectController.prefsKey) ?? true;
+      // Privacy-first default: never auto-connect to a previously used remote
+      // host; start on 本机 until the person explicitly chooses a host.
+      final autoConnect = prefs.getBool(RemoteAutoConnectController.prefsKey) ?? false;
       if (!_touched && owner.mounted && autoConnect) state = restored;
     } catch (_) {
       // No preferences backend (tests): stay on 本机.
