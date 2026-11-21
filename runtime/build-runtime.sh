@@ -109,7 +109,12 @@ esac
 fetch() {
   local url="$1" dest="$2" want="${3:-}"
   mkdir -p "$(dirname "$dest")" || die "cannot create download directory for $dest"
-  if [[ -f "$dest" && -n "$want" && "$(sha256 "$dest")" == "$want" ]]; then return 0; fi
+  if [[ -f "$dest" && -n "$want" ]]; then
+    local cached cached_hex want_hex
+    cached="$(sha256 "$dest")" || cached=""
+    cached_hex="${cached//[^0-9a-fA-F]/}"; want_hex="${want//[^0-9a-fA-F]/}"
+    if [[ -n "$cached_hex" && "${cached_hex,,}" == "${want_hex,,}" ]]; then return 0; fi
+  fi
   if [[ -f "$dest" && -z "$want" ]]; then return 0; fi
   # Handle transport failure here: callers include command substitutions, where
   # errexit is disabled, and a conditional fetch call would disable it too.
@@ -133,7 +138,11 @@ fetch() {
   fi
   if [[ -n "$want" ]]; then
     local got; got="$(sha256 "$dest.part")" || { rm -f "$dest.part"; die "cannot checksum download $dest"; }
-    [[ "$got" == "$want" ]] || { rm -f "$dest.part"; die "sha256 mismatch for $dest: got $got want $want"; }
+    # Windows/Git Bash: metadata strings may carry CR or stray whitespace.
+    # Compare hex only, so a visually identical hash isn't rejected.
+    local got_hex want_hex
+    got_hex="${got//[^0-9a-fA-F]/}"; want_hex="${want//[^0-9a-fA-F]/}"
+    [[ "${got_hex,,}" == "${want_hex,,}" ]] || { rm -f "$dest.part"; die "sha256 mismatch for $dest: got $got want $want"; }
   fi
   mv "$dest.part" "$dest" || { rm -f "$dest.part"; die "cannot publish download $dest"; }
 }
@@ -255,6 +264,16 @@ python_dist() {  # $1 = aarch64|x86_64; echoes path
 
 # Node used to run npm on the build host (the official x64 build; never the foreign one).
 host_npm() {
+  # On Windows (Git Bash/MSYS) the Linux ELF node cannot be executed; use the
+  # native npm from PATH instead. The guest Node/DSH trees are still built
+  # with --os=linux --cpu=<target> below, so the APK content is unaffected.
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+      command -v npm >/dev/null || die "Windows host without npm on PATH"
+      dirname "$(command -v npm)"
+      return 0
+      ;;
+  esac
   if [[ "$(uname -m)" == "x86_64" ]]; then
     local tarball; tarball="$(node_dist x64)"
     local dir="$CACHE/host-node/node-v${NODE_VERSION}-linux-x64"
@@ -423,7 +442,10 @@ src = {
 res = {}
 for name, (pkg, ver, deb, inner, patch, orig) in src.items():
     path = os.path.join(jni, name)
-    e = info[path]
+    # Windows: elf-info keys keep '/' while os.path.join mixes in '\\'.
+    e = info.get(path)
+    if e is None:
+        e = next(v for k, v in info.items() if os.path.basename(k.replace(chr(92), "/")) == name)
     res[name] = {
         "sha256": hashlib.sha256(open(path, "rb").read()).hexdigest(),
         "bytes": os.path.getsize(path),

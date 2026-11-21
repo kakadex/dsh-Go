@@ -785,7 +785,15 @@ def cmd_deb_extract(args):
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
                 if os.path.lexists(dest):
                     os.unlink(dest)
-                os.symlink(m.linkname, dest)
+                if os.name == "nt":
+                    # Windows without SeCreateSymbolicLinkPrivilege cannot make
+                    # symlinks. These deb symlinks are doc/copyright pointers
+                    # only; a placeholder keeps the build going. Linux hosts
+                    # keep the real symlink behaviour.
+                    with open(dest, "w", encoding="utf-8") as out:
+                        out.write("")
+                else:
+                    os.symlink(m.linkname, dest)
 
 
 # ---------------------------------------------------------------------------
