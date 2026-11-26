@@ -141,9 +141,6 @@ bool isSPresetBootstrap(String source) {
       // Escaped or generated loaders have not been identified by this fixed
       // source identity. Leave them visible for the user's runtime choice.
       if (literal.contains(r'\')) return false;
-      if (literal == 'https://starowo.github.io/regex_bind/inject.js') {
-        literal = 'https://jnai2d9kgnbs6xzx5c.com/regex_bind/inject.js';
-      }
       canonical.write('"$literal"');
       i = end + 1;
       continue;

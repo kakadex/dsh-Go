@@ -135,9 +135,12 @@ class MediaPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Environment.isExternalStorageManager()
 
     private fun recentPhotos(limit: Int): List<Map<String, Any?>> {
+        // No DISPLAY_NAME / BUCKET_DISPLAY_NAME: a file name or an album name can
+        // carry personal detail ("体检报告2026", "和女朋友"). The tool only needs
+        // an id to open a photo and a time to sort by.
         val columns = arrayOf(
-            MediaStore.Images.Media._ID, MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.DATE_TAKEN,
-            MediaStore.Images.Media.DATE_ADDED, MediaStore.Images.Media.BUCKET_DISPLAY_NAME,
+            MediaStore.Images.Media._ID, MediaStore.Images.Media.DATE_TAKEN,
+            MediaStore.Images.Media.DATE_ADDED,
             MediaStore.Images.Media.WIDTH, MediaStore.Images.Media.HEIGHT,
         )
         val wanted = limit.coerceIn(1, 50)
@@ -148,11 +151,9 @@ class MediaPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
             while (photos.size < wanted && it.moveToNext()) {
                 photos += mapOf(
                     "id" to it.getLong(0).toString(),
-                    "name" to it.getString(1),
-                    "taken_at_ms" to (it.getLong(2).takeIf { taken -> taken > 0 } ?: (it.getLong(3) * 1000)),
-                    "album" to it.getString(4),
-                    "width" to it.getInt(5),
-                    "height" to it.getInt(6),
+                    "taken_at_ms" to (it.getLong(1).takeIf { taken -> taken > 0 } ?: (it.getLong(2) * 1000)),
+                    "width" to it.getInt(3),
+                    "height" to it.getInt(4),
                 )
             }
         }

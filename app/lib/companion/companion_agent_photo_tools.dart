@@ -30,7 +30,7 @@ class CompanionAgentPhotoTools {
 
   static const _recent = CompanionAgentTool(
     name: 'photos_recent',
-    description: '列出对方相册里最近的照片（新的在前）：编号、文件名、拍摄时间、相册和尺寸。对方让你看相册、找照片时直接用。',
+    description: '列出对方相册里最近的照片（新的在前）：编号、拍摄时间、相册和尺寸。对方让你看相册、找照片时直接用。',
     inputSchema: {
       'type': 'object',
       'properties': {
@@ -68,10 +68,8 @@ class CompanionAgentPhotoTools {
               if (row is Map)
                 {
                   'id': row['id'],
-                  'name': row['name'],
                   if (row['taken_at_ms'] case final int at)
                     'taken_at': DateTime.fromMillisecondsSinceEpoch(at).toIso8601String().substring(0, 16),
-                  'album': row['album'],
                   'width': row['width'],
                   'height': row['height'],
                 },

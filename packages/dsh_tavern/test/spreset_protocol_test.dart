@@ -89,7 +89,9 @@ void main() {
     final source = File('test/fixtures/spreset/bootstrap.js').readAsStringSync();
     expect(isSPresetBootstrap(source), isTrue);
     expect(isSPresetBootstrap(source.replaceAll("'", '"').replaceAll('\n', '\r\n')), isTrue);
-    expect(isSPresetBootstrap(source.replaceAll('jnai2d9kgnbs6xzx5c.com', 'starowo.github.io')), isTrue);
+    // The stranger loader host is not treated as an alias of the public source:
+    // identity is the literal string that the fixture actually carries.
+    expect(isSPresetBootstrap(source.replaceAll('jnai2d9kgnbs6xzx5c.com', 'starowo.github.io')), isFalse);
     expect(isSPresetBootstrap(source.replaceAll('jnai2d9kgnbs6xzx5c.com', 'unrelated.example')), isFalse);
     expect(isSPresetBootstrap('const url="https://jnai2d9kgnbs6xzx5c.com/regex_bind/inject.js";'), isFalse);
     expect(isSPresetBootstrap('const cited = ${jsonEncode(source)};'), isFalse);
