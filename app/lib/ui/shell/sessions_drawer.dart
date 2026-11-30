@@ -8,9 +8,9 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
@@ -1000,10 +1000,8 @@ class IdentityBar extends ConsumerWidget {
     final colors = DshColors.of(context);
     final host = ref.watch(activeHostProvider);
     final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
-    final view = watchHostStatus(ref, host);
-    final link = host.kind == HostKind.relay ? ref.watch(hostLinkStatusProvider(host)).value : null;
-    final path = link?.isConnected == true ? link?.network?.path ?? link?.path : null;
-    final statusLabel = path == null ? view.label : path.label;
+    final view = watchHostStatus(ref, host, showRelayPath: true);
+    final statusLabel = view.label;
     final tint = hostKindTint(host.kind);
     return Padding(
       // Same 10 / 20 grid as the rows above: the highlight's edge at 10, the
@@ -1139,7 +1137,7 @@ class _RoundButton extends StatelessWidget {
     if (hold != null) {
       button = GestureDetector(
         onLongPress: () {
-          unawaited(HapticFeedback.mediumImpact());
+          Feel.press();
           hold();
         },
         child: button,

@@ -1089,6 +1089,10 @@
   "backgroundProtectionUnavailable": "保护暂不可用，请返回 App 重试；长任务可保持前台或使用远程主机。",
   "backgroundProtectionCleanup": "正在结束上一次后台保护，尚未完成释放。",
   "backgroundProtectionUpdateFailed": "未能更新后台保护，请查看当前状态后重试。",
+  "remoteBackgroundProtectionTitle": "远程连接保活",
+  "remoteBackgroundAudioHint": "退到后台时播放静音音频，可能增加耗电；系统仍可能暂停连接。",
+  "remoteBackgroundLocationHint": "仅使用大致位置，需后台授权；不保存或发送坐标，可能增加耗电。",
+  "remoteBackgroundLocationPermission": "请授予后台位置权限，再开启此选项。",
   "botsFolderGone": "这个文件夹已经不在了",
   "botsFolderReadFailed": "没能读取这个文件夹",
   "botsFolderOpenFailed": "打不开这个文件夹",
@@ -2291,6 +2295,14 @@
   "diagnosticsForAiFailed": "写不进去：本机运行时还没装好",
   "chatBackgroundTaskNotice": "后台任务通知",
   "chatBackgroundTaskMessage": "后台任务消息",
+  "chatHeaderJobs": "{count} 个后台任务",
+  "@chatHeaderJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chatDeclineQuestion": "不回答",
   "chatChats": "对话列表",
   "chatViewChatDetails": "查看对话详情",
@@ -3210,6 +3222,22 @@
   "companionLogYou": "你",
   "companionLogOpenChat": "在主对话里看",
   "companionLogOlder": "加载更早的记录",
+  "companionLogSteps": "{count} 步",
+  "@companionLogSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionLogFilterAll": "全部",
+  "companionLogFilterMedia": "图片和文件",
+  "companionLogFilterScreen": "她看屏说的",
+  "companionLogSearch": "搜索聊天记录",
+  "companionLogNoMatch": "没有找到相关的记录。",
+  "companionLogScreenTag": "看屏",
+  "companionLogExpand": "展开聊天记录",
+  "companionLogCollapse": "回到小屋",
   "companionMenuHistory": "查看聊天记录",
   "companionMenuRestart": "清空对话",
   "companionMenuRestartHint": "开始一段新对话",
@@ -6121,6 +6149,18 @@
   },
   "featuresPermissionResetHint": "新对话的默认权限已失效",
   "featuresPermissionResetDefault": "恢复默认",
+  "feelSection": "声音与触感",
+  "feelHaptics": "触感反馈",
+  "feelHapticsHint": "点按和切换时轻震；完成、等你确认、提问、出错各有自己的节奏",
+  "feelStreamHaptics": "回复输出时轻震",
+  "feelStreamHapticsHint": "回复出来时跟着轻震：文字很轻，新段落稍重，代码更脆，工具开始和返回各一下",
+  "feelSounds": "界面音效",
+  "feelSoundsHint": "发送、回复完成或停下、等你确认、提问、出错、拨开关、长按、语音开关和切换模式时的提示音；手机静音时不响",
+  "feelLaunchSound": "启动音",
+  "feelLaunchSoundHint": "打开 App 时，启动画面配一段短音",
+  "searchKwFeelHaptics": "震动,振动,触感,触觉,马达,线性马达,haptic",
+  "searchKwFeelSounds": "声音,音效,提示音,完成提示,静音,sound",
+  "searchKwFeelLaunchSound": "启动音,开机音,启动音效,启动动画,开屏,launch sound",
   "fileImageName": "图片",
   "fileSharedText": "分享的文字.txt",
   "fileChatFallback": "对话",
@@ -6304,6 +6344,7 @@
   "hubSessionPlanHint": "AI 先出方案，不改文件",
   "hubSessionTodos": "待办",
   "hubSessionNotStarted": "未开始",
+  "hubSessionTokenSpeed": "tokens/秒",
   "hubSessionTurnUsage": "每轮用量",
   "hubSessionNoSubagents": "没有派出子代理",
   "hubSessionDelegations": "派活记录",
@@ -6313,6 +6354,8 @@
   "hubTabProgress": "进度",
   "hubTabContext": "上下文",
   "hubTabSubagents": "子代理",
+  "hubTabJobs": "后台",
+  "hubSessionJobs": "后台任务",
   "hubPlugins": "插件",
   "hubSettingsFullAccessTitle": "开启完全权限？",
   "hubSettingsFullAccessBody": "AI 执行命令、改动文件前不再问你。",
@@ -6775,6 +6818,8 @@
   "launchBackdropEdge": "取自图片",
   "launchBackdropWhite": "白色",
   "launchBackdropBlack": "黑色",
+  "launchSound": "播放声音",
+  "launchSoundHint": "视频自带的声音，手机静音或振动时不响",
   "launchReplace": "更换图片或视频",
   "launchPreview": "预览",
   "launchFooter": "图片、动图 8 MB 以内，视频 30 MB 以内。冷启动时完整播放一遍，轻点可跳过",
@@ -6807,7 +6852,7 @@
   "iconShortcutSettings": "去设置",
   "iconShortcutUnsupported": "这个桌面不支持添加快捷方式",
   "iconShortcutFailed": "没能添加，稍后再试",
-  "searchKwLaunchScreen": "开屏,启动动画,闪屏,开机画面,欢迎画面",
+  "searchKwLaunchScreen": "开屏,启动动画,闪屏,开机画面,欢迎画面,启动声音,开屏视频",
   "searchKwIconShortcut": "快捷方式,自定义图标,桌面图片,换图标",
   "linuxTitle": "Linux 环境",
   "linuxSubtitle": "在手机里运行 gh、Python、git 等命令行工具",
@@ -7000,6 +7045,10 @@
   "localEnvChooseUseTitle": "想怎么用 dsh-Go？",
   "localEnvTavernTitle": "和角色聊天",
   "localEnvTavernDetail": "接回 DeepSeek 的对话也在这里 · 不用安装",
+  "marketDisclaimerTitle": "插件市场风险提示与免责声明",
+  "marketDisclaimerBody": "第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 DSH Go 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 DSH Go 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 DSH Go 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。",
+  "marketDisclaimerLeave": "暂不进入",
+  "marketDisclaimerAccept": "我已阅读，进入市场",
   "marketSectionOfficial": "官方",
   "marketSectionAdapted": "适配 DSH Go",
   "marketSectionAll": "全部",
@@ -8901,6 +8950,21 @@
   "pluginsSettingsReadFailed": "没能读取这台主机的设置",
   "pluginsSettingUnavailable": "这台主机没有这项设置",
   "pluginsSettingsReadOnly": "这台主机的设置是只读的",
+  "pluginsImportLocal": "从本地导入",
+  "pluginsImportLocalConfirm": "包名：{name} · 版本：{version}\n\n插件代码会在这台手机的本机引擎中运行。\n\n请只安装你信任的软件包。",
+  "@pluginsImportLocalConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsImportLocalInvalid": "请选择用 npm pack 打包的 .tgz DSH 插件。",
+  "pluginsImportLocalTooLarge": "软件包过大：压缩包不能超过 32 MB，解压后不能超过 128 MB。",
+  "pluginsImportLocalReadFailed": "没能读取或保存软件包，请重新选择文件。",
   "pluginsImportLocalOnly": "只能导入到本机",
   "pluginsReplaceSkill": "替换同名技能",
   "pluginsReplaceContent": "替换现有内容",
@@ -10061,6 +10125,146 @@
       }
     }
   },
+  "pullRequestRowTitle": "PR",
+  "pullRequestDraft": "草稿",
+  "pullRequestMerged": "已合并",
+  "pullRequestClosed": "已关闭",
+  "pullRequestOpen": "开着",
+  "pullRequestChecksShort": "CI {passed}/{total}",
+  "@pullRequestChecksShort": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestConflicts": "有冲突",
+  "pullRequestChangesRequested": "要求修改",
+  "pullRequestApproved": "已批准",
+  "pullRequestReviewRequired": "待审",
+  "pullRequestSignInValue": "登录后可看",
+  "pullRequestNoAccessValue": "看不到仓库",
+  "pullRequestRateLimitedValue": "GitHub 限流",
+  "pullRequestCiFailing": "有检查失败",
+  "pullRequestCiRunning": "检查进行中",
+  "pullRequestCiPassing": "检查全部通过",
+  "pullRequestCiCancelled": "有检查被取消",
+  "pullRequestChecks": "检查",
+  "pullRequestChecksFailed": "{count} 项失败",
+  "@pullRequestChecksFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestChecksRunning": "{count} 项进行中",
+  "@pullRequestChecksRunning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestChecksPassed": "{count} 项通过",
+  "@pullRequestChecksPassed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestChecksCancelled": "{count} 项取消",
+  "@pullRequestChecksCancelled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestChecksSkipped": "{count} 项跳过",
+  "@pullRequestChecksSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestChecksNone": "这个提交没有检查",
+  "pullRequestChecksTruncated": "只列出了前 100 项",
+  "pullRequestChecksShowRest": "其余 {count} 项",
+  "@pullRequestChecksShowRest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestChecksHideRest": "收起",
+  "pullRequestReview": "评审",
+  "pullRequestReviewNone": "还没有人评审",
+  "pullRequestReviewWaiting": "等待评审",
+  "pullRequestMerge": "能否合并",
+  "pullRequestMergeReady": "可以合并",
+  "pullRequestMergeConflicts": "有冲突，要先解决",
+  "pullRequestMergeBlocked": "被分支保护拦着",
+  "pullRequestMergeBehind": "落后于 {base}",
+  "@pullRequestMergeBehind": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "pullRequestMergeUnknown": "GitHub 还在计算",
+  "pullRequestOpenOnGitHub": "在 GitHub 打开",
+  "pullRequestOpenFailed": "没能打开浏览器",
+  "pullRequestRefresh": "刷新",
+  "pullRequestStale": "暂时连不上 GitHub，下面是上次查到的。",
+  "pullRequestRateLimited": "没登录时 GitHub 对同一网络每小时只给 60 次请求，{time} 后恢复。登录后每小时 5000 次。",
+  "@pullRequestRateLimited": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pullRequestSignInNeeded": "{repo} 可能是私有仓库，登录 GitHub 后才能看到它的 PR 和检查。",
+  "@pullRequestSignInNeeded": {
+    "placeholders": {
+      "repo": {
+        "type": "String"
+      }
+    }
+  },
+  "pullRequestNoAccess": "GitHub 账号 @{login} 看不到 {repo}。组织的仓库可能要先在 GitHub 上批准这个应用，或者换一个有权限的账号。",
+  "@pullRequestNoAccess": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      },
+      "repo": {
+        "type": "String"
+      }
+    }
+  },
+  "pullRequestSignIn": "登录 GitHub",
+  "pullRequestSwitchAccount": "换个账号",
+  "pullRequestSignedIn": "用 GitHub 账号 @{login} 查询",
+  "@pullRequestSignedIn": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "pullRequestAnonymous": "没登录 GitHub：只能看公开仓库，GitHub 对同一网络每小时只给 60 次请求",
+  "pullRequestSignOut": "退出",
+  "pullRequestSignInTitle": "登录 GitHub 查看 PR",
+  "pullRequestSignInLead": "登录后能看私有仓库的 PR 和 CI。GitHub 的 repo 权限也包括写入，App 只用它读 PR、检查和评审；令牌只存在这台设备上，只发给 api.github.com。不用了可以在 GitHub 的「Settings › Applications」里撤销。",
   "readListUpdating": "更新中 · 上次结果",
   "readListOffline": "离线 · 上次结果",
   "readListFailed": "未更新 · 上次结果",
@@ -11706,6 +11910,15 @@
   "shellEngineLogs": "引擎日志",
   "shellWelcomeMessage": "把 DeepSeek 智能体\n装进口袋",
   "shellGetStarted": "开始",
+  "shellUsagePrivacyNotice": "使用与隐私说明",
+  "shellUsageTermsTitle": "开源许可与使用",
+  "shellUsageTermsBody": "DSH Go 是基于 DeepSeek Harness 的非官方应用，项目源码按 AGPL-3.0 许可发布。你选择的模型、远程主机及插件适用各自的条款。",
+  "shellUsageDisclaimerTitle": "风险提示与免责声明",
+  "shellUsageDisclaimerBody": "AI 的回答和操作可能出错。运行命令、改文件或操控手机前，请核对重要操作，只授予必要权限。在法律允许的范围内，软件按现状提供，不影响你依法享有的权利。",
+  "shellUsagePrivacyTitle": "隐私说明",
+  "shellUsagePrivacyBody": "本机运行不代表模型离线。使用云模型、远程主机或第三方插件时，相关数据可能由你所选的服务处理。开启读屏等功能后，相关内容也可能交给你使用的模型处理。",
+  "shellUsagePrivacyStats": "DSH Go 的匿名使用统计默认开启，不包含对话、文件或账号信息。你可以在「设置 › 隐私与分享」调整统计开关。",
+  "shellUsagePrivacyAndroid": "关闭匿名使用统计后，Android 仍会上报基础日活。文字识别与扫码配对使用 Google ML Kit，SDK 可独立向 Google 发送使用统计，不受 DSH Go 的匿名统计开关控制。",
   "shellSearchChats": "搜索对话",
   "shellCollapseChatList": "收起对话列表",
   "shellExpandChatList": "展开对话列表",
@@ -12236,6 +12449,30 @@
   "shellPanelHost": "主机",
   "shellPanelOpenFull": "打开完整页面",
   "shellPanelNoPlugins": "这段对话还没有插件面板",
+  "shellPanelTokensUsed": "已用 {tokens} tokens",
+  "@shellPanelTokensUsed": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "shellPanelMore": "还有 {count} 个",
+  "@shellPanelMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellPanelTodosLeft": "还有 {count} 项待办",
+  "@shellPanelTodosLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shellQuickPanel": "快捷入口",
   "shellQuickPanelHint": "在「{path}」里调整",
   "@shellQuickPanelHint": {
@@ -12416,6 +12653,12 @@
   "starPromptDone": "已经点过啦",
   "starPromptLater": "下次再说",
   "starSettingsTitle": "给 DSH Go 点个 star",
+  "starMonthTitle": "DSH Go 满月啦⁠~",
+  "@starMonthTitle": {
+    "description": "The one-month anniversary ask's title (shown once to everyone, the public beta's first month). The word joiner keeps the ~ with the word before it."
+  },
+  "starMonthBody": "公测一个月，DSH Go 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？",
+  "starMonthPlea": "已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！",
   "hubStartPage": "起始页",
   "hubChatSuggestions": "聊天建议",
   "hubChatSuggestionsHint": "显示起始页的聊天建议",
@@ -15942,7 +16185,7 @@
   "usageV4Notice": "匿名统计按日汇总功能结果、模型用量和异常退出，不含对话。",
   "usageUpgradeLearn": "了解",
   "usageUpgradeOff": "关闭",
-  "usageStatsAndroidFooter": "这个开关只控制 dsh-go 自身的统计：各功能使用次数（含酒馆消息、伙伴小屋、语音通话）、模型回复报告的 token 数、版本、手机品牌和型号、系统版本，不含对话、角色卡、文件和账号；它不控制 Google ML Kit SDK 的统计。 Android 还按日汇总前台及首次参与统计、启动和远程连接结果与耗时区间，以及模型用量、插件执行、引导和系统确认的异常退出。关闭会清空未上报的数据。",
+  "usageStatsAndroidFooter": "匿名统计会上报部分功能的使用情况（不含对话、文件或账号信息）。关闭后，Android 仅收集日活数据。",
   "viewArtifactSaved": "已存到 {value}",
   "@viewArtifactSaved": {
     "placeholders": {
@@ -17510,12 +17753,19 @@
   "wallpaperGuardMotionHint": "播放动图时只调文字颜色，画面不加遮罩",
   "wallpaperPlay": "播放动图",
   "wallpaperPlayHint": "减少动效时只显示第一帧",
+  "wallpaperPlayVideo": "播放视频",
+  "wallpaperPlayVideoHint": "减少动效或轻量模式时只显示第一帧",
+  "wallpaperVolume": "视频声音",
+  "wallpaperReplaceMedia": "更换图片或视频",
   "wallpaperReplace": "更换图片",
   "wallpaperPreview": "预览",
   "wallpaperFooter": "用于首页、对话和抽屉。提亮在浅色模式、压暗在深色模式下各自生效。PNG、JPEG、WebP、GIF，15 MB 以内",
+  "wallpaperFooterMedia": "用于首页、对话和抽屉。提亮在浅色模式、压暗在深色模式下各自生效。图片（PNG、JPEG、WebP、GIF）15 MB 以内，MP4 视频 30 MB 以内，循环播放，声音默认关闭",
   "wallpaperChanged": "壁纸已更换",
   "wallpaperTooLarge": "图片超过 15 MB",
-  "wallpaperUnsupported": "支持 PNG、JPEG 和 WebP",
+  "wallpaperOverLimit": "文件超过 30 MB",
+  "wallpaperUnsupported": "支持 PNG、JPEG、WebP 和 GIF",
+  "wallpaperUnsupportedMedia": "支持 PNG、JPEG、WebP、GIF 和 MP4",
   "wallpaperUnreadable": "无法读取这张图片",
   "wallpaperUnavailable": "无法打开相册",
   "wallpaperBroken": "无法读取",
@@ -17527,7 +17777,7 @@
   "wallpaperSampleAnswer": "适合。周六午后晴，风力 2 级，浪高不到半米，是这周最好的一天。",
   "wallpaperSampleNote": "傍晚降温明显，带一件薄外套。",
   "wallpaperSampleTool": "查了 3 个天气来源",
-  "searchKwWallpaper": "背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF",
+  "searchKwWallpaper": "背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF,视频壁纸,MP4,壁纸声音",
   "webTitle": "DSH 网页版",
   "webSshAppOnly": "经 SSH 隧道的地址只能在 App 内打开",
   "webRelayUnavailable": "经 DSH Remote 中转时打不开网页版，请在那台电脑上打开",

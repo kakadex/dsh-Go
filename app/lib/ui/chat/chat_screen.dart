@@ -13,8 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
-import '../../notify/chat_alerts.dart' show approvalText, questionText;
+import '../../notify/chat_alerts.dart' show AlertKind, approvalText, questionText;
 import '../../runtime/local_footprint.dart' show RuntimeMissing;
 import '../../runtime/runtime_bridge.dart' show RuntimePhase;
 import '../../runtime/runtime_state.dart' show localRuntimeProvider;
@@ -43,12 +44,13 @@ import '../../state/draft_store.dart';
 import '../../state/drawer_view_state.dart';
 import '../../state/engine_control.dart';
 import '../../state/engine_settings_state.dart' show engineSettingsProvider;
-import '../../state/features_state.dart' show agentPresetsProvider, permissionStateProvider;
-import '../../state/hosts_state.dart' show HostKind, HostRef, activeHostProvider;
+import '../../state/features_state.dart' show agentPresetsProvider, jobsProvider, permissionStateProvider;
+import '../../state/hosts_state.dart' show HostKind, HostRef, activeHostProvider, hostLabel;
 import '../../state/media_generation.dart';
 import '../../state/mention_state.dart';
 import '../../state/models_state.dart';
 import '../../state/new_chat_modes.dart';
+import '../../state/notify_state.dart' show isViewedChat, viewedChatProvider;
 import '../../state/session_search.dart' show folderLabel;
 import '../../state/safe_mode_state.dart';
 import '../../state/session_modes.dart';
@@ -76,6 +78,7 @@ import '../plugins/native/composer_strip.dart' show ComposerStripSlot;
 import '../plugins/native/native_composer_bar.dart';
 import '../plugins/native/native_taps.dart' show NativeComposerHost, NativeComposerScope, runNativeAction;
 import '../plugins/seats/plugin_overlay_layer.dart';
+import '../remote/host_status.dart';
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_banner.dart';
 import '../session/session_detail_page.dart';
@@ -105,6 +108,7 @@ import 'mention/mention_controller.dart';
 import 'mention/mention_picker.dart';
 import 'mention/mention_text_controller.dart';
 import 'model_sheet.dart';
+import 'run_info.dart';
 import 'slash_palette.dart';
 import 'trajectory_sheet.dart';
 import 'usage_sheet.dart';
@@ -118,6 +122,41 @@ import 'widgets/quote_chip.dart';
 import 'widgets/read_only_bar.dart';
 import 'widgets/phone_skill_banner.dart';
 import 'widgets/unknown_results_banner.dart';
+
+/// A turn this long lands with its full beat and chime when it finishes in the conversation on
+/// screen; a shorter one only settles, barely felt (it was watched).
+const _feelDoneAfter = Duration(seconds: 10);
+
+/// The reply streaming in, null when nothing streams.
+String? _streamingText(ChatState s) => switch (s.items.lastOrNull) {
+  AssistantChatItem(streaming: true, :final text) => text,
+  _ => null,
+};
+
+/// The current turn's tools: how many have started, come back, and failed.
+(int, int, int) _toolBeats(ChatState s) {
+  var started = 0;
+  var done = 0;
+  var failed = 0;
+  for (final item in s.items.reversed) {
+    if (item is UserChatItem) break;
+    if (item is! ToolChatItem) continue;
+    switch (item.status) {
+      // Not yet started, or waiting on the person (the approval's own knock says so).
+      case ToolStatus.streaming || ToolStatus.awaitingApproval:
+        break;
+      case ToolStatus.succeeded:
+        started++;
+        done++;
+      case ToolStatus.failed:
+        started++;
+        failed++;
+      case ToolStatus.running || ToolStatus.denied || ToolStatus.cancelled:
+        started++;
+    }
+  }
+  return (started, done, failed);
+}
 
 /// 聊天页:玻璃顶栏 + 消息列表 + 玻璃输入条。
 ///
@@ -191,6 +230,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   final _input = MentionTextController();
+
+  /// The reply streaming in, as its pieces feel (声音与触感).
+  final _texture = StreamTexture();
 
   /// The composer as plugin controls and ui.json capsules see it.
   late final _nativeHost = _ChatComposerHost(this);
@@ -800,6 +842,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       // A generation request, counted on top of its turn.
       if (ok && generate != null && mounted) ref.read(usageStatsProvider.notifier).count(UsageCount.gen);
     }
+    // The send sound once it has really gone: not for a slash command, an @ pick, or a failed send.
+    if (ok) Feel.cue(Cue.send);
     if (!ok && _sameHost(client)) _giveBack(sessionId, typed, drafts, quote: quote);
   }
 
@@ -1320,7 +1364,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       final params = GenerateParams.fromMeta(meta, catalog);
       final text = catalog.resolve(params.model, params.kind) == null ? null : params.tryMessage(prompt).text;
       if (text != null) {
-        HapticFeedback.selectionClick();
+        Feel.tick();
         await ref.read(chatProvider(sessionId).notifier).send(text);
         return;
       }
@@ -1437,7 +1481,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   Future<void> _runSlash(SlashCommand command, String line) async {
-    HapticFeedback.selectionClick();
+    Feel.tick();
     switch (command.kind) {
       case SlashCommandKind.app:
         _input.clear();
@@ -1483,12 +1527,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   void _openUsage(String sessionId, ModelSelection? model) {
-    showUsageSheet(context, sessionId: sessionId, model: model);
+    final turns = ref.read(chatProvider(sessionId)).turns;
+    showUsageSheet(context, sessionId: sessionId, model: model, speed: speedFigure(tracesTokensPerSecond(turns)));
   }
 
   /// The header's 语音通话 key: a call with the conversation on screen.
   void _callFromHeader() {
-    HapticFeedback.selectionClick();
+    Feel.tick();
     final scope = _draftScope;
     unawaited(_startCall(() => mounted && identical(_draftScope, scope)));
   }
@@ -1615,7 +1660,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     final connAsync = ref.watch(activeConnectionProvider);
     final conn = connAsync.value;
     final connected = conn != null;
-    final local = ref.watch(activeHostProvider.select((h) => h.kind == HostKind.local));
+    final host = ref.watch(activeHostProvider);
+    final local = host.isLocal;
     final starting = local && ref.watch(localRuntimeProvider.select((s) => s.status.phase == RuntimePhase.starting));
     final tidying = starting && ref.watch(localRuntimeProvider.select((s) => s.status.tidyingFiles));
     // The engine stopped on its own: the failure card above the empty state
@@ -1717,13 +1763,59 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
         if (running) {
           _spoken = null;
         } else if (previous == true) {
-          final turns = ref.read(chatProvider(sessionId)).turns;
-          _spoken = switch (turns.lastOrNull?.endReason?.kind) {
-            'aborted' => l10n.commonStopped,
-            null || 'completed' || 'max-tokens' => l10n.chatTurnCompleted,
+          final last = ref.read(chatProvider(sessionId)).turns.lastOrNull;
+          final end = switch (last?.endReason?.kind) {
+            'aborted' => AlertKind.stopped,
+            null || 'completed' || 'max-tokens' => AlertKind.done,
+            _ => AlertKind.failed,
+          };
+          _spoken = switch (end) {
+            AlertKind.stopped => l10n.commonStopped,
+            AlertKind.done => l10n.chatTurnCompleted,
             _ => l10n.chatTurnError,
           };
+          // 声音与触感, while this conversation is the page in front (under a sheet the alerts
+          // say it, notify_state.dart): a failure always; a finish in full only after a turn
+          // long enough to have looked away from, else barely; a stop was the person's own, felt
+          // and heard at the stop key (composer.dart).
+          if (ModalRoute.isCurrentOf(context) ?? true) {
+            switch (end) {
+              case AlertKind.done when (last?.duration ?? Duration.zero) < _feelDoneAfter:
+                Feel.moment(Haptic.settle, Cue.settle);
+              case AlertKind.stopped:
+                break;
+              default:
+                end.feel();
+            }
+          }
           ref.read(balanceProvider.notifier).refresh();
+        }
+      });
+      // Something waits on the person in the conversation they are looking at (a call's too):
+      // felt here exactly when the alerts don't deliver it (isViewedChat, notify_state.dart).
+      bool viewed() => isViewedChat(ref.read(viewedChatProvider), host, sessionId);
+      ref.listen(chatProvider(sessionId).select((s) => s.openApproval?.eventId), (previous, next) {
+        if (next != null && next != previous && viewed()) AlertKind.approval.feel();
+      });
+      ref.listen(chatProvider(sessionId).select((s) => s.questions.lastOrNull?.eventId), (previous, next) {
+        if (next != null && next != previous && viewed()) AlertKind.question.feel();
+      });
+      bool inFront() => ModalRoute.isCurrentOf(context) ?? true;
+      // The reply coming in, felt while this page is the one in front: its words, its paragraphs
+      // and code, its tools starting and coming back.
+      ref.listen(chatProvider(sessionId).select(_streamingText), (previous, next) {
+        if (next == null) return _texture.reset();
+        final beat = _texture.next(next);
+        if (beat != null && inFront()) Feel.stream(beat);
+      });
+      ref.listen(chatProvider(sessionId).select(_toolBeats), (previous, next) {
+        if (previous == null || !ref.read(chatProvider(sessionId)).running || !inFront()) return;
+        if (next.$3 > previous.$3) {
+          Feel.tool(ok: false);
+        } else if (next.$2 > previous.$2) {
+          Feel.tool(ok: true);
+        } else if (next.$1 > previous.$1) {
+          Feel.tool();
         }
       });
     }
@@ -1734,33 +1826,49 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     };
     final approval = chat?.approval;
     final question = chat?.question;
-    final status = _status(
-      connecting: connAsync.isLoading && conn == null,
-      starting: starting,
-      connected: connected,
-      idleLabel: switch (localIdle) {
-        RuntimePhase.notInstalled => l10n.phoneEngineNotInstalled,
-        RuntimePhase.installed => l10n.commonStopped,
-        _ => null,
-      },
-      streamLost: chat?.streamLost ?? false,
-      syncing: chat?.syncing ?? false,
-      label: conn?.label ?? l10n.commonThisPhone,
-      connection: chat?.connection,
-      running: chat?.running ?? false,
-      stopping: chat?.stopping ?? false,
-      waiting: approval != null
-          ? l10n.commonWaitingApproval
-          : question != null
-          ? l10n.commonWaitingAnswer
-          : null,
-      // The live region reads out what is waiting, or how the turn ended.
-      spoken: approval != null
-          ? approvalText(approval)
-          : question != null
-          ? questionText(question)
-          : _spoken,
-    );
+    final remoteStatus = local ? null : watchHostStatus(ref, host, showRelayPath: true);
+    // The link and the conversation recover separately, even on the same client.
+    final linkReady = remoteStatus?.tone == StatusTone.ok;
+    // The live region reads out what is waiting, or how the turn ended.
+    final spoken = approval != null
+        ? approvalText(approval)
+        : question != null
+        ? questionText(question)
+        : _spoken;
+    final sessionStatus = connected && (local || linkReady)
+        ? _sessionStatus(
+            remote: !local,
+            streamLost: chat?.streamLost ?? false,
+            syncing: chat?.syncing ?? false,
+            connection: chat?.connection,
+            running: chat?.running ?? false,
+            stopping: chat?.stopping ?? false,
+            waiting: approval != null
+                ? l10n.commonWaitingApproval
+                : question != null
+                ? l10n.commonWaitingAnswer
+                : null,
+            spoken: spoken,
+          )
+        : null;
+    final status = switch (remoteStatus) {
+      final remote? => HeaderStatus(
+        remote.tone,
+        remote.label,
+        spoken: linkReady && sessionStatus == null ? spoken : null,
+      ),
+      null when sessionStatus != null => sessionStatus,
+      null when conn != null => HeaderStatus(StatusTone.ok, conn.label, spoken: spoken),
+      _ => _localOfflineStatus(
+        starting: starting,
+        connecting: connAsync.isLoading,
+        idleLabel: switch (localIdle) {
+          RuntimePhase.notInstalled => l10n.phoneEngineNotInstalled,
+          RuntimePhase.installed => l10n.commonStopped,
+          _ => null,
+        },
+      ),
+    };
     final narrow = MediaQuery.sizeOf(context).width < WindowClass.mediumMin;
     // Where a new conversation starts (the drawer's workspace, else the one a
     // remote host falls back to, so the host's start directory is never silent).
@@ -1775,6 +1883,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     // A subagent conversation: 「‹ 上级对话」 takes the menu key's place, so
     // the 新对话 key would have nothing to mirror.
     final isChild = sessionId != null && ref.watch(subagentParentProvider(sessionId).select((p) => p != null));
+    // A dev server still running after the turn: said under the title, as DSH Web's header does.
+    final liveJobs = sessionId == null
+        ? 0
+        : ref.watch(jobsProvider(sessionId).select((jobs) => jobs.value?.where((job) => job.live).length ?? 0));
+    final headerDetails = [
+      if (!local) hostLabel(host.kind, ref.watch(hostNameProvider(host))),
+      if (liveJobs > 0) l10n.chatHeaderJobs(liveJobs),
+      if (narrow && !isChild)
+        ?folderLabel(
+          ref.watch(
+            sessionsProvider.select(
+              (s) => s.value?.where((session) => session.sessionId == sessionId).firstOrNull?.cwd,
+            ),
+          ),
+        ),
+    ];
     // 生成模式: this conversation's, and what the host can do.
     final generate = ref.watch(generateModeProvider.select((m) => m.byKey[_draftKey]));
     final mediaReady = ref.watch(mediaPluginProvider) == MediaPluginState.ready;
@@ -1961,20 +2085,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                         scrolledUnder: sessionId == null ? null : _scrolledUnder,
                         title: title,
                         status: status,
-                        detail: !narrow || isChild
-                            ? null
-                            : folderLabel(
-                                ref.watch(
-                                  sessionsProvider.select(
-                                    (s) => s.value?.where((session) => session.sessionId == sessionId).firstOrNull?.cwd,
-                                  ),
-                                ),
-                              ),
+                        sessionStatus: local ? null : sessionStatus,
+                        detail: headerDetails.isEmpty ? null : headerDetails.join(' · '),
                         onOpenDrawer: widget.onOpenDrawer,
                         onNewChat: sessionId == null || isChild
                             ? null
                             : () {
-                                HapticFeedback.selectionClick();
+                                Feel.tick();
                                 ref.read(currentSessionProvider.notifier).select(null);
                               },
                         onCall: isChild ? null : _callFromHeader,
@@ -2241,6 +2358,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                 else
                                   Composer(
                                     hardwareEnterSends: ref.watch(settingsProvider.select((s) => s.hardwareEnterSends)),
+                                    // The send sound plays from _send, once the message has gone.
+                                    sendSound: false,
                                     controller: _input,
                                     groupId: _composerGroup,
                                     // The page's context: Scaffold drops the keyboard inset below.
@@ -2396,34 +2515,32 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     showTrajectorySheet(context, sessionId: sessionId, turn: turn);
   }
 
-  static HeaderStatus _status({
-    required bool connecting,
-    required bool starting,
-    required bool connected,
-    String? idleLabel,
+  static HeaderStatus _localOfflineStatus({required bool starting, required bool connecting, String? idleLabel}) {
+    if (starting) return HeaderStatus(StatusTone.busy, appL10n.chatStarting);
+    return connecting
+        ? HeaderStatus(StatusTone.busy, appL10n.chatConnecting)
+        : HeaderStatus(StatusTone.idle, idleLabel ?? appL10n.commonNotConnected);
+  }
+
+  static HeaderStatus? _sessionStatus({
+    required bool remote,
     required bool streamLost,
     required bool syncing,
-    required String label,
     required DshConnectionState? connection,
     required bool running,
     required bool stopping,
     required String? waiting,
     String? spoken,
   }) {
-    if (!connected) {
-      if (starting) return HeaderStatus(StatusTone.busy, appL10n.chatStarting);
-      return connecting
-          ? HeaderStatus(StatusTone.busy, appL10n.chatConnecting)
-          : HeaderStatus(StatusTone.idle, idleLabel ?? appL10n.commonNotConnected);
-    }
-    if (streamLost) {
-      return HeaderStatus(StatusTone.error, appL10n.chatDisconnected);
-    }
+    final disconnected = remote ? appL10n.stateChatSyncInterrupted : appL10n.chatDisconnected;
+    if (streamLost) return HeaderStatus(StatusTone.error, disconnected);
     switch (connection) {
       case DshConnectionState.reconnecting || DshConnectionState.connecting:
-        return HeaderStatus(StatusTone.warn, appL10n.chatReconnecting);
+        return remote
+            ? HeaderStatus(StatusTone.busy, appL10n.stateChatSynchronizing)
+            : HeaderStatus(StatusTone.warn, appL10n.chatReconnecting);
       case DshConnectionState.unauthorized || DshConnectionState.closed:
-        return HeaderStatus(StatusTone.error, appL10n.chatDisconnected);
+        return HeaderStatus(StatusTone.error, disconnected);
       default:
         break;
     }
@@ -2435,7 +2552,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     if (running) {
       return HeaderStatus(StatusTone.busy, appL10n.chatGenerating, spoken: spoken);
     }
-    return HeaderStatus(StatusTone.ok, label, spoken: spoken);
+    return null;
   }
 }
 
