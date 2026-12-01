@@ -16,8 +16,17 @@
 ///   replaces the public GitHub accelerator list (empty string = none).
 library;
 
-/// GitHub repository the releases live in.
-const updateRepo = 'ccch1mneyyy/dsh-go';
+/// 上游原项目。社区订阅、Star 卡片的项目地址、分享里的项目链接都指向它，
+/// 那是署名，不是升级来源。
+const upstreamRepo = 'ccch1mneyyy/dsh-go';
+
+/// GitHub repository the releases live in —— 即「本 App 从哪里升级」。
+///
+/// 本分支（privacy-defaults）改为指向自己的 fork：更新检查、资产下载、
+/// Release 页链接全部读这一个常量，改这里就全跟着变。
+/// 上游 `ccch1mneyyy/dsh-go` 的正式版**不是**本分支的升级来源：包的签名不同，
+/// 系统会拒绝安装，只会每天弹一次装不上的提示。
+const updateRepo = 'kakadex/dsh-Go';
 
 /// `releases/latest` of the REST API: tag, notes, assets with sizes and
 /// SHA-256 digests. Unauthenticated: 60 requests per hour per IP.
@@ -36,12 +45,20 @@ Uri githubReleaseAsset(String tag, String name) =>
 
 /// The share host (services/share-worker). It serves the beta channel under
 /// `/beta/`; public files come from [updateDownloadOrigin].
+///
+/// 本分支不复用上游的分享与内测服务：beta 通道令牌本来就没编进本分支的构建，
+/// 分享码走的是自建那套。保留常量只为编译期 `--dart-define` 还能改写。
 const updateMirrorOrigin = 'https://go.dshtui.com';
 
 /// Our public copy of the release files (an R2 bucket): `/update.json`, the
 /// latest public manifest with absolute asset URLs, and
 /// `/download/<version>/<file>` for every file of every release.
-const updateDownloadOrigin = 'https://dl.dshtui.com';
+///
+/// 本分支（privacy-defaults）**留空**：这是上游自己的桶，它 `update.json`
+/// 报的是上游版本号，而本分支的包签名与上游不同、系统根本装不上——留着它
+/// 只会每天弹一次装不上的更新提示。留空后 `buildUpdateSources` 只问本分支
+/// fork 的 GitHub Releases，可用 `--dart-define=DSH_UPDATE_MIRROR=` 恢复。
+const updateDownloadOrigin = '';
 
 /// The beta channel: `<origin>/beta/update.json` and `<origin>/beta/<version>/<file>`,
 /// both behind `Authorization: Bearer <token>`. The token is compiled into beta
