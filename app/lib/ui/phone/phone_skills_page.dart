@@ -7,15 +7,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../phone/phone_channel.dart';
+import '../../state/sessions_state.dart';
 import '../../state/phone_skills_state.dart';
+import '../common/app_dialog.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
 import '../common/segmented_pill.dart';
 import '../shell/page_frame.dart';
 import '../features/feature_kit.dart';
-import '../features/feature_widgets.dart' show openSessionInChat;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'phone_skill_chat.dart';
 import 'phone_skill_detail_page.dart';
 import 'phone_widgets.dart';
 
@@ -36,6 +38,16 @@ enum _Tab { mine, drafts }
 
 class _PhoneSkillsPageState extends ConsumerState<PhoneSkillsPage> {
   late _Tab _tab = widget.drafts ? _Tab.drafts : _Tab.mine;
+
+  @override
+  void initState() {
+    super.initState();
+    // A first visit already reads native state; a later visit refreshes the cached listing.
+    if (!ref.exists(phoneSkillsProvider)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(phoneSkillsProvider);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +165,9 @@ class _PhoneSkillsPageState extends ConsumerState<PhoneSkillsPage> {
       PhoneSkillState.suspended => 2,
     };
     final byRank = rank(a).compareTo(rank(b));
-    return byRank != 0 ? byRank : b.uses.compareTo(a.uses);
+    if (byRank != 0) return byRank;
+    final byUses = b.uses.compareTo(a.uses);
+    return byUses != 0 ? byUses : a.name.compareTo(b.name);
   }
 
   Future<void> _setLearn(bool on) async {
@@ -225,7 +239,7 @@ String skillErrorText(BuildContext context, PhoneSkillException e) {
 
 Future<void> confirmDeleteSkill(BuildContext context, WidgetRef ref, String name, String display) async {
   final l10n = context.l10n;
-  final yes = await showDialog<bool>(
+  final yes = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.phoneSkillDeleteTitle(display)),
@@ -299,10 +313,11 @@ class PhoneSkillAppIcon extends ConsumerWidget {
 /// change, and 收下 / 改一改 / 不要. Used on the skills page and in the chat
 /// the task ran in ([showSource] off there).
 class PhoneSkillDraftCard extends ConsumerStatefulWidget {
-  const PhoneSkillDraftCard({super.key, required this.draft, this.showSource = true, this.compact = false});
+  const PhoneSkillDraftCard({super.key, required this.draft, this.showSource = true, this.compact = false, this.onHandled});
 
   final PhoneSkillDraft draft;
   final bool showSource;
+  final VoidCallback? onHandled;
 
   /// In the chat: the description and diff are shorter.
   final bool compact;
@@ -325,6 +340,8 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
     final dsh = DshColors.of(context);
     final changed = _draft.diff.where((line) => line.operation != PhoneSkillDiffOperation.unchanged).toList();
     final shown = changed.take(widget.compact ? 4 : 10).toList();
+    // Above the keyboard the chat card keeps only its name and buttons, so the title stays on screen.
+    final typing = widget.compact && View.of(context).viewInsets.bottom > 0;
     return DecoratedBox(
       decoration: ShapeDecoration(
         color: Color.alphaBlend(scheme.primary.withValues(alpha: 0.06), scheme.surfaceContainerLow),
@@ -347,6 +364,8 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
                   child: Text(
                     _update
                         ? l10n.phoneSkillUpdateTitle(_targetDisplay(ref) ?? _draft.display)
+                        : typing
+                        ? _draft.display
                         : l10n.phoneSkillLearnedTitle,
                     style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary),
                     maxLines: 1,
@@ -355,42 +374,44 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                PhoneSkillAppIcon(apps: _draft.apps, size: 36),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(_draft.display, style: theme.textTheme.titleSmall),
-                      const SizedBox(height: 2),
-                      Text(
-                        _draft.description,
-                        maxLines: widget.compact ? 2 : 4,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            if (_update && shown.isNotEmpty) ...[
+            if (!typing) ...[
               const SizedBox(height: 10),
-              for (final line in shown)
-                Text(
-                  '${line.operation == PhoneSkillDiffOperation.added ? '+' : '−'} ${line.text}',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: line.operation == PhoneSkillDiffOperation.added ? dsh.success : dsh.danger,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  PhoneSkillAppIcon(apps: _draft.apps, size: 36),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(_draft.display, style: theme.textTheme.titleSmall),
+                        const SizedBox(height: 2),
+                        Text(
+                          _draft.description,
+                          maxLines: widget.compact ? 2 : 4,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              if (changed.length > shown.length)
-                Text('…', style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary)),
+                ],
+              ),
+              if (_update && shown.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                for (final line in shown)
+                  Text(
+                    '${line.operation == PhoneSkillDiffOperation.added ? '+' : '−'} ${line.text}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: line.operation == PhoneSkillDiffOperation.added ? dsh.success : dsh.danger,
+                    ),
+                  ),
+                if (changed.length > shown.length)
+                  Text('…', style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary)),
+              ],
             ],
             const SizedBox(height: 6),
             // Wraps on a narrow screen or large text instead of pushing a button off the card.
@@ -412,7 +433,12 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
                   TextButton(
                     key: const ValueKey('phone-skill-draft-source'),
                     style: TextButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
-                    onPressed: () => openSessionInChat(context, ref, _draft.from.sessionId),
+                    onPressed: () {
+                      final source = _draft.from.sessionId;
+                      openLocalPhoneSkillChat(context, (container) {
+                        container.read(currentSessionProvider.notifier).select(source);
+                      });
+                    },
                     child: Text(l10n.phoneSkillOpenSource),
                   ),
                 TextButton(
@@ -436,9 +462,11 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
   }
 
   Future<void> _accept() async {
+    final onHandled = widget.onHandled;
     setState(() => _busy = true);
     try {
       final skill = await ref.read(phoneSkillsProvider.notifier).accept(_draft.id);
+      onHandled?.call();
       if (mounted) showBriefNotice(context, context.l10n.phoneSkillAccepted(skill.display));
     } on PhoneSkillException catch (e) {
       if (mounted) showBriefNotice(context, skillErrorText(context, e));
@@ -447,11 +475,15 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
     }
   }
 
-  void _edit() =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PhoneSkillEditPage.draft(draft: _draft)));
+  void _edit() {
+    final page = PhoneSkillEditPage.draft(draft: _draft, onHandled: widget.onHandled);
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+  }
 
   /// Gone at once; 「撤销」 keeps it for five seconds before the native side forgets it.
   Future<void> _discard() async {
+    if (_busy) return;
+    final onHandled = widget.onHandled;
     final notifier = ref.read(phoneSkillsProvider.notifier);
     final messenger = ScaffoldMessenger.maybeOf(context);
     final l10n = context.l10n;
@@ -478,6 +510,7 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
     if (undone) return;
     try {
       await notifier.discard(_draft.id);
+      onHandled?.call();
     } on PhoneSkillException {
       hidden.show(_draft.id);
     }
@@ -486,12 +519,30 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
 
 /// Drafts the person just discarded, hidden while 「撤销」 is still offered.
 class HiddenSkillDrafts extends Notifier<Set<String>> {
+  ProviderSubscription<AsyncValue<PhoneSkillListing>>? _listings;
+
   @override
-  Set<String> build() => const {};
+  Set<String> build() {
+    _listings = null;
+    return const {};
+  }
 
-  void hide(String id) => state = {...state, id};
+  void hide(String id) {
+    // Start observing only after a card from the native listing has been shown.
+    _listings ??= ref.listen(phoneSkillsProvider, (_, listing) {
+      if (state.isEmpty || listing.isLoading || listing.hasError) return;
+      final retained = {
+        for (final draft in listing.requireValue.drafts)
+          if (state.contains(draft.id)) draft.id,
+      };
+      if (retained.length != state.length) state = retained;
+    }, weak: true);
+    if (!state.contains(id)) state = {...state, id};
+  }
 
-  void show(String id) => state = {...state}..remove(id);
+  void show(String id) {
+    if (state.contains(id)) state = {...state}..remove(id);
+  }
 
   static HiddenSkillDrafts of(WidgetRef ref) => ref.read(hiddenSkillDraftsProvider.notifier);
 }

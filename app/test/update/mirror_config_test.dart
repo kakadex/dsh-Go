@@ -1,5 +1,5 @@
 // Update sources without a beta channel token: compare our release feed and
-// GitHub, with accelerators as a last resort. Never use go.dshtui.com here.
+// GitHub, with accelerators as a last resort. Never use go.chimneys.ai here.
 // The copy can be moved or dropped at build time
 // (DSH_UPDATE_MIRROR).
 
@@ -41,9 +41,11 @@ void main() {
         'https://gh-proxy.com/$_githubApk',
       ]);
       expect(urls.every((u) => u.headers.isEmpty), isTrue);
-      // 任何一个元数据端点都不得指向上游的桶或仓库。
+      // 任何一个元数据端点都不得指向上游的桶或仓库（新旧域名都算）。
       expect([for (final e in endpoints) e.url.host], isNot(contains('go.dshtui.com')));
       expect([for (final e in endpoints) e.url.host], isNot(contains('dl.dshtui.com')));
+      expect([for (final e in endpoints) e.url.host], isNot(contains('go.chimneys.ai')));
+      expect([for (final e in endpoints) e.url.host], isNot(contains('dl.chimneys.ai')));
       expect([for (final e in endpoints) e.url.toString()], everyElement(isNot(contains('ccch1mneyyy'))));
     });
 
@@ -225,6 +227,68 @@ void main() {
     test('accelerators replaced or dropped', () {
       expect(buildUpdateSources(accelerators: 'https://a.example/').mirrors.map((m) => m.id), ['github', 'custom0']);
       expect(buildUpdateSources(accelerators: '').mirrors.map((m) => m.id), ['github']);
+    });
+  });
+
+  group('DSH Run preview track (DSH_UPDATE_CHANNEL=run)', () {
+    const runFeed = 'https://dl.chimneys.ai/run/update.json';
+    const runApk = 'https://dl.chimneys.ai/run/1.6.2-run.1/dsh-run-1.6.2-run.1-arm64.apk';
+    final sources = buildUpdateSources(updateChannel: 'run', channelToken: 'dshc_should_be_ignored');
+
+    test('asks only dl.chimneys.ai/run/update.json; never GitHub, mirrors, or beta channel', () {
+      expect(sources.channel, isNull);
+      expect(sources.feed.toString(), runFeed);
+      expect(sources.useGithubApi, isFalse);
+      expect(sources.mirrors, isEmpty);
+      final endpoints = sources.metadataEndpoints();
+      expect(endpoints.map((e) => e.id), ['feed']);
+      expect(endpoints.single.url.toString(), runFeed);
+      expect(endpoints.single.headers, isEmpty);
+    });
+
+    test('downloads only the run APK URL and drops any GitHub fallback URL', () {
+      final urls = sources.downloadUrls([Uri.parse(runApk), Uri.parse(_githubApk)]);
+      expect(urls.map((u) => u.url.toString()), [runApk]);
+      expect(urls.single.label, 'dl.chimneys.ai');
+      expect(urls.single.headers, isEmpty);
+    });
+
+    test('checker reads the run feed only and fails cleanly without falling back to GitHub', () async {
+      final manifest = jsonEncode({
+        'schema': 1,
+        'channel': 'run',
+        'version': '1.6.2-run.1+12052130',
+        'tag': 'v1.6.2-run.1',
+        'title': 'DSH Run 1.6.2-run.1',
+        'assets': {
+          'arm64': {
+            'name': 'dsh-run-1.6.2-run.1-arm64.apk',
+            'size': 220000000,
+            'sha256': '2a' * 32,
+            'url': runApk,
+          },
+        },
+      });
+      final http = FakeHttp({runFeed: (_, _) => textResponse(manifest), _manifest: (_, _) => textResponse(fixture('update.json'))});
+      final result = await UpdateChecker(http: http, sources: sources).check();
+      expect(http.urls, [runFeed]);
+      final found = result as CheckFound;
+      expect(found.endpoint.id, 'feed');
+      expect(found.release.version.toString(), '1.6.2-run.1+12052130');
+      expect(found.release.apks[ApkFlavor.arm64]!.url.toString(), runApk);
+
+      final down = FakeHttp({runFeed: (_, _) => textResponse('nope', status: 404), _manifest: (_, _) => textResponse(fixture('update.json'))});
+      final failed = await UpdateChecker(http: down, sources: sources).check();
+      expect(down.urls, [runFeed]);
+      expect((failed as CheckFailed).failure, CheckFailure.noRelease);
+    });
+
+    test('honors mirror and feed overrides', () {
+      expect(buildUpdateSources(updateChannel: 'run', mirror: '$_mirror/').feed.toString(), '$_mirror/run/update.json');
+      expect(
+        buildUpdateSources(updateChannel: 'run', feed: 'https://custom.example/run.json').feed.toString(),
+        'https://custom.example/run.json',
+      );
     });
   });
 }
