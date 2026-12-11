@@ -99,6 +99,15 @@ dependencies:
   image: 4.12.0
   mobile_scanner: ^7.5.0
 
+# material_ui 1.12.0 起在 lib/src/tabs.dart 里给 PageView 传了
+# horizontalDragGestureRecognizer，而 Flutter 3.47.8 的 PageView 没有这个参数，
+# 编译直接失败（kernel_snapshot_program failed）。1.11.1 是最后一个不含该参数的
+# 版本，且自身声明 flutter: ">=3.47.0"，与本机 3.47.8 相容。
+# 上游 pubspec.lock 锁的 1.9.0 在镜像上取不到；1.11.1 与它 API 同一代。
+# 等 Flutter 升级到 PageView 支持该参数、或 material_ui 修掉后，删掉这一段。
+dependency_overrides:
+  material_ui: 1.11.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
