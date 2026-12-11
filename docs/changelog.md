@@ -2,6 +2,114 @@
 
 每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.8.2 · 2026-12-11
+
+### 中文
+
+这一版迎来重磅升级：伙伴串门现在支持跨手机真实对聊并写进各自记忆，还带来「精简模式」、纸面鲸屿分享卡片、双源插件市场与双列创意工坊改版、对话轨迹直跳轮次、轻点消息查看时间以及官方渠道安全提示。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，让更多人发现它！
+
+#### 新功能
+
+- **伙伴门廊真实对聊与串门记忆。** 派她出门串门时，两位伙伴现在会在各自手机上用各自的模型你来我往聊满 4 句（打招呼 → 邻居回话 → 再聊一句 → 邻居送别），消息通过加密盲信箱异步传递，双方手机无需同时在线；若对方版本较旧、关闭了亲自接待、开启深潜模式或超过一天未回话，本机仍会优雅收尾并送达兼容旧版的明信片。门廊「正在串门」实时逐句浮现对话与当前轮次状态（等待对方回话 / 正在想下一句），串门结束后双方伙伴还会用各自口吻把这次串门记进记忆里（邻居的话以引用区分，手动删掉的记忆不会重新回来）。门廊设置同步新增**「她自己接待客人」**（默认开启）与**「串门时可以聊起你们的事」**（默认关闭，开启后会挑一件最近的小事并在脱敏隐私后聊起）。
+- **精简模式：按需收起用不上的功能。** 首次运行选好本机或远程主机后，新增「要精简一点吗？」引导：可保持完整体验不变，也可勾选收起暂时用不上的功能（伙伴小屋、酒馆、桌宠、鲸屿卡片、社区），随时都能在 **设置 → 界面 → 精简模式** 中单项开启或恢复（老用户升级后默认保持原有界面不变）。收起后对应入口会从侧栏、模式面板、设置首页、全部功能与新对话小技巧中隐去；收起伙伴小屋时同步停掉主动提醒与前台门廊同步，聊天与记忆完好保留，放回即无缝续接。
+- **纸面鲸屿卡片与更精致的 3D 盒庭界面。** 鲸屿分享卡片全新重绘为 3:4 纸面海报：双线边框与四角星标、衬线体小屋名与光影地平线、透明底立体盒庭剪影、每座主题小屋专属短句、带仓库二维码的齿孔邮票，以及底部 `@handle | 日期 | 相伴天数` 落款；内置 6 种主题纸色，分享面板中可自由切换。3D 盒庭界面同步精修为统一衬线标题、单行底部控件（机位预设与三款手绘光影图标）、浅色 Star 按钮与更柔和的加载过渡，截卡后自动恢复实时画面的泛光分辨率。
+- **双源插件市场与创意工坊双列改版。** 插件市场升级为互不阻塞的 **DSH Go 市场** 与 **社区目录** 双视图，覆盖 10 大分类、18 个多选标签并收录 113 款插件；新增安装量统计、点赞、多维度排序（默认 / 热门 / 最多安装 / 最多赞 / 最新）以及无需登录即可匿名参与的「大家怎么看」口碑短签，详情页清晰展示原生适配能力与风险标注。创意工坊焕新为双列视觉网格，支持分类排序、创作者里程碑徽章、**主题包免落盘全 App 实时预览**（退出自动还原、满意一键安装）以及离线也可导出的**桌搭分享码**。
+- **对话轨迹直跳聊天轮次与点消息看时间。** 对话详情的「轨迹」升级为轮次目录：每张轮次卡片显示开始时间，已结束轮次默认折叠、仅展开进行中的一轮；点卡片可直接跳回聊天里那一轮（支持自动加载更早历史并以落点高亮提示），点击右侧箭头区域可独立展开或收起步骤。聊天中轻点任意消息即可在下方展开它的发送时间（AI 回复同步显示模型名），再点收起，且不影响双击选词、长按选字与链接/按钮点击。
+- **官方下载渠道与防投毒提示页。** 首次启动与升级后新增「认准官方下载渠道」安全提示页，明确列出唯一官方 GitHub 仓库（`github.com/ccch1mneyyy/dsh-go`）、官方网站（`go.chimneys.ai`）与作者本人主页，提醒防范盗版站点与篡改安装包。
+
+#### 体验优化与稳定加固
+
+- **伙伴门廊体验升级与全面加固。** 同一枚结契码在 30 分钟有效期内现在可连续接待多位好友，并实时列出通过该码结邻的对象；邻居达到 6 位及以上时自动出现搜索栏，支持在详情卡片或长按列表项一键置顶常用邻居。任意一方重装 App 后，保存过的邻居只需重扫新结契码即可无缝修复结契；安全存储丢失后的身份与手账恢复更加可靠。同步增强第三方模型对包裹式与思考前缀 JSON 回复的解析及异常字符重试，对方繁忙或限流时清晰提示，切换伙伴或取消串门时立即中止在途请求，并修复纯数字 GitHub 用户名生成首张名片受阻、名片草稿保存失败卡态等细节问题，进一步减少无谓扫描。
+- **市场缓存、工坊投稿与使用说明完善。** 插件市场自动修复异常 304 缓存并串行化落盘，刷新仅作用于当前视图；工坊未完成投稿支持撤回，下载链接刷新失败的反馈更明确；用户使用说明（含鸿蒙版与内置指南技能）同步更新并独立整理伙伴小屋、门廊与鲸屿章节。
+
+### English
+
+This release introduces real cross-phone companion conversations with shared visit memories, alongside Slim Mode, redesigned paper-style Whale Island share cards, a dual-source Plugin Market and 2-column Creative Workshop, turn-jumping from Session Trajectory, tap-to-view message timestamps, and an official-channels safety notice. If DSH Go helps you, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go) so more people can discover it!
+
+#### New Features
+
+- **Real cross-phone Porch conversations & visit memories.** When she visits a neighbor, each phone now writes its own companion's lines using its own model across a four-line exchange (greeting → reply → follow-up → farewell) over encrypted async mail, so both phones don't need to be online at once; if the neighbor is on an older version, has hosting off, is hidden, or doesn't reply within a day, her own phone completes the visit and still delivers a compatible postcard. The Porch shows live progress as each line arrives ("Waiting for … to reply", "… is thinking what to say"), and when a visit ends each companion remembers it in her own voice with the neighbor's words kept as quotes (deleted memories stay deleted). Two new Porch toggles sit beside outing pace: **"She hosts visitors herself"** (on by default) and **"She may talk about your days together"** (off by default; shares one recent redacted moment when enabled).
+- **Slim Mode: hide features you don't need.** After choosing a local or remote host on first launch, a new "Want a slimmer setup?" step lets you keep everything or tuck away optional modules (Companion Cabin, Tavern, Desktop Pet, Whale Island card, Community). Toggle each module anytime under **Settings → Appearance → Slim Mode** (existing installs stay unchanged after updating). Hidden modules disappear cleanly from the drawer, mode switcher, settings hub, All Features, and new-chat tips; hiding Companion Cabin pauses proactive nudges and foreground Porch sync while preserving all chats and memories so bringing it back picks up seamlessly.
+- **Paper-style Whale Island cards & refined 3D stage.** Share cards are redrawn as 3:4 paper posters with double frames and corner stars, a serif room title over a lighting horizon, a transparent-background 3D diorama cut-out, a per-room verse, a perforated QR-code stamp, and `@handle | date | days together` along the bottom, with 6 room-themed paper colourways selectable in the share sheet. The 3D stage adopts matching serif typography, a single-row dock (camera presets and three drawn lighting glyphs), a lighter Star button, and a calmer loading state, while restoring live bloom buffer sizing right after card capture.
+- **Dual-source Plugin Market & 2-column Creative Workshop.** The Plugin Market now separates **DSH Go Market** and **Community Catalog** into independent, non-blocking views across 10 categories, 18 multi-select tags, and 113 plugins, adding install counts, likes, sorting (Default / Popular / Most installed / Most liked / Newest), anonymous community tags (no login needed), and clear native capability badges and risk indicators. Creative Workshop gets a 2-column visual grid with category/sort filters, creator milestone badges, **zero-persistence full-app live theme preview** (auto-reverts on exit, or install directly), and offline-ready **setup share codes**.
+- **Jump from Trajectory to any chat turn & tap messages for timestamps.** Session Detail's Trajectory now acts as a turn directory: each card shows its start time, completed turns start collapsed while the active turn stays expanded, tapping a card jumps straight to that turn in chat (loading older history when needed with a brief arrival highlight), and the right-hand chevron expands or collapses steps independently. Tap any chat message to reveal or hide its timestamp (and model name for replies) without interfering with double-tap word selection, long-press selection, links, or code actions.
+- **Official download channels notice.** First launch and post-upgrade flows now display an official-channels safety page listing the sole official GitHub repository (`github.com/ccch1mneyyy/dsh-go`), official website (`go.chimneys.ai`), and author profiles to guard against fake sites and tampered builds.
+
+#### Improvements & Fixes
+
+- **Companion Porch upgrades & hardening.** A single pairing code now welcomes multiple friends during its 30-minute window and lists everyone who arrived under it; lists with 6 or more neighbors gain a search bar, and neighbors can be pinned from their sheet or by long-pressing a row. Reinstalling the app on either side can now repair an existing pairing by rescanning a fresh code, with stronger identity and journal recovery when secure storage is cleared. Outings also better parse wrapped or reasoning-prefixed JSON replies across third-party models, retry unrenderable text, report busy or rate-limited hosts accurately, stop in-flight visits on companion switches or cancels, unblock all-digit GitHub handles on first cards, recover from failed draft saves, and cut down redundant mailbox and contact rescans.
+- **Market caching, Workshop management & guides.** The Plugin Market auto-heals corrupt 304 caches with serialized writes and view-scoped refreshes; unfinished Workshop submissions can be withdrawn; download refresh errors surface clearly; and user guides (including HarmonyOS and bundled guide skills) are refreshed with a dedicated Companion Cabin, Porch & Whale Island chapter.
+
+## 1.8.1 · 2026-12-10
+
+### 中文
+
+1.8.0 的修复版：只配了第三方模型也能用门廊和酒馆了，动态壁纸和伙伴小屋的显示也顺手理顺。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go)。
+
+#### 修复
+
+- **门廊串门不再只认 DeepSeek 官方 Key。** 替她草拟外出名片、派她串门和回访，现在都跟着「她的模型」走：完整模式下用她这个会话绑定的模型，本机引擎里配的第三方服务商也可以；没有会话时才用手机上的 DeepSeek Key。连不上本机引擎时提示离线，不再误报「先在设置里配好模型」。
+- **酒馆直接用 App 里配好的第三方模型。** 酒馆还在 DeepSeek 官方渠道、又没填 Key 时，会把本机引擎里已经配好的 OpenAI 兼容服务商（连同手机上存的 Key 和请求头）加成酒馆渠道并切换过去，不用再配一遍；远程主机上的服务商不会自动接入。没有可用的服务商时，提示改为「还没配模型」，可以选填 DeepSeek Key，也可以添加任意渠道。
+- **动态壁纸下底栏不再有接缝。** 视频壁纸时，聊天底栏上方那条一像素的暗线去掉了，底栏和壁纸自然过渡。
+- **伙伴小屋「她的模型」不再竖排。** 模型名很长时不再把标题挤成一列一个字，名字单行显示、放不下就省略；「厂商/模型」格式里重复的厂商前缀会去掉（`deepseek/deepseek-v4.1-flash` 显示为 `V4.1 Flash`）。
+- **门廊细节加固。** 取消了的名片草稿不再继续请求模型；出门前和手动串门时，会重新核对名片是否已撤回、单个邻居的每日上限；`www.` 链接只在词首识别；信箱确认后少做无谓的重扫。
+
+### English
+
+A fix release for 1.8.0: the Porch and the Tavern now work with only a third-party model set up, and the video wallpaper and companion room read cleanly. If DSH Go helps you, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go).
+
+#### Fixes
+
+- **Porch visits no longer need a DeepSeek key.** Drafting her card, sending her visiting and return visits now follow "Her model": in Full mode, the model bound to her conversation, third-party providers on the on-device engine included; only without a conversation does it use the phone's DeepSeek key. An engine that can't be reached now reads as offline instead of "set up a model first".
+- **The Tavern uses third-party models already set up in the app.** On the built-in DeepSeek channel with no key, the Tavern adds an OpenAI-compatible provider set up on the on-device engine (with the key the phone keeps, and its headers) as a channel and switches to it, so nothing is set up twice; a remote host's providers are not taken automatically. With none available, the banner says no model is set up yet and offers a DeepSeek key or any channel.
+- **No seam above the bar on video wallpapers.** The one-pixel dark line above the chat bar is gone; the bar blends into the wallpaper.
+- **"Her model" no longer stacks vertically.** A long model name keeps to one line and is shortened when it doesn't fit, instead of squeezing the title one character per line; a `vendor/model` name drops the vendor when the model's own name repeats it (`deepseek/deepseek-v4.1-flash` shows as `V4.1 Flash`).
+- **Porch hardening.** A cancelled card draft no longer goes on to ask the model; outings and manual visits recheck a withdrawn card and per-neighbor daily caps; `www.` is recognized as a link only at the start of a word; mailbox acknowledgements skip needless rescans.
+
+## 1.8.0 · 2026-12-10
+
+### 中文
+
+这是一次分量很足的大版本更新，带来伙伴「门廊」、3D 鲸屿藏品、小屋全记录玻璃球、Ubuntu 目录共享以及一轮覆盖超长对话、酒馆、高刷续航与界面质感的深度优化。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，让更多人发现它！
+
+#### 新功能
+
+- **伙伴「门廊」：邻里、串门与明信片。** 伙伴小屋新增第 5 个页签「门廊」，可以按她的名字与设定替她起草「外出名片」（只读人设，不碰聊天与记忆），每一项都支持点哪里改哪里，Star 持有者还会自动带上编号鲸屿印记。通过一次性「结契码」（二维码、口令或 `dshgo://` 链接）即可和朋友结为邻居；选一份伴手礼和一句留言就能派她出门串门，外出期间名牌会实时显示去向，回来后双方都会收到一张明信片，可以翻看它俩的对话、收进手账本、派她回访，或是只读逛逛 TA 的鲸屿。支持调节自主出门频率、单邻每日上限以及一键「深潜模式」隐身；跨设备信件全程采用本地 X25519 + Ed25519 签名与 Noise IK 盲信箱密封，外发文本自动遮蔽手机号、邮箱、链接与本地路径。
+- **鲸屿 3D 盒庭藏品与视觉重做。** 新增离线程序化 3D 鲸屿盒庭藏品与全球顺号发号，每位收藏者都能拥有独一无二的编号岛屿，并可一键导出分享海报（固定总览正面机位，不受系统字号放大变形）。同步重做小屋暮色底色、读图渐变与加载态，修复窗外体积光穿墙与加载期遮挡状态栏的问题；关于页新增 3D 像素观星者铭牌。
+- **伙伴小屋视图记忆与全记录可调玻璃球。** 再次进入伙伴小屋会自动恢复上次选中的视图（舞台 / 半屏记录 / 全屏记录），不用每次反复切换。在全屏记录顶部新增居中「玻璃球」悬浮视窗，框住她的上半身与状态：双击玻璃球回到舞台、下拉切回半屏记录；**长按玻璃球**可单指拖动、双指缩放自定义构图（按不同模型分别记住位置，随时一键复位），展开记录时来源、笔记、地图与工作对话链接均可直接点开，静置时自动降帧省电。
+- **Android Ubuntu 目录共享（SAF）与根目录维护模式。** 在 **设置 → 引擎 → Ubuntu 目录共享** 中，支持通过 Android 存储访问框架（SAF）将 `/root/workspace` 开放给 MT 管理器、Material Files 等外部文件管理器，引擎运行期间即可并发读写，关闭开关后授权立即收回。同时提供「Ubuntu 根目录（维护模式）」，开启后自动停机并锁定启动入口，方便用外部文件管理器直接检修或替换 rootfs 里的配置与系统库，用完关闭即可一键恢复启动。
+- **抽屉「来过的日子」日历与高频效率功能。** 侧边栏顶部新增「来过 N 天」与月度泡泡日历「来过的日子」（带弹性数字滚动与项目 GitHub Star 计数），记录每一次相遇；「网页界面」入口整合进「模式」切换菜单，侧边栏更清爽。聊天中选中任意文字段落可直接点「引用」回复；Android 手机操控支持从 Markdown 导入技能脚本试跑；既有伙伴会话支持一键重绑并平滑接管旧版绑定。
+
+#### 性能与体验优化
+
+- **超长对话、冷启动与 120 Hz 高刷续航全面提速。** 重构超长对话（200+ 轮 / 600+ 工具调用）的列表行缓存、消息版本索引与 Markdown 局部缓存，流式输出和回翻历史大幅减少卡顿与重算；引入高刷智能回落机制，无交互时自动过滤空闲光标与桌宠帧让高刷屏顺滑省电，并自动暂停隐藏 WebView、复用液态玻璃滤镜路径、降低浮窗 Live2D 空闲读回频次，在保持原有画质的同时明显降低发热与耗电；并行初始化配置与密钥库、优化 Android 开屏等待与音效缓存、引擎模块按需懒加载并缓存 DNS 解析，冷启动与日常响应更轻快。
+- **酒馆与远程连接深度优化（35+ 项改进）。** 世界书扫描加入 bigram 预筛与按轮缓存，未读楼层按视口裁剪并延迟拷贝变量，跳过未变更画布的重复序列化与正则扫描，长剧情卡滑动和切换更跟手；远程会话控制合并为共享订阅中心，断连重连更稳；集中修复画布与视觉小说阅读位置保持、预设与全局正则异步保存、MVU 启动与续写顺序、快捷回复与音频面板控制以及脚本事件归属问题。
+- **聊天渐进模糊、自定义壁纸材质融合与全新动效细节。** 聊天顶 / 底栏（含新对话空态）改用 Impeller 连续着色器与羽化对齐，滚动时彻底消除消息边缘的模糊硬分界线；修复伙伴小屋底栏切换时液态滑块失效的问题；开启自定义壁纸时自动柔化卡片、行内代码、表格表头、提问输入框与工具/审批井表面，自然透出壁纸色调并保持清晰对比度；在 **设置 → 性能 → 动效细节** 新增可自由开关的克制动效，包括文字扫光、长按发送键弹簧展开玻璃工具栏、可选文字乱序解码（默认关闭）以及回底未读数字滚动与手绘打钩反馈；升级运行时安装页呼吸进度光环，并在升级或重置时隐藏首次引导步骤条。
+- **伙伴记忆、用量统计与多端稳定性加固。** 支持损坏记忆日志逐行恢复，在存储紧张、系统校时、编辑屏幕话术或流式生成中途停止（Gemini / OpenAI / Anthropic）时完整保留记忆与用量记录；优化 `tawcroot` 启动回退与缓存清理、ChatGPT 令牌刷新恢复、手机操控后台收尾清理，以及鸿蒙端本地附件持久化与桌面小组件状态同步。
+
+喜欢 1.8.0 的新功能和优化的话，别忘了去 [GitHub 点颗 Star](https://github.com/ccch1mneyyy/dsh-go) 或安利给身边的朋友，你的每一次支持都是我们持续打磨 DSH Go 的动力！
+
+### English
+
+This is a major release packing nearly 200 updates — introducing the Companion Porch, 3D Whale Island collectibles, the adjustable full-log glass ball, Android Ubuntu SAF directory sharing, and a deep round of full-stack performance and visual polish. If DSH Go helps you out, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go) — it really helps more people discover the project!
+
+#### New
+
+- **Companion Porch: neighbors, visits, and postcards.** Adds the Porch tab to the companion room. Draft an outfit card from her name and persona (never touching your chats or memories) and edit any field in place, with numbered Whale Island stamps for Star holders. Pair with friends using one-time codes, QR codes, or `dshgo://` links, then send her visiting with a small gift and note. Both homes receive a postcard containing the visit transcript, journal keeping, a return-visit button, and read-only access to the neighbor's Whale Island. Includes configurable autonomous visit pacing, per-neighbor daily caps, and one-tap hidden mode. Cross-device mail uses local X25519 + Ed25519 identities over a Noise IK blind mailbox and automatically masks phone numbers, emails, links, and local paths.
+- **3D Whale Island collectible & visual rework.** Adds an offline procedural 3D Whale Island diorama with global serial claiming and shareable posters framed from a fixed overview independent of system font scaling. Reworks the cabin dusk backdrop, reading gradients, and loading state, fixes stray exterior window beams and startup HUD overlap, and adds a 3D voxel Stargazer nameplate in About.
+- **Remembered room view & adjustable full-log glass ball.** Reopens the companion room in the view you last used (stage, half log, or full log). Over the full log, she sits inside a centered glass ball at the top — double-tap to return to stage, pull down to halve the log, or **long-press the glass ball** to pan with one finger and pinch-to-zoom with two (saved per model with one-tap Reset). Sources, notes, maps, and active chat links stay directly clickable over the open log, and the ball settles to a lower frame rate while at rest.
+- **Android Ubuntu directory sharing (SAF) & rootfs maintenance mode.** Under **Settings → Engine → Ubuntu directory sharing**, shares `/root/workspace` via Android's Storage Access Framework (SAF) with external file managers such as MT Manager and Material Files, supporting live concurrent access while the engine runs and revoking bookmarks immediately when turned off. Also includes a rootfs maintenance mode that stops and locks engine starts so you can safely inspect or repair system libraries and configs before resuming with one tap.
+- **Drawer visit calendar (`来过的日子`) & everyday upgrades.** Adds your active-day counter and a monthly bubble calendar with spring-rolling numbers and the live GitHub Star count at the top of the drawer, and moves Web UI cleanly into the mode switcher. You can now quote selected text passages directly in chats, import Markdown trial scripts in Android phone control, and smoothly rebind or adopt existing companion sessions.
+
+#### Performance & Experience Improvements
+
+- **Faster long threads, quicker cold starts & better 120 Hz battery life.** Rebuilds row caching, message-version indexing, and incremental Markdown caching for long chats (200+ turns / 600+ tool calls) to keep streaming and scrolling smooth; introduces automatic high-refresh-rate drop-back when idle, pauses hidden WebViews, reuses liquid-glass filters and paths, and cuts idle Live2D GPU readbacks to lower heat and battery drain without sacrificing visual quality; speeds up startup with parallel config/keystore initialization, lazy-loaded engine modules, DNS TTL caching, and on-demand phone-control polling.
+- **Tavern & remote connection overhaul (35+ improvements).** Adds bigram pre-filtering and per-turn caching for World Info scans, viewport-bounded live island views, deferred variable copies for unread floors, and skips redundant serialization and regex scans on unchanged canvases; unifies remote session subscriptions into a shared hub for smoother reconnects; and fixes reading-position preservation, async preset/regex saves, MVU startup/regenerate ordering, quick-reply/audio controls, and frame-scoped script events.
+- **Continuous progressive blur, wallpaper surface harmony & Motion details.** Switches chat top/bottom progressive blur (including the new-chat composer) to an Impeller continuous shader with aligned feathering to eliminate hard scroll seams; restores liquid pill sliding across companion room tabs; softens cards, inline code, table headers, recessed inputs, and tool/approval wells to blend harmoniously over custom wallpapers while keeping text crisp; adds configurable **Settings → Performance → Motion details** (Text Shimmer, long-press Send Expandable Toolbar, opt-in Text Scramble, rolling unread counters, and drawn-check feedback); and upgrades the runtime setup screen with a smooth breathing progress halo while hiding the first-run step bar during upgrades and resets.
+- **Companion memory, usage tracking & platform stability.** Adds line-by-line recovery for damaged memory journals and preserves memory logs, spoken screen history, and engine-reported usage across tight storage, clock adjustments, screen-line edits, and interrupted Gemini/OpenAI/Anthropic streams; refines `tawcroot` fallback and boot-cache teardown, ChatGPT token-rejection recovery, phone-control background cleanup, and HarmonyOS local attachment persistence and widget snapshot sync.
+
+If you enjoy 1.8.0, [starring DSH Go on GitHub](https://github.com/ccch1mneyyy/dsh-go) or sharing it with friends means a lot and keeps development going strong!
+
 ## 1.7.0 · 2026-12-06
 
 ### 中文

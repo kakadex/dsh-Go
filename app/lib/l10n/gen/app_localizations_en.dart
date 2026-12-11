@@ -3073,7 +3073,9 @@ class L10nEn extends L10n {
   String get botsFeaturedPlugins => 'Featured plugins';
 
   @override
-  String get botsPluginSource => 'Plugin info from dshfind';
+  String botsPluginSource(String source) {
+    return 'Plugin info from $source';
+  }
 
   @override
   String get botsPromptIdeas => 'Try this';
@@ -5671,6 +5673,18 @@ class L10nEn extends L10n {
   String get companionLogCollapse => 'Back to the room';
 
   @override
+  String get companionLogHalf => 'Half-screen log';
+
+  @override
+  String get companionOrbFrameHint => 'Drag to move her, pinch to resize';
+
+  @override
+  String get companionOrbFrameReset => 'Reset';
+
+  @override
+  String get companionOrbFrameDone => 'Done';
+
+  @override
   String get companionMenuHistory => 'View chat history';
 
   @override
@@ -5761,6 +5775,33 @@ class L10nEn extends L10n {
 
   @override
   String get companionGreetBack => 'Hm? Back again.';
+
+  @override
+  String get companionGreetEasterEgg => 'I heard ten knocks over on the About page... did you find the hidden pass?';
+
+  @override
+  String get companionGreetStargazer =>
+      'Whoa, I saw the star you lit for DSH Go! With your light ahead, the deep sea isn\'t dark at all.';
+
+  @override
+  String companionGreetWorkshopLikes(int total) {
+    return 'Good news! Your Workshop creations have reached $total likes — people really love them.';
+  }
+
+  @override
+  String companionGreetWorkshopLikesWork(String title, int total) {
+    return 'Good news! Your “$title” has reached $total likes — people really love it.';
+  }
+
+  @override
+  String companionGreetWorkshopDownloads(int total) {
+    return 'Whoa, your Workshop creations have been installed $total times already!';
+  }
+
+  @override
+  String companionGreetWorkshopDownloadsWork(String title, int total) {
+    return 'Whoa, your “$title” has been installed $total times already!';
+  }
 
   @override
   String get companionWake => 'Mm... I wasn\'t asleep. Just resting my eyes.';
@@ -6008,7 +6049,7 @@ class L10nEn extends L10n {
   String get companionModelTitle => 'Her model';
 
   @override
-  String get companionModelFullHint => 'Her conversation\'s model; her screen remarks and memory use it too';
+  String get companionModelFullHint => 'Screen remarks and memory use it too';
 
   @override
   String get companionModelFlash => 'DeepSeek Flash';
@@ -8250,6 +8291,57 @@ class L10nEn extends L10n {
 
   @override
   String get companionSpeechPullHint => 'Pull down for history';
+
+  @override
+  String get companionBindSessionTitle => 'Bind existing chat';
+
+  @override
+  String get companionBindSessionHint => 'Switch back to an earlier companion chat on this host';
+
+  @override
+  String get companionBindSessionSheetHint => 'Shows earlier companion chats on this host, including archived ones.';
+
+  @override
+  String get companionBindSessionDisconnected => 'Not connected to a host right now. Connect first to pick a chat.';
+
+  @override
+  String get companionBindSessionLoading => 'Looking for companion chats…';
+
+  @override
+  String get companionBindSessionEmpty => 'No other companion chats are available to bind on this host.';
+
+  @override
+  String get companionBindSessionLoadFailed => 'Couldn’t load the host’s chats right now. Try again later.';
+
+  @override
+  String get companionBindSessionCurrent => 'Current';
+
+  @override
+  String get companionBindSessionArchived => 'Archived';
+
+  @override
+  String get companionBindSessionConfirmTitle => 'Bind this chat?';
+
+  @override
+  String companionBindSessionConfirmBody(String title) {
+    return 'Her room will switch to “$title” and archive the current room chat on the host. If you asked her to forget something earlier, anything already written in the older chat stays there.';
+  }
+
+  @override
+  String get companionBindSessionConfirmAction => 'Bind';
+
+  @override
+  String get companionBindSessionDone => 'Switched back to that chat.';
+
+  @override
+  String get companionBindSessionUnsupported =>
+      'This host engine is too old to rebind an existing chat. Update the host first.';
+
+  @override
+  String get companionBindSessionInUse => 'That chat is already bound to another companion.';
+
+  @override
+  String get companionBindSessionFailed => 'Couldn’t bind that chat. Try again later.';
 
   @override
   String get automaticDiagnosticsRecover => 'Recover local records';
@@ -11035,6 +11127,97 @@ class L10nEn extends L10n {
   String get fileUploadFailed => 'Couldn’t send to the computer';
 
   @override
+  String get fileSharingTitle => 'Ubuntu directory sharing';
+
+  @override
+  String get fileSharingWorkspaceTitle => 'Share workspace directory';
+
+  @override
+  String get fileSharingWorkspaceHint =>
+      'Let external file managers or apps read and write /root/workspace while the engine runs.';
+
+  @override
+  String get fileSharingWorkspaceActive => 'Enabled: SAF-compatible apps can access /root/workspace.';
+
+  @override
+  String get fileSharingRootMaintenanceTitle => 'Ubuntu rootfs (maintenance mode)';
+
+  @override
+  String get fileSharingRootMaintenanceHint =>
+      'Advanced: stops the engine and locks startup so file managers can repair system libraries or config in rootfs.';
+
+  @override
+  String get fileSharingRootMaintenanceActive =>
+      'Maintenance mode active: engine startup is locked. Turn off when done.';
+
+  @override
+  String get fileSharingOpenFilesTitle => 'Open in file manager';
+
+  @override
+  String get fileSharingOpenFilesHint => 'Exposed via Android SAF only; this directory will not appear over USB (MTP).';
+
+  @override
+  String get fileSharingWorking => 'Working…';
+
+  @override
+  String get fileSharingEnableRootTitle => 'Turn on Ubuntu rootfs maintenance mode?';
+
+  @override
+  String get fileSharingEnableRootBody =>
+      'This stops Ubuntu and the DSH engine completely and locks engine startup so external edits won\'t collide with a running container.\n\nThe full rootfs (including system libraries, scripts, and config) will be exposed to SAF file managers you authorize. Turn maintenance mode off right after repairs to resume starting the engine.';
+
+  @override
+  String get fileSharingEnableRootConfirm => 'Stop engine and enable';
+
+  @override
+  String get fileSharingDisableRootTitle => 'Turn off maintenance mode and resume';
+
+  @override
+  String get fileSharingBannerTitle => 'Ubuntu rootfs maintenance mode is on';
+
+  @override
+  String get fileSharingBannerBody =>
+      'Engine startup is locked while rootfs is exposed to external file managers. Turn it off once repairs are done.';
+
+  @override
+  String get fileSharingBannerOpen => 'Mount guide';
+
+  @override
+  String get fileSharingBannerExitAndStart => 'Exit and start engine';
+
+  @override
+  String get fileSharingBannerExitOnly => 'Exit maintenance';
+
+  @override
+  String get fileSharingMountGuideTitle => 'How to mount DSH Go folders';
+
+  @override
+  String get fileSharingMountGuideBody =>
+      'Your system doesn\'t expose a built-in DocumentsUI picker (common on some custom Android ROMs). Mount manually with a SAF file manager:\n\n1. Open MT Manager or Material Files\n2. Choose \"Add local storage\" / \"Storage Access Framework\" in the sidebar\n3. Select the DSH Go workspace or rootfs entry to grant access\n\nNote: this folder won\'t appear over USB (MTP). Turning the switch off immediately revokes access for saved bookmarks.';
+
+  @override
+  String get fileSharingMountGuideEnableFirst =>
+      'Turn on Workspace sharing or Ubuntu rootfs maintenance mode first, then mount from your file manager.';
+
+  @override
+  String get fileSharingFailureAction => 'Rootfs maintenance';
+
+  @override
+  String get fileSharingEngineLocked => 'Rootfs maintenance mode (startup locked)';
+
+  @override
+  String get fileSharingUnavailable => 'Ubuntu directory sharing isn\'t supported in this version. Update the app.';
+
+  @override
+  String get fileSharingSaveFailed => 'Couldn\'t save directory sharing setting. Try again.';
+
+  @override
+  String get fileSharingErrorLocked => 'Rootfs maintenance mode is on. Turn it off before starting the engine.';
+
+  @override
+  String get fileSharingErrorFailed => 'Operation didn\'t finish. Check engine status and logs.';
+
+  @override
   String get harmonyUnknownResults =>
       'Some tool calls were interrupted with unknown outcomes (they may have run). Review them before using tools again.';
 
@@ -11445,6 +11628,12 @@ class L10nEn extends L10n {
   String get hubSessionLoadEarlier => 'Load earlier turns';
 
   @override
+  String get hubSessionShowInChat => 'Show in chat';
+
+  @override
+  String get hubSessionShowSteps => 'Show steps';
+
+  @override
   String get hubSessionError => 'Error';
 
   @override
@@ -11653,7 +11842,7 @@ class L10nEn extends L10n {
   String get hubPluginDetails => 'Plugin details';
 
   @override
-  String get hubPluginFeatured => 'Featured on dshfind';
+  String get hubPluginFeatured => 'Editor’s pick';
 
   @override
   String get hubPluginWebOnly => 'Web only';
@@ -11941,6 +12130,9 @@ class L10nEn extends L10n {
   String get hubAboutAuthor => 'Original author of DSH Go';
 
   @override
+  String get hubAboutWebsite => 'Personal website';
+
+  @override
   String get hubAboutBilibili => 'Bilibili profile';
 
   @override
@@ -12016,6 +12208,363 @@ class L10nEn extends L10n {
 
   @override
   String get hubQuickPanelItemsNone => 'Nothing chosen: a left swipe won\'t open it';
+
+  @override
+  String easterEggKnockHint(int remaining) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: '$remaining knocks left',
+      one: '1 knock left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String easterEggKeepsakePill(int unlocked, int total) {
+    return '$unlocked/$total keepsakes';
+  }
+
+  @override
+  String get easterEggTicketEyebrow => 'DEEP-SEA SONAR · HIDDEN CHANNEL';
+
+  @override
+  String get easterEggTicketTitle => 'You found the door under the chimney';
+
+  @override
+  String get easterEggTicketBody =>
+      'Thanks for tapping all the way down here. DSH Go is a little flying fish swimming inside your phone—may it help turn your wildest ideas into reality.';
+
+  @override
+  String get easterEggTicketFirstEcho => 'First echo';
+
+  @override
+  String get easterEggTicketHull => 'Hull';
+
+  @override
+  String get easterEggTicketBadges => 'Keepsakes';
+
+  @override
+  String get easterEggOpenCabinet => 'Open keepsake box';
+
+  @override
+  String get easterEggKeepTicket => 'Keep pass';
+
+  @override
+  String get easterEggCabinetTitle => 'Deep-sea keepsakes';
+
+  @override
+  String get easterEggCabinetSubtitle => 'Quiet marks along the voyage, ready for future flying-fish cards';
+
+  @override
+  String get easterEggViewTicket => 'View boarding pass';
+
+  @override
+  String get easterEggBadgeUnlit => 'Unlit';
+
+  @override
+  String get easterEggBadgeKnockerTitle => 'Chimney Knocker';
+
+  @override
+  String get easterEggBadgeKnockerDesc => 'Ten knocks on the author\'s name woke an echo down the chimney';
+
+  @override
+  String get easterEggBadgeNightTitle => 'Night Watch';
+
+  @override
+  String get easterEggBadgeNightDesc => 'Tuned in to the deep sea during the quiet hours after midnight';
+
+  @override
+  String get easterEggBadgeNightHint => 'Clue: Visit here between midnight and 5:00 AM';
+
+  @override
+  String get easterEggBadgeCabinTitle => 'Cabin Confidant';
+
+  @override
+  String get easterEggBadgeCabinDesc => 'Someone lives in the Companion Cabin to share the secret';
+
+  @override
+  String get easterEggBadgeCabinHint => 'Clue: Invite someone into the Companion Cabin and hear what she says';
+
+  @override
+  String get easterEggBadgeVoyagerTitle => 'Horizon Voyager';
+
+  @override
+  String get easterEggBadgeVoyagerDesc => 'Visited the chimneys.ai shore or linked a distant host';
+
+  @override
+  String get easterEggBadgeVoyagerHint => 'Clue: Visit chimneys.ai above, or add a remote host';
+
+  @override
+  String get easterEggBadgeWorkshopTitle => 'Workshop Creator';
+
+  @override
+  String get easterEggBadgeWorkshopDesc => 'Your creation is live in the Workshop for other captains to enjoy';
+
+  @override
+  String get easterEggBadgeWorkshopHint => 'Clue: Publish an approved creation in the Workshop';
+
+  @override
+  String get stargazerBadgeTitle => 'Stargazer';
+
+  @override
+  String stargazerBadgeDesc(String login) {
+    return 'Lit a star for DSH Go on GitHub · Engraved for @$login';
+  }
+
+  @override
+  String get stargazerBadgeHint =>
+      'Clue: Star DSH Go on GitHub and verify on the About page to forge this gilded medal';
+
+  @override
+  String get stargazerInviteEyebrow => 'STARGAZER · KEEPSAKE MEDAL';
+
+  @override
+  String get stargazerInviteTitle => 'Stargazer Pixel Tag';
+
+  @override
+  String get stargazerInviteBody => 'Star on GitHub to inlay the gold star & stamp the back';
+
+  @override
+  String get stargazerInviteAction => 'Inspect';
+
+  @override
+  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
+
+  @override
+  String get stargazerPlaqueTitle => 'Tap to inspect in 3D';
+
+  @override
+  String get stargazerTiltHint => 'Drag 360° to inspect · Flip to view back stamp';
+
+  @override
+  String get stargazerSheetTitle => 'Inspect Tag';
+
+  @override
+  String get stargazerInspectFront => 'Front';
+
+  @override
+  String get stargazerInspectBack => 'Back';
+
+  @override
+  String get stargazerInspectZoom => 'Macro';
+
+  @override
+  String get stargazerSheetLead =>
+      'Every GitHub Star is a beacon guiding this little flying fish farther out to sea. Verify with read-only zero-scope GitHub access to engrave your handle forever.';
+
+  @override
+  String get stargazerSignInTitle => 'Connect GitHub to verify Star';
+
+  @override
+  String get stargazerSignInLead => 'Reads only your public profile and public star status (no repo or write scopes).';
+
+  @override
+  String stargazerVerifySignedIn(String login) {
+    return 'Verify @$login & forge medal';
+  }
+
+  @override
+  String get stargazerConnectAndVerify => 'Connect GitHub & verify';
+
+  @override
+  String get stargazerOpenRepo => 'Star DSH Go on GitHub';
+
+  @override
+  String stargazerChecking(String login) {
+    return 'Checking GitHub star status for @$login…';
+  }
+
+  @override
+  String stargazerNotYetStarred(String login) {
+    return 'Connected as @$login, but no star found on the repo yet. Star the repo below, then tap Verify again to forge your medal!';
+  }
+
+  @override
+  String get stargazerVerifyAgain => 'Starred it — verify again';
+
+  @override
+  String get stargazerNetworkError => 'Couldn\'t reach GitHub right now. Please try again in a moment.';
+
+  @override
+  String get stargazerUnconfigured => 'GitHub sign-in isn\'t configured in this build.';
+
+  @override
+  String get stargazerForgedTitle => 'Your Gilded Star Medal is forged';
+
+  @override
+  String get stargazerForgedBody =>
+      'Displayed permanently on About and in your Keepsake Box—and someone in the Companion Cabin has a thank-you waiting for you.';
+
+  @override
+  String get stargazerEngravedAccount => 'Engraved for';
+
+  @override
+  String get stargazerEngravedDate => 'Starred on';
+
+  @override
+  String get stargazerSwitchAccount => 'Switch GitHub account';
+
+  @override
+  String get whaleIslandTitle => 'Whale Island · 3D Cabin';
+
+  @override
+  String whaleIslandNumberedTitle(int serialNo) {
+    return 'Whale Island #$serialNo';
+  }
+
+  @override
+  String get whaleIslandCardLitPendingSubtitle => 'The warm lamp is lit · Sync your global island number';
+
+  @override
+  String get whaleIslandOneTapStarCta => 'Star on GitHub & claim your island';
+
+  @override
+  String whaleIslandVerifyNowSignedIn(String login) {
+    return 'Already starred? Verify @$login';
+  }
+
+  @override
+  String get whaleIslandVerifyNowConnect => 'Already starred? Connect GitHub to claim';
+
+  @override
+  String get whaleIslandReturnGuideSignedIn =>
+      'Return here after starring—we\'ll verify and engrave your number automatically';
+
+  @override
+  String get whaleIslandReturnGuideSignIn =>
+      'Once you\'ve starred, connect GitHub in one step to claim your unique number';
+
+  @override
+  String whaleIslandDaysTogether(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days together',
+      one: '1 day together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whaleIslandMoodNight => 'Night';
+
+  @override
+  String get whaleIslandMoodSunset => 'Sunset';
+
+  @override
+  String get whaleIslandMoodMorning => 'Morning';
+
+  @override
+  String get whaleIslandCamOverview => 'Overview';
+
+  @override
+  String get whaleIslandCamWhale => 'Whale';
+
+  @override
+  String get whaleIslandCamPlaque => 'Plaque';
+
+  @override
+  String get whaleIslandSyncNumber => 'Sync island number';
+
+  @override
+  String get whaleIslandSyncingNumber => 'Claiming your global island number…';
+
+  @override
+  String get whaleIslandClaimSyncError =>
+      'Your Star is verified! Couldn\'t reach the island registry right now—tap Sync island number anytime to claim your sequential number.';
+
+  @override
+  String get whaleIslandClaimUnauthorized =>
+      'Your GitHub sign-in expired. Reconnect GitHub to sync your island number.';
+
+  @override
+  String get whaleIslandStageLoading => 'Lighting the 3D cabin lamp…';
+
+  @override
+  String get whaleIslandStageUnavailable => 'Couldn\'t load the 3D Whale Island scene right now. Please try again.';
+
+  @override
+  String get whaleIslandZeroScopeNote => 'Zero write scope · Checks public star status only';
+
+  @override
+  String whaleIslandUnlockCelebration(int serialNo) {
+    return 'Welcome home, keeper of Whale Island #$serialNo';
+  }
+
+  @override
+  String whaleIslandStatsScarcity(int claimed, String nextSerial) {
+    return '$claimed stargazers settled · Next NO. $nextSerial';
+  }
+
+  @override
+  String get whaleIslandSettingsEntryTitle => 'Whale Island · 3D Diorama';
+
+  @override
+  String get whaleIslandSettingsEntryUnlit => 'Star to claim your own number';
+
+  @override
+  String get whaleIslandEntryValueUnlit => 'Star to claim';
+
+  @override
+  String whaleIslandSettingsEntryLit(int serial) {
+    return 'Island #$serial · Enter 360° diorama';
+  }
+
+  @override
+  String get whaleIslandStarPromptCardTitle => 'Star to claim your unique numbered 3D diorama';
+
+  @override
+  String get whaleIslandStarPromptCardSub => '829,440 unique rooms · Embossed serial nameplate';
+
+  @override
+  String get whaleIslandStarPromptPreviewBtn => 'Preview 3D';
+
+  @override
+  String get whaleIslandPosterBtn => 'Card';
+
+  @override
+  String get whaleIslandPosterTitle => 'Whale Island card';
+
+  @override
+  String get whaleIslandPosterSave => 'Save to Photos';
+
+  @override
+  String get whaleIslandPosterShare => 'Share card';
+
+  @override
+  String get whaleIslandPosterSaved => 'Saved to Photos';
+
+  @override
+  String get whaleIslandPosterSaveFailed => 'Couldn\'t save—try system share instead';
+
+  @override
+  String get whaleIslandPosterUnlitHint => 'Star DSH Go to get your number';
+
+  @override
+  String get whaleIslandCardUnnumbered => 'Whale Island · unnumbered';
+
+  @override
+  String get whaleIslandCardPalette => 'Card colours';
+
+  @override
+  String get whaleIslandCardVerseCreamStudio => 'Afternoon light on the canvas.\nNothing is in a hurry.';
+
+  @override
+  String get whaleIslandCardVerseMidnightGalaxy => 'Deep in the night,\nthe stars and the lamp are still awake.';
+
+  @override
+  String get whaleIslandCardVerseForestLetter =>
+      'Halfway through a letter,\nthe trees outside turned a little greener.';
+
+  @override
+  String get whaleIslandCardVerseSunsetAmber => 'As the sun went down,\nthe little house lit up.';
+
+  @override
+  String get whaleIslandCardVerseDeepseaCabin => 'Outside, the deep sea.\nInside, a warm lamp.';
+
+  @override
+  String get whaleIslandCardVerseSakuraLoft => 'The tea half cold,\nthe blossoms still falling.';
 
   @override
   String get iosSaveToFiles => 'Save to Files';
@@ -13102,8 +13651,131 @@ class L10nEn extends L10n {
 
   @override
   String marketCombinedCount(int count) {
-    return '$count plugins';
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugins', one: '1 plugin');
+    return '$_temp0';
   }
+
+  @override
+  String get marketViewOfficial => 'DSH Go Market';
+
+  @override
+  String get marketViewCommunity => 'Community';
+
+  @override
+  String get marketAllCategories => 'All categories';
+
+  @override
+  String get marketResetFilters => 'Reset filters';
+
+  @override
+  String get marketNoFilteredPlugins => 'No matching plugins';
+
+  @override
+  String get marketSourcePro => 'DSH Market Pro';
+
+  @override
+  String get marketSourceDshfind => 'dshfind';
+
+  @override
+  String get marketSwitchSource => 'Switch source';
+
+  @override
+  String get marketSourceNotePro =>
+      'Third-party community directory maintained by Bruce Van (MIT). Not an official DSH Go service; listing is not a security review.';
+
+  @override
+  String get marketSourceNoteDshfind =>
+      'Third-party community directory from dshfind. Not an official DSH Go service; listing is not a security review.';
+
+  @override
+  String get marketOfficialEmpty => 'No plugins in the official market yet';
+
+  @override
+  String get marketTagsTitle => 'Tags';
+
+  @override
+  String get marketFeaturesTitle => 'DSH Go features';
+
+  @override
+  String get marketFeatureNativeSlots => 'Native slots';
+
+  @override
+  String get marketFeatureNativeCards => 'Native cards';
+
+  @override
+  String get marketFeatureMedia => 'Media generation';
+
+  @override
+  String get marketFeatureSettingsPage => 'Native settings';
+
+  @override
+  String get marketGitBadge => 'Git';
+
+  @override
+  String get marketGitInstallNote => 'This plugin installs from a Git repository and requires access to GitHub.';
+
+  @override
+  String get marketSortLabel => 'Sort';
+
+  @override
+  String get marketSortDefault => 'Default';
+
+  @override
+  String get marketSortTrending => 'Trending';
+
+  @override
+  String get marketSortDownloads => 'Most installed';
+
+  @override
+  String get marketSortLikes => 'Most liked';
+
+  @override
+  String get marketSortNewest => 'Newest';
+
+  @override
+  String get marketStatsDownloads => 'Installs';
+
+  @override
+  String get marketStatsLikes => 'Likes';
+
+  @override
+  String get marketLikeAction => 'Like';
+
+  @override
+  String get marketLikedAction => 'Liked';
+
+  @override
+  String get marketLikeRateLimited => 'Too many requests. Try again shortly.';
+
+  @override
+  String get marketLikeFailed => 'Couldn\'t save. Try again later.';
+
+  @override
+  String get marketReactionsTitle => 'Community impressions';
+
+  @override
+  String get marketReactionsHint => 'Pick up to 2';
+
+  @override
+  String get marketReactionsLimitNotice => 'You can choose up to 2 tags';
+
+  @override
+  String get marketReactionStable => 'Reliable';
+
+  @override
+  String get marketReactionAdapted => 'Well adapted';
+
+  @override
+  String get marketReactionUseful => 'Useful';
+
+  @override
+  String get marketReactionCute => 'Great look';
+
+  @override
+  String get marketReactionPolished => 'Polished';
+
+  @override
+  String get marketReactionFun => 'Fun';
 
   @override
   String get mediaGenerateTile => 'Create';
@@ -13770,6 +14442,36 @@ class L10nEn extends L10n {
   @override
   String get performanceFluidHint =>
       'Springy releases, a soft glow under your finger, cards that open into pages. Costs almost no battery';
+
+  @override
+  String get performanceMotionDetails => 'Motion details';
+
+  @override
+  String get performanceMotionDetailsHint => 'Tune progressive blur, shimmer, and text reveal';
+
+  @override
+  String get performanceProgressiveBlur => 'Progressive edge blur';
+
+  @override
+  String get performanceProgressiveBlurHint => 'Soften content fading under top and bottom bars';
+
+  @override
+  String get performanceTextShimmer => 'Thinking text shimmer';
+
+  @override
+  String get performanceTextShimmerHint => 'Subtle sheen across thinking and active status labels';
+
+  @override
+  String get performanceTextScramble => 'Text scramble reveal';
+
+  @override
+  String get performanceTextScrambleHint => 'Decode-style character transition on status and title changes';
+
+  @override
+  String get performanceDynamicToolbar => 'Dynamic toolbar motion';
+
+  @override
+  String get performanceDynamicToolbarHint => 'Spring transitions when toolbars expand and settle';
 
   @override
   String get performanceFollowMode => 'Follow the performance mode';
@@ -15959,6 +16661,50 @@ class L10nEn extends L10n {
   String get phoneSkillsTitle => 'Phone skills';
 
   @override
+  String get phoneSkillImport => 'Import a phone skill';
+
+  @override
+  String get phoneSkillImportHint => 'Choose a UTF-8 .md file';
+
+  @override
+  String get phoneSkillImportPreview => 'Import preview';
+
+  @override
+  String get phoneSkillImportPreviewHint => 'This is what will be saved. Importing does not run a phone task.';
+
+  @override
+  String get phoneSkillImportConfirm => 'Import skill';
+
+  @override
+  String get phoneSkillImportDone => 'Phone skill imported';
+
+  @override
+  String get phoneSkillImportExtension => 'Choose a .md file.';
+
+  @override
+  String get phoneSkillImportEncoding => 'The file is not valid UTF-8 text.';
+
+  @override
+  String get phoneSkillImportFileTooLarge => 'The file is too large. The limit is 96 KiB.';
+
+  @override
+  String get phoneSkillImportTextTooLong => 'The skill text is too long. The limit is 32,768 UTF-16 code units.';
+
+  @override
+  String get phoneSkillImportReadFailed => 'Could not read the file. Choose a file again.';
+
+  @override
+  String get phoneSkillImportInvalid => 'This is not a valid phone skill. Check the skill metadata and body format.';
+
+  @override
+  String get phoneSkillImportDuplicate =>
+      'A skill with this name already exists and was not overwritten. Change the skill name in the file and import again.';
+
+  @override
+  String get phoneSkillImportCheckList =>
+      'There was a problem saving. Check the list first to see if the skill was imported.';
+
+  @override
   String get phoneSkillsSummaryNone => 'Things DSH gets done become skills here';
 
   @override
@@ -16030,7 +16776,7 @@ class L10nEn extends L10n {
   String get phoneSkillStateSuspendedMisses => 'Turned off · not working lately';
 
   @override
-  String get phoneSkillSourceWritten => 'Written at your request';
+  String get phoneSkillSourceWritten => 'Added manually';
 
   @override
   String get phoneSkillUse => 'Use this skill';
@@ -17188,9 +17934,9 @@ class L10nEn extends L10n {
   String get pluginsAll => 'All';
 
   @override
-  String pluginsMarketCount(int count) {
+  String pluginsMarketCount(int count, String source) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugins', one: '1 plugin');
-    return '$_temp0 · from dshfind';
+    return '$_temp0 · from $source';
   }
 
   @override
@@ -18147,6 +18893,50 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsLoadRemoteLogs => 'Check the engine logs on this host.';
+
+  @override
+  String get pluginsWorkshopSection => 'Workshop items';
+
+  @override
+  String pluginsWorkshopCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workshop items',
+      one: '1 workshop item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pluginsWorkshopNotFound => 'Not found in Workshop';
+
+  @override
+  String get pluginsWorkshopUnavailable => 'Not available from Workshop';
+
+  @override
+  String get pluginsWorkshopNeedHostForPlugins => 'Connect a host that can install plugins';
+
+  @override
+  String get pluginsWorkshopShareTitle => 'Share setup';
+
+  @override
+  String get pluginsWorkshopShareDefaultName => 'My setup';
+
+  @override
+  String get pluginsWorkshopShareNameHint => 'Setup name (optional)';
+
+  @override
+  String get pluginsWorkshopKindPet => 'Pixel pet';
+
+  @override
+  String get pluginsWorkshopKindCompanion => 'Companion';
+
+  @override
+  String get pluginsWorkshopKindTheme => 'Theme';
+
+  @override
+  String get pluginsWorkshopInstallFailed => 'Couldn’t install from Workshop';
 
   @override
   String get plugslotsSurfaceComposerTools => 'Plus panel tools';
@@ -21025,6 +21815,9 @@ class L10nEn extends L10n {
   String get searchKwFluidMotion => 'fluid,spring,bounce,glow,smooth';
 
   @override
+  String get searchKwMotionDetails => 'motion details,progressive blur,shimmer,scramble,toolbar';
+
+  @override
   String get searchKwNotifyEnabled => 'notifications on,turn off notifications';
 
   @override
@@ -21078,6 +21871,15 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwWorkspaceRecovery => 'workspace,index,recovery,rescue,missing chats,chats won\'t open';
+
+  @override
+  String get searchKwWorkspaceShare => 'workspace sharing,SAF,DocumentsProvider,folder,MT Manager,external access';
+
+  @override
+  String get searchKwRootMaintenance => 'rootfs,maintenance mode,repair,libc,SAF,lock startup,chroot';
+
+  @override
+  String get searchKwOpenDocumentsUi => 'file manager,mount,SAF,Material Files,MT Manager,DocumentsUI';
 
   @override
   String get searchKwAddProvider => 'add model,new provider,custom model,base url';
@@ -21174,6 +21976,13 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwQuickPanel => 'swipe,left swipe,shortcuts,gesture,quick panel,quick access';
+
+  @override
+  String get searchNeedsSlimShown => 'Put away in Simple mode';
+
+  @override
+  String get searchKwSlimMode =>
+      'simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,whale island,community,forum';
 
   @override
   String get selfUpdateTransport => 'Installation route';
@@ -21644,6 +22453,30 @@ class L10nEn extends L10n {
 
   @override
   String get shellGetStarted => 'Start';
+
+  @override
+  String get shellOfficialChannelsTitle => 'Download only from official channels';
+
+  @override
+  String get shellOfficialChannelsMessage =>
+      'Unofficial websites and modified builds posing as DSH Go have appeared and may contain malware. Download only from the official channels below, never from third-party sources.';
+
+  @override
+  String get shellOfficialDownloadSection => 'Official download channels';
+
+  @override
+  String get shellOfficialGithubRepo => 'GitHub repository';
+
+  @override
+  String get shellOfficialWebsite => 'Official website';
+
+  @override
+  String shellOfficialAuthorSection(String author) {
+    return 'Author profiles · $author';
+  }
+
+  @override
+  String get shellOfficialChannelsContinue => 'I understand, continue';
 
   @override
   String get shellUsagePrivacyNotice => 'Use and privacy notice';
@@ -22536,6 +23369,535 @@ class L10nEn extends L10n {
   String shellQuickPanelHint(String path) {
     return 'Change these in $path';
   }
+
+  @override
+  String get slimTitle => 'Simple mode';
+
+  @override
+  String get slimFooter =>
+      'Only what\'s on shows up; anything off leaves the drawer, Settings and the tips. Its data stays, and it comes back when you turn it on. Putting the companion room away also turns off Stay with me.';
+
+  @override
+  String slimInterfaceValue(String mode) {
+    return '$mode · Simple';
+  }
+
+  @override
+  String get slimPets => 'Pet';
+
+  @override
+  String get slimWhaleIsland => 'Whale Island card';
+
+  @override
+  String get slimCompanionDetail => 'Someone to talk to who remembers you';
+
+  @override
+  String get slimTavernDetail => 'Import a character card and start a story';
+
+  @override
+  String get slimPetsDetail => 'The little pet keeping you company in chats';
+
+  @override
+  String get slimWhaleIslandDetail => 'A one-of-a-kind 3D island, just yours';
+
+  @override
+  String get slimCommunityDetail => 'The forum and the groups';
+
+  @override
+  String get slimStepTitle => 'Keep it simple?';
+
+  @override
+  String get slimStepMessage =>
+      'DSH Go does a lot. Put away what you won\'t use; change it anytime in Settings › Interface.';
+
+  @override
+  String get slimStepFull => 'Everything';
+
+  @override
+  String get slimStepFullDetail => 'Every feature stays';
+
+  @override
+  String get slimStepSlimDetail => 'Leave out what you won\'t use';
+
+  @override
+  String get slimPickTitle => 'What won\'t you use?';
+
+  @override
+  String get slimPickMessage =>
+      'Ticked ones are put away with their data kept. Bring them back anytime in Settings › Interface.';
+
+  @override
+  String get slimPickConfirm => 'Put these away';
+
+  @override
+  String get porchTab => 'Porch';
+
+  @override
+  String get porchTitle => 'Porch';
+
+  @override
+  String porchPulse(int online, int today) {
+    final intl.NumberFormat onlineNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String onlineString = onlineNumberFormat.format(online);
+    final intl.NumberFormat todayNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String todayString = todayNumberFormat.format(today);
+
+    return '$onlineString in tune now · $todayString by the sea today';
+  }
+
+  @override
+  String get porchPulseHidden => 'Diving · neighbors can\'t find your home for now';
+
+  @override
+  String get porchCardSection => 'Outfit card';
+
+  @override
+  String get porchCardHint => 'Neighbors see only what\'s on this card';
+
+  @override
+  String get porchCardPending => 'Not at the post office yet; it goes out once you\'re online';
+
+  @override
+  String get porchCardDraftBadge => 'Draft';
+
+  @override
+  String get porchCardDrafting => 'She\'s picking what to wear…';
+
+  @override
+  String get porchCardRedraft => 'Try another';
+
+  @override
+  String get porchCardWear => 'Wear this out';
+
+  @override
+  String get porchCardStart => 'Draft one for her';
+
+  @override
+  String get porchCardStartBody =>
+      'Written from her name and persona only — never her memory or chats. Nothing goes out until you confirm.';
+
+  @override
+  String porchCardOwnerLine(String owner) {
+    return '$owner\'s companion';
+  }
+
+  @override
+  String get porchCardShowCode => 'Pairing code';
+
+  @override
+  String get porchCardTapToEdit => 'Tap anything to edit it';
+
+  @override
+  String get porchStampVisitor => 'VISITOR';
+
+  @override
+  String porchStampSerial(String serial) {
+    return 'NO. $serial';
+  }
+
+  @override
+  String get porchEditName => 'Her name';
+
+  @override
+  String get porchEditOwner => 'What neighbors call you';
+
+  @override
+  String get porchEditPersona => 'One line about her';
+
+  @override
+  String get porchEditTags => 'Interests';
+
+  @override
+  String get porchEditTagsHint => 'Separate with spaces, up to 3';
+
+  @override
+  String get porchEditGreeting => 'Greeting at the door';
+
+  @override
+  String get porchEditDone => 'Done';
+
+  @override
+  String get porchInbox => 'Mailbox';
+
+  @override
+  String get porchInboxEmpty =>
+      'No letters yet. Once you have neighbors, their companions drop by and leave a postcard.';
+
+  @override
+  String porchInboxAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String get porchJournal => 'Journal';
+
+  @override
+  String get porchJournalEmpty => 'Postcards you keep will live here.';
+
+  @override
+  String porchPostcardCame(String fish) {
+    return '$fish came by';
+  }
+
+  @override
+  String porchPostcardWent(String fish, String owner) {
+    return '$fish visited $owner\'s';
+  }
+
+  @override
+  String porchPostcardVisitedHome(String guest, String host) {
+    return '$guest visited $host\'s home';
+  }
+
+  @override
+  String porchPostcardVisitedYou(String guest) {
+    return '$guest came to visit you';
+  }
+
+  @override
+  String get porchPostcardTo => 'To';
+
+  @override
+  String get porchPostcardFrom => 'From';
+
+  @override
+  String get porchPostcardGifts => 'Gifts exchanged';
+
+  @override
+  String porchPostcardTranscript(int count) {
+    return 'Read their conversation · $count lines';
+  }
+
+  @override
+  String get porchPostcardTranscriptHide => 'Hide the conversation';
+
+  @override
+  String get porchPostcardIsland => 'Visit their island';
+
+  @override
+  String get porchPostcardKeep => 'Keep in journal';
+
+  @override
+  String get porchPostcardKept => 'In your journal';
+
+  @override
+  String get porchPostcardReturn => 'Send her back to visit';
+
+  @override
+  String get porchPostmarkTown => 'WHALE POST';
+
+  @override
+  String get porchNeighbors => 'Neighbors';
+
+  @override
+  String get porchNeighborsEmpty =>
+      'No neighbors yet. Send a friend your pairing code — one scan and you\'re neighbors.';
+
+  @override
+  String get porchPair => 'Add a neighbor';
+
+  @override
+  String get porchVisit => 'Visit';
+
+  @override
+  String get porchVisitingNow => 'She\'s here';
+
+  @override
+  String porchNeighborOwner(String owner) {
+    return '$owner\'s';
+  }
+
+  @override
+  String porchNeighborSince(String date) {
+    return 'Neighbors since $date';
+  }
+
+  @override
+  String porchNeighborLastVisit(String date) {
+    return 'Last visit: $date';
+  }
+
+  @override
+  String get porchNeighborRemove => 'Unpair';
+
+  @override
+  String porchNeighborRemoveBody(String fish) {
+    return 'Unpair from $fish? Postcards in your journal stay.';
+  }
+
+  @override
+  String get porchNeighborBlock => 'Unpair and block';
+
+  @override
+  String get porchVisitTitle => 'Pack a little bag';
+
+  @override
+  String porchVisitTo(String owner, String fish) {
+    return 'Off to see $fish at $owner\'s';
+  }
+
+  @override
+  String get porchVisitGiftLabel => 'Bring a little gift';
+
+  @override
+  String get porchGiftTea => 'Hot tea';
+
+  @override
+  String get porchGiftPebble => 'Rain pebble';
+
+  @override
+  String get porchGiftBookmark => 'Bookmark';
+
+  @override
+  String get porchGiftShell => 'Glowing shell';
+
+  @override
+  String get porchGiftNone => 'Just stroll';
+
+  @override
+  String get porchVisitNoteLabel => 'A word to pass along';
+
+  @override
+  String get porchVisitNoteHint => 'Optional — she\'ll improvise';
+
+  @override
+  String get porchVisitGo => 'Set off';
+
+  @override
+  String get porchVisitCost => 'Her trips and the neighbors she hosts both use your model quota.';
+
+  @override
+  String porchAwayStatus(String owner) {
+    return 'Visiting $owner\'s';
+  }
+
+  @override
+  String get porchHomecomingOpen => 'See the postcard';
+
+  @override
+  String get porchPairTitle => 'Pair';
+
+  @override
+  String get porchPairMine => 'My code';
+
+  @override
+  String get porchPairScan => 'Scan';
+
+  @override
+  String porchPairExpiry(int minutes) {
+    return 'Valid for $minutes min · share it with several friends';
+  }
+
+  @override
+  String porchPairArrived(String names) {
+    return 'New neighbors: $names';
+  }
+
+  @override
+  String get porchNeighborSearch => 'Find a neighbor by name, owner or tag';
+
+  @override
+  String porchNeighborSearchEmpty(String query) {
+    return 'No neighbor matches “$query”';
+  }
+
+  @override
+  String get porchNeighborPin => 'Pin';
+
+  @override
+  String get porchNeighborUnpin => 'Unpin';
+
+  @override
+  String get porchNeighborPinned => 'Pinned';
+
+  @override
+  String get porchNeighborUnpinned => 'Unpinned';
+
+  @override
+  String get porchPairCopy => 'Copy link';
+
+  @override
+  String get porchPairCopied => 'Copied — send it to a friend';
+
+  @override
+  String get porchPairPasteHint => 'Or paste a link a friend sent';
+
+  @override
+  String get porchPairPasteGo => 'Pair';
+
+  @override
+  String porchPairDone(String fish) {
+    return 'You and $fish are neighbors now';
+  }
+
+  @override
+  String get porchPairNeedsCard => 'Dress her in an outfit card first, so neighbors know who she is.';
+
+  @override
+  String get porchPairIncoming => 'A pairing code arrived';
+
+  @override
+  String get porchPairIncomingBody => 'Once paired, your companions can visit each other and send postcards.';
+
+  @override
+  String get porchPairNeedsCardFirst =>
+      'First make her an outfit card on the porch of the companion room, then open this link again.';
+
+  @override
+  String get porchSettings => 'Pace & privacy';
+
+  @override
+  String get porchPace => 'Visit pace';
+
+  @override
+  String get porchPaceAuto => 'How often she goes out on her own';
+
+  @override
+  String get porchPaceManual => 'Only when I send her';
+
+  @override
+  String get porchPaceDaily => 'Every day';
+
+  @override
+  String get porchPaceEvery3 => 'Every 3 days';
+
+  @override
+  String get porchPaceWeekly => 'Every week';
+
+  @override
+  String get porchPaceCustom => 'Custom';
+
+  @override
+  String porchPaceEveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: 'Every $days days', one: 'Every day');
+    return '$_temp0';
+  }
+
+  @override
+  String get porchPaceCap => 'Most visits to one neighbor a day';
+
+  @override
+  String get porchPaceCapNone => 'No limit';
+
+  @override
+  String porchPaceCapTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count times', one: 'Once');
+    return '$_temp0';
+  }
+
+  @override
+  String get porchPaceNote =>
+      'On her own, she picks the neighbor she hasn\'t seen the longest and brings something on a whim.';
+
+  @override
+  String get porchSharePulse => 'Count me in the pulse';
+
+  @override
+  String get porchSharePulseHint => 'One anonymous heartbeat, renewed daily, no IP kept';
+
+  @override
+  String get porchHidden => 'Dive out of sight';
+
+  @override
+  String get porchHiddenHint => 'Takes down your card and stops the heartbeat; your journal stays';
+
+  @override
+  String get porchFailOffline => 'Can\'t reach the surface — try again later';
+
+  @override
+  String get porchFailInviteInvalid => 'That isn\'t a pairing code';
+
+  @override
+  String get porchFailInviteExpired => 'This code has expired — ask your friend for a new one';
+
+  @override
+  String get porchFailInviteUsed => 'This code was already used';
+
+  @override
+  String get porchFailAlreadyNeighbors => 'You\'re already neighbors';
+
+  @override
+  String get porchFailOwnInvite => 'That\'s your own code';
+
+  @override
+  String get porchFailPrivateText => 'The card seems to hold something private — edit it first';
+
+  @override
+  String get porchFailDailyCap => 'She\'s already visited them today';
+
+  @override
+  String get porchFailOuting => 'She isn\'t back yet';
+
+  @override
+  String get porchFailNeighborGone => 'They\'re diving out of sight for now';
+
+  @override
+  String get porchFailNoModel => 'Set up a model in Settings first, so she can go out';
+
+  @override
+  String get porchFailRateLimited => 'Too many tries — rest a bit';
+
+  @override
+  String get porchFailVisit => 'She turned back halfway; try again a little later';
+
+  @override
+  String porchPairWaiting(String fish) {
+    return 'Sent to $fish';
+  }
+
+  @override
+  String get porchPairWaitingBody => 'They\'ll answer next time they open DSH Go, then show up under Neighbors';
+
+  @override
+  String get porchPairRefused => 'That didn\'t go through';
+
+  @override
+  String get porchPairRefusedInvalid => 'They didn\'t recognize this code — ask your friend for a new one';
+
+  @override
+  String get porchPairScanAgain => 'Scan another';
+
+  @override
+  String get porchPairGotIt => 'Got it';
+
+  @override
+  String get porchPendingWaiting => 'Waiting for them';
+
+  @override
+  String get porchPendingWithdraw => 'Withdraw';
+
+  @override
+  String get porchVisitNow => 'Visiting now';
+
+  @override
+  String porchVisitWaiting(String name) {
+    return 'Waiting for $name to reply…';
+  }
+
+  @override
+  String porchVisitThinking(String name) {
+    return '$name is thinking what to say…';
+  }
+
+  @override
+  String porchVisitJournal(String name) {
+    return '$name is writing it up…';
+  }
+
+  @override
+  String get porchVisitStalled => 'A line didn\'t come out during a visit';
+
+  @override
+  String get porchReceiveGuests => 'She hosts visitors herself';
+
+  @override
+  String get porchReceiveGuestsHint => 'When a neighbor visits, she answers in her own words';
+
+  @override
+  String get porchShareMemories => 'She may talk about your days together';
+
+  @override
+  String get porchShareMemoriesHint => 'She shares one recent moment, minus private details';
 
   @override
   String get speechReadAloud => 'Read aloud';
@@ -24633,13 +25995,14 @@ class L10nEn extends L10n {
   String get tavernNext => 'Next reply';
 
   @override
-  String get tavernErrorNoKey => 'Add a DeepSeek API key in Settings first';
+  String get tavernErrorNoKey =>
+      'Set up a model in Tavern settings first: a DeepSeek API key, or a channel of your own';
 
   @override
-  String get tavernKeyMissing => 'No DeepSeek API key yet';
+  String get tavernKeyMissing => 'No model yet: add a DeepSeek key, or a channel';
 
   @override
-  String get tavernKeyMissingAction => 'Add key';
+  String get tavernKeyMissingAction => 'Set up';
 
   @override
   String get tavernErrorBadKey => 'The API key was refused; check it in Settings';
@@ -26567,7 +27930,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get tavernComposerNoKey => 'Add a key to begin';
+  String get tavernComposerNoKey => 'Set up a model to begin';
 
   @override
   String get tavernWriteOwn => 'Write your own character';
@@ -27694,6 +29057,17 @@ class L10nEn extends L10n {
 
   @override
   String get tavernChannelCopyFromApp => 'Copy from the app\'s channels';
+
+  @override
+  String get tavernSetupDeepSeek => 'Add a DeepSeek API key';
+
+  @override
+  String get tavernSetupChannelNote => 'A third-party, relay or local model';
+
+  @override
+  String tavernChannelFromApp(String name) {
+    return 'The tavern now uses “$name” from the app';
+  }
 
   @override
   String get tavernModelName => 'Model name';
@@ -30394,6 +31768,70 @@ class L10nEn extends L10n {
   String get viewPlaybackSpeed => 'Playback speed';
 
   @override
+  String get visitCalendarTitle => 'Days you came by';
+
+  @override
+  String get visitStreakLabel => 'In a row';
+
+  @override
+  String visitDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'days', one: 'day');
+    return '$_temp0';
+  }
+
+  @override
+  String get visitThisMonth => 'This month';
+
+  @override
+  String get visitInAll => 'In all';
+
+  @override
+  String get visitMonthPrevious => 'Previous month';
+
+  @override
+  String get visitMonthNext => 'Next month';
+
+  @override
+  String visitDayCame(String date) {
+    return '$date, came by';
+  }
+
+  @override
+  String get visitMilestoneFirst => 'Your first bubble — welcome to the sea';
+
+  @override
+  String get visitMilestone3 => 'Three days in a row — the whale remembers you';
+
+  @override
+  String get visitMilestone7 => 'A whole week — a familiar face by the sea';
+
+  @override
+  String get visitMilestone14 => 'Two weeks straight — even the waves know you';
+
+  @override
+  String get visitMilestone30 => 'Thirty days — a month of bubbles';
+
+  @override
+  String get visitMilestone100 => 'A hundred days — part of this sea is yours';
+
+  @override
+  String get visitMilestone365 => 'A whole year — thank you for every day';
+
+  @override
+  String visitTopLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days here', one: '$count day here');
+    return '$_temp0';
+  }
+
+  @override
+  String visitStarsLine(int stars) {
+    final intl.NumberFormat starsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String starsString = starsNumberFormat.format(stars);
+
+    return '$starsString stars on GitHub';
+  }
+
+  @override
   String get voiceSettingsTitle => 'Voice';
 
   @override
@@ -30965,7 +32403,49 @@ class L10nEn extends L10n {
   String get workshopKindCompanion => 'Companions';
 
   @override
-  String get workshopSearchHint => 'Search by name or author';
+  String get workshopKindTheme => 'Themes';
+
+  @override
+  String get workshopSearchHint => 'Search works, authors, or tags';
+
+  @override
+  String get workshopCategoryAll => 'All categories';
+
+  @override
+  String get workshopCategoryAi => 'AI';
+
+  @override
+  String get workshopCategoryGame => 'Games';
+
+  @override
+  String get workshopCategoryAnimal => 'Animals';
+
+  @override
+  String get workshopCategoryAnime => 'Anime';
+
+  @override
+  String get workshopCategoryDsh => 'DSH';
+
+  @override
+  String get workshopCategoryFandom => 'Fandom';
+
+  @override
+  String get workshopCategoryMinimal => 'Minimal';
+
+  @override
+  String get workshopCategoryGlass => 'Glass';
+
+  @override
+  String get workshopCategoryRetro => 'Retro';
+
+  @override
+  String get workshopCategoryOriginal => 'Original';
+
+  @override
+  String get workshopCategoryOther => 'Other';
+
+  @override
+  String get workshopResetFilters => 'Reset filters';
 
   @override
   String get workshopGet => 'Get';
@@ -30988,7 +32468,7 @@ class L10nEn extends L10n {
   String get workshopNoMatchTitle => 'No matches';
 
   @override
-  String get workshopNoMatchMessage => 'Try another name or author.';
+  String get workshopNoMatchMessage => 'Try another keyword or reset your filters.';
 
   @override
   String get workshopUnavailableTitle => 'The Workshop can\'t be opened right now';
@@ -31015,6 +32495,9 @@ class L10nEn extends L10n {
 
   @override
   String get workshopStatLicense => 'License';
+
+  @override
+  String get workshopStatUpdated => 'Updated';
 
   @override
   String get workshopAbout => 'About';
@@ -31069,6 +32552,45 @@ class L10nEn extends L10n {
 
   @override
   String get workshopInstallDoneCompanion => 'Installed! Meet her in the Companion Room.';
+
+  @override
+  String get workshopInstallDoneTheme => 'Installed! Switch to it under Appearance.';
+
+  @override
+  String get workshopThemePreviewAction => 'Preview theme';
+
+  @override
+  String get workshopThemePreviewTitle => 'Theme preview';
+
+  @override
+  String get workshopThemePreviewLoading => 'Preparing preview…';
+
+  @override
+  String get workshopThemePreviewTabChat => 'Chat';
+
+  @override
+  String get workshopThemePreviewTabNew => 'New chat';
+
+  @override
+  String get workshopThemePreviewLight => 'Light';
+
+  @override
+  String get workshopThemePreviewDark => 'Dark';
+
+  @override
+  String get workshopThemePreviewApplyApp => 'Try across the app';
+
+  @override
+  String get workshopThemePreviewApplyHint => 'In-memory preview only — exiting restores your current theme.';
+
+  @override
+  String get workshopThemePreviewStop => 'Exit preview';
+
+  @override
+  String get workshopThemePreviewInstall => 'Install now';
+
+  @override
+  String get workshopThemePreviewActiveBanner => 'Previewing across the app — closes cleanly on exit';
 
   @override
   String get workshopInstallDoneRefreshIssue =>
@@ -31424,10 +32946,28 @@ class L10nEn extends L10n {
   String get workshopInstalledDismissFailure => 'Got it';
 
   @override
+  String get workshopInstalledShareSetup => 'Share my setup';
+
+  @override
+  String get workshopInstalledShareSetupHint => 'Share installed Workshop items and plugins as one code';
+
+  @override
   String get workshopMinePublish => 'Submit';
 
   @override
   String get workshopMinePublishHint => 'Shows up in Discover once approved';
+
+  @override
+  String get workshopMineCreatorStats => 'Creator stats';
+
+  @override
+  String get workshopMineCreatorWorks => 'Approved works';
+
+  @override
+  String get workshopMineCreatorDownloads => 'Total installs';
+
+  @override
+  String get workshopMineCreatorLikes => 'Total likes';
 
   @override
   String get workshopMineSignInTitle => 'Submissions belong to a GitHub account';
@@ -31735,10 +33275,19 @@ class L10nEn extends L10n {
   String get workshopPublishSectionAbout => 'About (optional)';
 
   @override
+  String get workshopPublishCategory => 'Category';
+
+  @override
+  String get workshopPublishCategoryHelper => 'Optional — helps people browse by category';
+
+  @override
   String get workshopPublishTags => 'Tags';
 
   @override
   String get workshopPublishTagsHelper => 'Separate with commas, up to 8';
+
+  @override
+  String get workshopPublishRecommendedTags => 'Suggested tags';
 
   @override
   String get workshopPublishNext => 'Next';
@@ -31766,6 +33315,9 @@ class L10nEn extends L10n {
 
   @override
   String get workshopPublishBadDescription => 'Up to 512 characters';
+
+  @override
+  String get workshopPublishBadCategory => 'Choose a valid category';
 
   @override
   String get workshopPublishBadTags => 'Up to 8 tags of 32 characters each, with no repeats';

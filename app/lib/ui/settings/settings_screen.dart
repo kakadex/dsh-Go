@@ -11,6 +11,7 @@ import '../../state/android_features.dart';
 import '../../state/ask_ai.dart' show askAiAvailableProvider;
 import '../../state/balance_state.dart';
 import '../../state/connection_state.dart';
+import '../../state/easter_egg_state.dart';
 import '../../state/engine_settings_state.dart';
 import '../../state/features_state.dart';
 import '../../state/hosts_state.dart';
@@ -18,6 +19,7 @@ import '../../state/phone_state.dart';
 import '../../state/plugins_state.dart';
 import '../../state/sessions_state.dart';
 import '../../state/settings_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../../state/system_actions_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../../state/update_state.dart';
@@ -33,6 +35,7 @@ import '../engine/engine_status.dart';
 import '../engine_settings/engine_settings_hub.dart';
 import '../engine_settings/web_search_page.dart';
 import 'media_settings_page.dart';
+import 'stargazer_plaque.dart' show StargazerHubPill, WhaleIslandSettingsBanner;
 import '../features/feature_catalog.dart' show communityPage;
 import '../features/feature_format.dart' show permissionName;
 import '../features/permission_page.dart';
@@ -79,7 +82,7 @@ abstract final class SettingsHues {
 
 /// Settings hub: search, the overview card (account, balance, engine), then
 /// six groups by what people come to do — AI, 能力, 外观, 通用, 主机, 帮助与
-/// 关于 (docs/design/settings-ia.md §4.2). Every row that opens a page says
+/// 关于. Every row that opens a page says
 /// where it stands; nothing here loosens a safeguard or deletes anything:
 /// those live on their own pages.
 class SettingsScreen extends ConsumerWidget {
@@ -99,6 +102,7 @@ class SettingsScreen extends ConsumerWidget {
     final android = ref.watch(androidSystemFeaturesProvider);
     final ios = ref.watch(operatingSystemProvider) == 'ios';
     final uiMode = ref.watch(uiModeProvider.select((s) => s.mode));
+    final slim = ref.watch(slimModeProvider);
     final host = ref.watch(activeHostProvider);
     Widget? text(String? value, {Color? color}) =>
         value == null ? null : Text(value, style: color == null ? null : TextStyle(color: color));
@@ -144,6 +148,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
         const SettingsOverview(),
+        if (slim.shows(SlimFeature.whaleIsland)) const WhaleIslandSettingsBanner(),
         SettingsSection(
           title: l10n.hubGroupAi,
           children: [
@@ -239,7 +244,7 @@ class SettingsScreen extends ConsumerWidget {
               value: settings.foldCompletedTurns,
               onChanged: (v) => unawaited(notifier.setFoldCompletedTurns(v)),
             ),
-            const PetEntryTile(tint: SettingsHues.appearance),
+            if (slim.shows(SlimFeature.pets)) const PetEntryTile(tint: SettingsHues.appearance),
           ],
         ),
         SettingsSection(
@@ -249,7 +254,7 @@ class SettingsScreen extends ConsumerWidget {
               icon: AppIcons.swap,
               tint: SettingsHues.general,
               spot: SettingsIndex.entry(SettingsPageId.interface),
-              value: Text(uiMode.label),
+              value: Text(slim.on ? l10n.slimInterfaceValue(uiMode.label) : uiMode.label),
               onTap: () => _push(context, const InterfacePage()),
             ),
             const LanguageSettingsTile(tint: SettingsHues.general),
@@ -318,12 +323,13 @@ class SettingsScreen extends ConsumerWidget {
                 value: Text(l10n.askAiTooltip),
                 onTap: () => unawaited(askAi(context, AskAiTopic.overview)),
               ),
-            SettingsTile(
-              icon: AppIcons.community,
-              tint: SettingsHues.help,
-              spot: Spots.community,
-              onTap: () => _push(context, communityPage()),
-            ),
+            if (slim.shows(SlimFeature.community))
+              SettingsTile(
+                icon: AppIcons.community,
+                tint: SettingsHues.help,
+                spot: Spots.community,
+                onTap: () => _push(context, communityPage()),
+              ),
             SettingsTile(
               icon: AppIcons.diagnostics,
               tint: SettingsHues.help,
@@ -336,6 +342,8 @@ class SettingsScreen extends ConsumerWidget {
               spot: SettingsIndex.entry(SettingsPageId.about),
               value: newVersion
                   ? UpdateBadge(l10n.hubAboutNewVersion)
+                  : ref.watch(easterEggProvider.select((s) => s.isStargazer))
+                  ? StargazerHubPill(version: update.current.name)
                   : Text(update.current.name, style: AppType.tabular(Theme.of(context).textTheme.bodyMedium!)),
               onTap: () => _push(context, const AboutPage()),
             ),

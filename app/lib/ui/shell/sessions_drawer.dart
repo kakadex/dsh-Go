@@ -23,6 +23,7 @@ import '../../state/drawer_view_state.dart';
 import '../../state/session_attention_state.dart';
 import '../../state/session_deletion_state.dart';
 import '../../state/sessions_state.dart';
+import '../../state/slim_mode_state.dart';
 import '../../state/read_list_identity.dart';
 import '../../state/workspaces_state.dart';
 import '../bots/bots_page.dart' show BotsPage, UnreadBadge;
@@ -36,6 +37,8 @@ import '../common/scroll_edge_fade.dart';
 import '../common/smooth_size.dart';
 import '../common/read_list_status.dart';
 import '../common/status_dot.dart';
+import '../engine/file_sharing_actions.dart';
+import '../engine/root_maintenance_banner.dart';
 import '../onboarding/local_install.dart';
 import '../modes/mode_switch.dart';
 import '../remote/host_status.dart';
@@ -46,12 +49,11 @@ import '../safe_mode/safe_mode_banner.dart';
 import '../share/share_entry.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../web/mode_home.dart';
 import '../workspace/text_prompt.dart';
 import '../workspace/workspace_switcher.dart';
 import '../workspace/workspaces_page.dart';
 import 'adaptive/adaptive_layout.dart' show WindowClass;
-import 'brand_mark.dart';
+import 'drawer_top_line.dart';
 import 'drawer/drawer_actions.dart';
 import 'drawer/drawer_destination.dart';
 import 'drawer/archive_notice.dart';
@@ -152,6 +154,10 @@ class SessionsDrawer extends ConsumerWidget {
     // read-only list it is keeping on screen meanwhile.
     final switcher =
         ref.watch(workspacesProvider.select((s) => s.ready)) || ref.watch(drawerScopeProvider)?.readOnly == true;
+    // 精简模式: her row goes with her room, and 模式 with the last mode besides 工作
+    // (网页界面 is still in 设置 › 界面).
+    final companion = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.companion)));
+    final modes = ref.watch(slimModeProvider.select((s) => s.modes.length > 1));
     final top = <Widget>[
       AnimatedSwitcher(
         duration: quick,
@@ -171,19 +177,16 @@ class SessionsDrawer extends ConsumerWidget {
                       const Expanded(
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: FittedBox(fit: BoxFit.scaleDown, child: BrandLockup(height: 19)),
+                          child: FittedBox(fit: BoxFit.scaleDown, child: DrawerTopLine()),
                         ),
                       ),
-                      // 模式 and 网页模式, quietly: the one solid element stays 新对话.
-                      const ModeKey(),
-                      const SizedBox(width: 8),
-                      const WebModeKey(tier: GlassTier.pill),
-                      const SizedBox(width: 8),
+                      // 模式 (网页界面 is in it), quietly: the one solid element stays 新对话.
+                      if (modes) ...[const ModeKey(), const SizedBox(width: 8)],
                       // When even the lockup's room is not enough, 新对话
                       // keeps its glyph and lets its words go.
                       NewChatButton(
                         onTap: newChat,
-                        compact: NewChatButton.widthOf(context) > box.maxWidth - (36 + 8 + 36 + 8),
+                        compact: NewChatButton.widthOf(context) > box.maxWidth - (modes ? 36 + 8 : 0),
                       ),
                     ],
                   ),
@@ -194,18 +197,23 @@ class SessionsDrawer extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
         onDetails: () => onOpen(DrawerDestination.engine),
       ),
+      RootMaintenanceBanner(
+        padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+        onDetails: () => onOpen(DrawerDestination.engine),
+      ),
       SessionSearchBar(
         onClose: onClose,
         trailing: switcher ? null : _ViewOptionsKey(onClose: onClose, besideSearch: true),
       ),
       // 伙伴小屋 has a fixed place here, whatever list or host is showing.
-      CompanionDrawerRow(
-        onTap: () {
-          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CompanionPage(sections: true)));
-          // Close once the page covers us, so "back" lands on the chat.
-          Future<void>.delayed(AppMotion.slow, onClose);
-        },
-      ),
+      if (companion)
+        CompanionDrawerRow(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CompanionPage(sections: true)));
+            // Close once the page covers us, so "back" lands on the chat.
+            Future<void>.delayed(AppMotion.slow, onClose);
+          },
+        ),
       // The workspace switcher (once the host's workspace list has
       // arrived) and the list's options, then the status filters. With no
       // switcher the options sit beside the search bar instead of alone on an
@@ -852,6 +860,18 @@ class _EmptyState extends ConsumerWidget {
     final host = ref.watch(activeHostProvider);
     if (!host.isLocal) return _RemoteEmptyState(host: host);
     final status = ref.watch(localRuntimeProvider.select((s) => s.status));
+    if (status.rootMaintenanceEnabled) {
+      return _Centered(
+        child: EmptyView(
+          compact: true,
+          icon: AppIcons.tool,
+          title: l10n.fileSharingBannerTitle,
+          message: l10n.fileSharingBannerBody,
+          actionLabel: l10n.fileSharingBannerExitAndStart,
+          onAction: () => unawaited(FileSharingActions.disableRootMaintenance(context, restart: true)),
+        ),
+      );
+    }
     if (EngineFailureCard.visibleFor(status)) {
       return const SingleChildScrollView(padding: EdgeInsets.fromLTRB(10, 8, 10, 16), child: EngineFailureCard());
     }
@@ -964,7 +984,7 @@ class IdentityBar extends ConsumerWidget {
   final VoidCallback? onLocalDetails;
 
   /// 全部功能: what there is to do now. (网页版 is in 全部功能, in 设置 ›
-  /// 界面 and on the brand row's switch.)
+  /// 界面 and in 模式.)
   final VoidCallback onFeatures;
   final VoidCallback onSettings;
 

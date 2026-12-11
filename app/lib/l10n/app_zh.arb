@@ -1765,7 +1765,14 @@
   "botsPluginCatalogFailed": "插件目录没打开",
   "botsTapRetry": "点一下重试",
   "botsFeaturedPlugins": "精选插件",
-  "botsPluginSource": "插件信息来自 dshfind",
+  "botsPluginSource": "插件信息来自 {source}",
+  "@botsPluginSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "botsPromptIdeas": "玩法",
   "botsUpdates": "更新动态",
   "botsLink": "链接",
@@ -3277,6 +3284,10 @@
   "companionLogScreenTag": "看屏",
   "companionLogExpand": "展开聊天记录",
   "companionLogCollapse": "回到小屋",
+  "companionLogHalf": "半屏看记录",
+  "companionOrbFrameHint": "拖动挪她，双指缩放",
+  "companionOrbFrameReset": "复位",
+  "companionOrbFrameDone": "完成",
   "companionMenuHistory": "查看聊天记录",
   "companionMenuRestart": "清空对话",
   "companionMenuRestartHint": "开始一段新对话",
@@ -3326,6 +3337,46 @@
   "companionGreetLate": "这么晚还没睡呀？",
   "companionGreetLong": "好久不见，我还以为你把我忘啦。",
   "companionGreetBack": "嗯？又回来啦。",
+  "companionGreetEasterEgg": "刚才听见你在关于页敲了十下门……找到藏起来的船票啦？",
+  "companionGreetStargazer": "哇，看到你给 DSH Go 点亮的那颗星星啦！有你在前面打光，深海一点都不黑了。",
+  "companionGreetWorkshopLikes": "好消息呀！你的工坊作品已经收获 {total} 个喜欢啦，大家都挺喜欢的呢。",
+  "@companionGreetWorkshopLikes": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopLikesWork": "好消息呀！你的「{title}」已经收获 {total} 个喜欢啦，大家都挺喜欢的呢。",
+  "@companionGreetWorkshopLikesWork": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopDownloads": "哇，你的工坊作品已经被大家装了 {total} 次啦，真厉害！",
+  "@companionGreetWorkshopDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companionGreetWorkshopDownloadsWork": "哇，你的「{title}」已经被大家装了 {total} 次啦，真厉害！",
+  "@companionGreetWorkshopDownloadsWork": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "companionWake": "嗯……我没睡着，就是眯了一下。",
   "companionPat1": "嘿嘿……再摸一会儿也可以。",
   "companionPat2": "唔，好舒服。",
@@ -3413,7 +3464,7 @@
   "companionModeFull": "完整",
   "companionModeFullHint": "主机上的 DSH 引擎，带工具和手机操控",
   "companionModelTitle": "她的模型",
-  "companionModelFullHint": "她这个会话的模型，看屏吐槽和整理记忆也跟着用",
+  "companionModelFullHint": "看屏吐槽、整理记忆也用它",
   "companionModelFlash": "DeepSeek Flash",
   "companionModelFlashHint": "快，也省",
   "companionModelPro": "DeepSeek V4 Pro",
@@ -4600,6 +4651,29 @@
   "companionBackdropImageFailed": "这张图片暂时无法读取，换一张试试",
   "companionAppearanceReset": "恢复默认",
   "companionSpeechPullHint": "下拉看对话记录",
+  "companionBindSessionTitle": "绑定已有会话",
+  "companionBindSessionHint": "切回之前留在主机上的伙伴小屋对话",
+  "companionBindSessionSheetHint": "显示这台主机上原有的伙伴小屋对话（含已归档）。",
+  "companionBindSessionDisconnected": "现在连不上主机，连上以后再选吧。",
+  "companionBindSessionLoading": "正在查找伙伴小屋会话…",
+  "companionBindSessionEmpty": "这台主机上没有其他可绑定的伙伴小屋会话。",
+  "companionBindSessionLoadFailed": "暂时读不到主机上的会话列表，稍后再试。",
+  "companionBindSessionCurrent": "当前绑定",
+  "companionBindSessionArchived": "已归档",
+  "companionBindSessionConfirmTitle": "绑定这段对话？",
+  "companionBindSessionConfirmBody": "小屋会切到「{title}」继续聊，当前对话会归档保留在主机上。若你曾让她忘过某些事，旧对话里原本说过的内容仍会留着。",
+  "@companionBindSessionConfirmBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "companionBindSessionConfirmAction": "绑定",
+  "companionBindSessionDone": "已经切回这段对话啦。",
+  "companionBindSessionUnsupported": "这台主机的引擎版本太旧，先升级主机再绑定旧会话吧。",
+  "companionBindSessionInUse": "这段对话正绑在另一位伙伴身上。",
+  "companionBindSessionFailed": "没绑上，稍后再试一次。",
   "automaticDiagnosticsRecover": "恢复本地记录",
   "automaticDiagnosticsRecoverHint": "仅恢复本机已有的分析记录，跳过旧故障，不会重新发起请求。",
   "automaticDiagnosticsTitle": "自动故障分析",
@@ -6310,6 +6384,34 @@
     }
   },
   "fileUploadFailed": "没能传到电脑",
+  "fileSharingTitle": "Ubuntu 目录共享",
+  "fileSharingWorkspaceTitle": "开放工作区共享",
+  "fileSharingWorkspaceHint": "允许外部文件管理器或其他应用读写 /root/workspace（支持引擎运行期并发访问）。",
+  "fileSharingWorkspaceActive": "已开放：外部支持 SAF 的应用可读写 /root/workspace。",
+  "fileSharingRootMaintenanceTitle": "Ubuntu 根目录（维护模式）",
+  "fileSharingRootMaintenanceHint": "高危：停机并锁定引擎启动，供外部文件管理器读写完整 rootfs 抢修系统库或配置。",
+  "fileSharingRootMaintenanceActive": "已开启维护模式：引擎启动已锁定，用完请及时关闭。",
+  "fileSharingOpenFilesTitle": "在文件管理器中查看",
+  "fileSharingOpenFilesHint": "仅通过 Android 存储访问框架（SAF）开放，电脑 USB（MTP）不会显示此目录。",
+  "fileSharingWorking": "处理中…",
+  "fileSharingEnableRootTitle": "开启 Ubuntu 根目录维护模式？",
+  "fileSharingEnableRootBody": "开启后将先彻底停止 Ubuntu 与 DSH 引擎，维护期间会锁定引擎启动入口，防止外部修改系统文件时冲突。\n\n完整 rootfs（含系统库、脚本和配置目录）将通过 SAF 对你授权的外部文件管理器开放读写。抢修或替换文件完成后，请立即关闭维护模式恢复启动。",
+  "fileSharingEnableRootConfirm": "停机并开启维护模式",
+  "fileSharingDisableRootTitle": "关闭维护模式并恢复启动",
+  "fileSharingBannerTitle": "Ubuntu 根目录维护模式已开启",
+  "fileSharingBannerBody": "引擎启动已锁定，外部文件管理器现可读写 rootfs。修复完成后请关闭维护模式。",
+  "fileSharingBannerOpen": "挂载说明",
+  "fileSharingBannerExitAndStart": "关闭并恢复启动",
+  "fileSharingBannerExitOnly": "仅关闭维护模式",
+  "fileSharingMountGuideTitle": "如何挂载 DSH Go 目录",
+  "fileSharingMountGuideBody": "当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「DSH Go」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。",
+  "fileSharingMountGuideEnableFirst": "请先开启「开放工作区共享」或「Ubuntu 根目录（维护模式）」，再前往外部文件管理器挂载。",
+  "fileSharingFailureAction": "根目录维护模式",
+  "fileSharingEngineLocked": "根目录维护模式已开启（已锁定启动）",
+  "fileSharingUnavailable": "当前版本不支持 Ubuntu 目录共享，请更新 App。",
+  "fileSharingSaveFailed": "保存共享开关失败，请稍后重试。",
+  "fileSharingErrorLocked": "根目录维护模式已开启，请先关闭维护模式再启动引擎。",
+  "fileSharingErrorFailed": "操作未完成，请查看引擎状态和日志。",
   "harmonyUnknownResults": "有工具调用中断、结果未知（可能已执行）。先处理它们，才能继续在此对话调用工具。",
   "harmonyUnknownResultsReview": "处理",
   "harmonyUnknownResultsTitle": "这些工具调用的结果未知",
@@ -6450,6 +6552,8 @@
   "hubSessionChangedFiles": "改动文件",
   "hubSessionTrajectoryHint": "每一轮的步骤和用时会排在这里",
   "hubSessionLoadEarlier": "加载更早的轮次",
+  "hubSessionShowInChat": "在对话中查看",
+  "hubSessionShowSteps": "查看步骤",
   "hubSessionError": "出错",
   "hubSessionInterrupted": "被中断",
   "hubSessionOutputLimit": "达到输出上限",
@@ -6519,7 +6623,7 @@
   "hubSettingsOrApiKey": "或填写 API Key",
   "hubPluginShare": "分享插件",
   "hubPluginDetails": "插件详情",
-  "hubPluginFeatured": "dshfind 推荐",
+  "hubPluginFeatured": "编辑推荐",
   "hubPluginWebOnly": "仅网页版",
   "hubPluginStars": "星标",
   "hubPluginSource": "来源",
@@ -6746,6 +6850,7 @@
   "hubTableTintNoneHint": "只剩网格线，最轻",
   "hubAbout": "关于 DSH Go",
   "hubAboutAuthor": "DSH Go 原作者",
+  "hubAboutWebsite": "个人网站",
   "hubAboutBilibili": "B站主页",
   "hubAboutX": "X 主页",
   "hubAboutGithub": "GitHub 主页",
@@ -6783,6 +6888,200 @@
   "hubQuickPanelSwipeHint": "在对话里从右向左滑。代码块、表格这些能横向滚动的内容不受影响。",
   "hubQuickPanelItems": "显示的入口",
   "hubQuickPanelItemsNone": "没有选择，左滑不会打开",
+  "easterEggKnockHint": "再敲 {remaining} 下",
+  "@easterEggKnockHint": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "easterEggKeepsakePill": "{unlocked}/{total} 枚藏品",
+  "@easterEggKeepsakePill": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "easterEggTicketEyebrow": "DEEP-SEA SONAR · 秘密频道",
+  "easterEggTicketTitle": "你敲开了烟囱底下的暗门",
+  "easterEggTicketBody": "谢谢你一路点到这里。DSH Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。",
+  "easterEggTicketFirstEcho": "相逢日",
+  "easterEggTicketHull": "航行版本",
+  "easterEggTicketBadges": "点亮藏品",
+  "easterEggOpenCabinet": "打开深海藏品匣",
+  "easterEggKeepTicket": "收好船票",
+  "easterEggCabinetTitle": "深海藏品匣",
+  "easterEggCabinetSubtitle": "散落在航程里的暗记，未来也会挂上你的飞鱼名片",
+  "easterEggViewTicket": "重看纪念船票",
+  "easterEggBadgeUnlit": "未点亮",
+  "easterEggBadgeKnockerTitle": "敲烟囱的人",
+  "easterEggBadgeKnockerDesc": "连敲十下作者署名，听见了烟囱深处的回响",
+  "easterEggBadgeNightTitle": "守夜航行者",
+  "easterEggBadgeNightDesc": "在万籁俱寂的凌晨时分，依然与深海保持同频",
+  "easterEggBadgeNightHint": "线索：在凌晨 0:00–5:00 之间造访此处",
+  "easterEggBadgeCabinTitle": "小屋知己",
+  "easterEggBadgeCabinDesc": "伙伴小屋里有了住客，秘密也多了一个人分享",
+  "easterEggBadgeCabinHint": "线索：去「伙伴小屋」请一位伙伴住进来，听听她怎么说",
+  "easterEggBadgeVoyagerTitle": "远海造访者",
+  "easterEggBadgeVoyagerDesc": "造访过 chimneys.ai 海岸，或连接过远方主机",
+  "easterEggBadgeVoyagerHint": "线索：点开上方 chimneys.ai 逛逛，或连接一台远程主机",
+  "easterEggBadgeWorkshopTitle": "工坊创作者",
+  "easterEggBadgeWorkshopDesc": "你的创意工坊作品已上架，分享给更多船长了",
+  "easterEggBadgeWorkshopHint": "线索：在「创意工坊」投稿并通过审核，点亮创作者印记",
+  "stargazerBadgeTitle": "星海同行者",
+  "stargazerBadgeDesc": "在 GitHub 为 DSH Go 点亮星光 · 已镌刻 @{login}",
+  "@stargazerBadgeDesc": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerBadgeHint": "线索：在关于页点亮并核验一颗 GitHub Star，铸造专属鎏金铭牌",
+  "stargazerInviteEyebrow": "STARGAZER · 纪念星章",
+  "stargazerInviteTitle": "星海同行者 · 像素铭牌",
+  "stargazerInviteBody": "点亮 GitHub Star，嵌入金星并镌刻背面钢印",
+  "stargazerInviteAction": "视检 / 点亮",
+  "stargazerPlaqueEyebrow": "STARGAZER TAG",
+  "stargazerPlaqueTitle": "轻触进入 3D 视检",
+  "stargazerTiltHint": "拖拽可 360° 旋转视检 · 轻点按钮翻转正反面",
+  "stargazerSheetTitle": "铭牌视检",
+  "stargazerInspectFront": "正面浮雕",
+  "stargazerInspectBack": "背面钢印",
+  "stargazerInspectZoom": "放大微距",
+  "stargazerSheetLead": "每一颗 Star 都是让这条小飞鱼游向更远海域的灯塔。通过 GitHub 零权限只读核验后，这枚珐琅鎏金星章将永久镌刻你的名字。",
+  "stargazerSignInTitle": "连接 GitHub 核验 Star",
+  "stargazerSignInLead": "仅读取公开资料与公开点星状态（零代码与写权限）。",
+  "stargazerVerifySignedIn": "一键核验 @{login} 并铸造星章",
+  "@stargazerVerifySignedIn": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerConnectAndVerify": "连接 GitHub 核验点亮",
+  "stargazerOpenRepo": "去 GitHub 仓库点颗 Star",
+  "stargazerChecking": "正在向星海航标核验 @{login} 的点星记录…",
+  "@stargazerChecking": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerNotYetStarred": "已连接 @{login}，不过还没在仓库看到你的星星。点下方去仓库点一下 Star，回来点「再验一次」即可立即铸造！",
+  "@stargazerNotYetStarred": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerVerifyAgain": "点好啦，再验一次",
+  "stargazerNetworkError": "暂时没连上 GitHub 接口，请稍后再试一次。",
+  "stargazerUnconfigured": "当前构建未配置 GitHub 设备流客户端，请在发行版中核验。",
+  "stargazerForgedTitle": "鎏金星章已为你铸就",
+  "stargazerForgedBody": "这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。",
+  "stargazerEngravedAccount": "镌刻署名",
+  "stargazerEngravedDate": "点星纪年",
+  "stargazerSwitchAccount": "切换 GitHub 账号",
+  "whaleIslandTitle": "鲸屿 · 3D 盒庭",
+  "whaleIslandNumberedTitle": "第 {serialNo} 号鲸屿",
+  "@whaleIslandNumberedTitle": {
+    "placeholders": {
+      "serialNo": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandCardLitPendingSubtitle": "暖灯已亮 · 同步领取你的全球鲸屿编号",
+  "whaleIslandOneTapStarCta": "一键前往点 Star，领取我的专属鲸屿",
+  "whaleIslandVerifyNowSignedIn": "已点过 Star？立即核验 @{login}",
+  "@whaleIslandVerifyNowSignedIn": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "whaleIslandVerifyNowConnect": "已点过 Star？连接 GitHub 立即领取",
+  "whaleIslandReturnGuideSignedIn": "点完 Star 切回应用，将自动为你核验并刻上专属编号",
+  "whaleIslandReturnGuideSignIn": "点完 Star 回来后，一步连接 GitHub 即可领取全球唯一编号",
+  "whaleIslandDaysTogether": "同行 {days} 天",
+  "@whaleIslandDaysTogether": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandMoodNight": "深夜",
+  "whaleIslandMoodSunset": "落日",
+  "whaleIslandMoodMorning": "清晨",
+  "whaleIslandCamOverview": "全览",
+  "whaleIslandCamWhale": "小鲸鱼",
+  "whaleIslandCamPlaque": "铭牌",
+  "whaleIslandSyncNumber": "同步鲸屿编号",
+  "whaleIslandSyncingNumber": "正在领取全球鲸屿编号…",
+  "whaleIslandClaimSyncError": "Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。",
+  "whaleIslandClaimUnauthorized": "GitHub 登录态已失效，请重新连接后同步鲸屿编号。",
+  "whaleIslandStageLoading": "正在点亮 3D 鲸屿暖灯…",
+  "whaleIslandStageUnavailable": "3D 鲸屿引擎暂时无法加载，可稍后重试。",
+  "whaleIslandZeroScopeNote": "零仓库写权限 · 仅核验公开点星状态",
+  "whaleIslandUnlockCelebration": "欢迎回家，第 {serialNo} 号鲸屿的主人",
+  "@whaleIslandUnlockCelebration": {
+    "placeholders": {
+      "serialNo": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandStatsScarcity": "{claimed} 位观星者已入驻 · 下一顺号 NO. {nextSerial}",
+  "@whaleIslandStatsScarcity": {
+    "placeholders": {
+      "claimed": {
+        "type": "int"
+      },
+      "nextSerial": {
+        "type": "String"
+      }
+    }
+  },
+  "whaleIslandSettingsEntryTitle": "鲸屿 · 专属 3D 小屋",
+  "whaleIslandSettingsEntryUnlit": "点 Star 领取专属编号",
+  "whaleIslandEntryValueUnlit": "点 Star 领取",
+  "whaleIslandSettingsEntryLit": "第 {serial} 号鲸屿 · 进入 360° 盒庭",
+  "@whaleIslandSettingsEntryLit": {
+    "placeholders": {
+      "serial": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandStarPromptCardTitle": "点亮 Star，领走你的全球唯一 3D 小屋",
+  "whaleIslandStarPromptCardSub": "829,440 种绝版组合 · 专属金属浮雕编号铭牌",
+  "whaleIslandStarPromptPreviewBtn": "先逛 3D 小屋",
+  "whaleIslandPosterBtn": "卡片",
+  "whaleIslandPosterTitle": "鲸屿卡片",
+  "whaleIslandPosterSave": "保存到相册",
+  "whaleIslandPosterShare": "分享卡片",
+  "whaleIslandPosterSaved": "已保存到相册",
+  "whaleIslandPosterSaveFailed": "保存失败，可改用系统分享",
+  "whaleIslandPosterUnlitHint": "点亮 Star，领取你的编号",
+  "whaleIslandCardUnnumbered": "鲸屿 · 待编号",
+  "whaleIslandCardPalette": "卡片配色",
+  "whaleIslandCardVerseCreamStudio": "午后的光落在画布上，\n什么都不急。",
+  "whaleIslandCardVerseMidnightGalaxy": "夜很深的时候，\n星星和灯都还醒着。",
+  "whaleIslandCardVerseForestLetter": "信写到一半，\n窗外的树又绿了一些。",
+  "whaleIslandCardVerseSunsetAmber": "太阳落下去的时候，\n屋子亮了起来。",
+  "whaleIslandCardVerseDeepseaCabin": "舱外是很深的海，\n舱里是很暖的灯。",
+  "whaleIslandCardVerseSakuraLoft": "茶凉了一半，\n花还在落。",
   "iosSaveToFiles": "存到「文件」",
   "iosFilesFolderHint": "文件 App 的 DSH Go 文件夹",
   "iosSavingToFiles": "正在存到「文件」…",
@@ -7275,6 +7574,46 @@
       }
     }
   },
+  "marketViewOfficial": "DSH Go 市场",
+  "marketViewCommunity": "社区目录",
+  "marketAllCategories": "全部分类",
+  "marketResetFilters": "重置筛选",
+  "marketNoFilteredPlugins": "没有符合筛选条件的插件",
+  "marketSourcePro": "DSH Market Pro",
+  "marketSourceDshfind": "dshfind",
+  "marketSwitchSource": "切换数据源",
+  "marketSourceNotePro": "第三方社区目录由 Bruce Van 以 MIT 协议维护，非 DSH Go 官方服务，收录不代表安全审查。",
+  "marketSourceNoteDshfind": "第三方社区目录来自 dshfind，非 DSH Go 官方服务，收录不代表安全审查。",
+  "marketOfficialEmpty": "官方目录暂时没有插件",
+  "marketTagsTitle": "标签",
+  "marketFeaturesTitle": "适配能力",
+  "marketFeatureNativeSlots": "原生入口",
+  "marketFeatureNativeCards": "原生卡片",
+  "marketFeatureMedia": "媒体生成",
+  "marketFeatureSettingsPage": "原生设置页",
+  "marketGitBadge": "Git",
+  "marketGitInstallNote": "此插件来自 Git 仓库，安装时需要连接 GitHub。",
+  "marketSortLabel": "排序",
+  "marketSortDefault": "默认",
+  "marketSortTrending": "热门",
+  "marketSortDownloads": "最多安装",
+  "marketSortLikes": "最多赞",
+  "marketSortNewest": "最新",
+  "marketStatsDownloads": "安装",
+  "marketStatsLikes": "赞",
+  "marketLikeAction": "赞",
+  "marketLikedAction": "已赞",
+  "marketLikeRateLimited": "操作太频繁，请稍后再试",
+  "marketLikeFailed": "未能保存，请稍后再试",
+  "marketReactionsTitle": "大家怎么看",
+  "marketReactionsHint": "最多选 2 个",
+  "marketReactionsLimitNotice": "最多选择 2 个口碑标签",
+  "marketReactionStable": "稳定省心",
+  "marketReactionAdapted": "适配极佳",
+  "marketReactionUseful": "实用高效",
+  "marketReactionCute": "颜值在线",
+  "marketReactionPolished": "细节精致",
+  "marketReactionFun": "好玩有趣",
   "mediaGenerateTile": "生成",
   "mediaAiGenerated": "AI 生成",
   "mediaCostEstimate": "约 {amount}",
@@ -7629,6 +7968,16 @@
   "performanceSystemMotion": "同时遵循系统的移除动画设置",
   "performanceFluid": "灵动动效",
   "performanceFluidHint": "弹性回弹、按压光晕、卡片展开成页面。几乎不增加耗电",
+  "performanceMotionDetails": "动效细节",
+  "performanceMotionDetailsHint": "按需开启渐进模糊、扫光与文字出场",
+  "performanceProgressiveBlur": "渐进边缘模糊",
+  "performanceProgressiveBlurHint": "顶栏与底栏下方柔和过渡模糊",
+  "performanceTextShimmer": "思考文字扫光",
+  "performanceTextShimmerHint": "思考与执行状态文字轻柔扫光",
+  "performanceTextScramble": "文字乱序出场",
+  "performanceTextScrambleHint": "标题与状态切换时字符轻度解码过渡",
+  "performanceDynamicToolbar": "弹出工具栏动效",
+  "performanceDynamicToolbarHint": "工具栏展开与回落使用弹簧过渡",
   "performanceFollowMode": "效果跟随性能模式",
   "performanceRemoteHint": "推荐连接电脑或服务器，减少本机负担",
   "performanceRefresh": "刷新率",
@@ -8629,6 +8978,20 @@
   "phoneKeepNotPaired": "还没有配对，请先完成无线调试配对",
   "phoneKeepFailed": "没连上；下次打开 App 或开始操控时再试",
   "phoneSkillsTitle": "手机技能",
+  "phoneSkillImport": "导入手机技能",
+  "phoneSkillImportHint": "选择一个 UTF-8 编码的 .md 文件",
+  "phoneSkillImportPreview": "导入预览",
+  "phoneSkillImportPreviewHint": "下方是将保存的内容。导入不会运行手机任务。",
+  "phoneSkillImportConfirm": "确认导入",
+  "phoneSkillImportDone": "已导入手机技能",
+  "phoneSkillImportExtension": "请选择 .md 文件。",
+  "phoneSkillImportEncoding": "文件不是有效的 UTF-8 文本。",
+  "phoneSkillImportFileTooLarge": "文件太大，最多 96 KiB。",
+  "phoneSkillImportTextTooLong": "技能文本太长，最多 32,768 个 UTF-16 代码单元。",
+  "phoneSkillImportReadFailed": "无法读取文件，请重新选择。",
+  "phoneSkillImportInvalid": "文件不是有效的手机技能。请检查技能信息和正文格式。",
+  "phoneSkillImportDuplicate": "已有同名技能，不会覆盖。请修改文件里的技能名后再导入。",
+  "phoneSkillImportCheckList": "保存遇到问题。请先查看列表，确认技能是否已导入。",
   "phoneSkillsSummaryNone": "做过的事会在这里变成技能",
   "phoneSkillsSummary": "已学会 {count} 项",
   "@phoneSkillsSummary": {
@@ -8676,7 +9039,7 @@
   "phoneSkillStateTrial": "试用中 · 还没用它办成过事",
   "phoneSkillStateSuspended": "已停用",
   "phoneSkillStateSuspendedMisses": "已停用 · 最近不灵",
-  "phoneSkillSourceWritten": "你让 DSH 写的",
+  "phoneSkillSourceWritten": "手动添加",
   "phoneSkillUse": "使用这项技能",
   "phoneSkillLearnedTitle": "DSH 学会了一个新做法",
   "phoneSkillUpdateTitle": "DSH 想改进「{name}」",
@@ -9387,11 +9750,14 @@
   "pluginsMarketLoadFailed": "插件目录没打开",
   "pluginsMarketInvalid": "目录格式有误",
   "pluginsAll": "全部",
-  "pluginsMarketCount": "{count} 个插件 · 来自 dshfind",
+  "pluginsMarketCount": "{count} 个插件 · 来自 {source}",
   "@pluginsMarketCount": {
     "placeholders": {
       "count": {
         "type": "int"
+      },
+      "source": {
+        "type": "String"
       }
     }
   },
@@ -10084,6 +10450,25 @@
   "pluginsLoadUnreported": "状态未报告",
   "pluginsLoadNoRuntimeDetail": "主机未返回运行时错误详情，请查看引擎日志。",
   "pluginsLoadRemoteLogs": "请在这台主机上查看引擎日志。",
+  "pluginsWorkshopSection": "创意工坊作品",
+  "pluginsWorkshopCount": "{count} 件工坊作品",
+  "@pluginsWorkshopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsWorkshopNotFound": "工坊目录中未找到",
+  "pluginsWorkshopUnavailable": "当前无法从工坊安装",
+  "pluginsWorkshopNeedHostForPlugins": "需要连接可安装插件的主机",
+  "pluginsWorkshopShareTitle": "分享桌搭",
+  "pluginsWorkshopShareDefaultName": "我的桌搭",
+  "pluginsWorkshopShareNameHint": "合集名称（选填）",
+  "pluginsWorkshopKindPet": "像素宠物",
+  "pluginsWorkshopKindCompanion": "伙伴",
+  "pluginsWorkshopKindTheme": "主题包",
+  "pluginsWorkshopInstallFailed": "没能从工坊安装",
   "plugslotsSurfaceComposerTools": "加号面板",
   "plugslotsSurfaceSessionActions": "对话操作",
   "plugslotsSurfaceTurnNote": "回合尾注",
@@ -11958,6 +12343,7 @@
   "searchKwBlur": "模糊,毛玻璃,玻璃",
   "searchKwAnimations": "动画,动效,减少动画",
   "searchKwFluidMotion": "灵动,弹性,回弹,光晕,丝滑",
+  "searchKwMotionDetails": "动效细节,渐进模糊,扫光,乱序,工具栏",
   "searchKwNotifyEnabled": "通知开关,关闭通知",
   "searchKwNotifyDone": "完成提醒,回复完成",
   "searchKwNotifyFailed": "出错提醒,失败",
@@ -11976,6 +12362,9 @@
   "searchKwEngineReset": "重置,清空,恢复",
   "searchKwEngineUninstall": "卸载,删除运行环境,释放空间",
   "searchKwWorkspaceRecovery": "工作区,索引,救援,对话打不开,对话不见了,恢复对话",
+  "searchKwWorkspaceShare": "工作区共享,SAF,文件夹,MT管理器,目录共享,外部访问,workspace",
+  "searchKwRootMaintenance": "根目录,维护模式,rootfs,修库,libc,SAF,抢修,锁定启动",
+  "searchKwOpenDocumentsUi": "文件管理器,挂载,SAF,Material Files,MT管理器,查看目录",
   "searchKwAddProvider": "添加模型,新渠道,自定义模型,Base URL",
   "searchKwSubagentDepth": "递归深度,层数",
   "searchKwParallelCalls": "并行,同时调用",
@@ -12014,6 +12403,8 @@
   "searchKwPluginsMarket": "插件市场,安装插件,市场,获取插件",
   "searchKwUsageStats": "统计,使用统计,匿名,隐私,数据,改进,遥测,分析",
   "searchKwQuickPanel": "左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口",
+  "searchNeedsSlimShown": "已在精简模式里收起",
+  "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛",
   "selfUpdateTransport": "安装路线",
   "selfUpdateSystem": "正常安装（默认）",
   "selfUpdateShizuku": "Shizuku",
@@ -12281,6 +12672,20 @@
   "shellEngineLogs": "引擎日志",
   "shellWelcomeMessage": "把 DeepSeek 智能体\n装进口袋",
   "shellGetStarted": "开始",
+  "shellOfficialChannelsTitle": "认准官方下载渠道",
+  "shellOfficialChannelsMessage": "近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方唯一官方渠道下载，切勿从第三方获取。",
+  "shellOfficialDownloadSection": "唯一官方下载渠道",
+  "shellOfficialGithubRepo": "GitHub 仓库",
+  "shellOfficialWebsite": "官方网站",
+  "shellOfficialAuthorSection": "作者本人主页 · {author}",
+  "@shellOfficialAuthorSection": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "shellOfficialChannelsContinue": "我已了解，继续",
   "shellUsagePrivacyNotice": "使用与隐私说明",
   "shellUsageTermsTitle": "开源许可与使用",
   "shellUsageTermsBody": "DSH Go 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。",
@@ -12853,6 +13258,356 @@
       }
     }
   },
+  "slimTitle": "精简模式",
+  "slimFooter": "开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。",
+  "slimInterfaceValue": "{mode} · 精简",
+  "@slimInterfaceValue": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "slimPets": "桌宠",
+  "slimWhaleIsland": "鲸屿卡片",
+  "slimCompanionDetail": "陪你聊天、会记得你的她",
+  "slimTavernDetail": "导入角色卡，开始一段故事",
+  "slimPetsDetail": "聊天页里陪你干活的小宠物",
+  "slimWhaleIslandDetail": "独一无二、只属于你的 3D 小岛",
+  "slimCommunityDetail": "论坛和交流群",
+  "slimStepTitle": "要精简一点吗？",
+  "slimStepMessage": "DSH Go 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面 里改。",
+  "slimStepFull": "完整",
+  "slimStepFullDetail": "所有功能都在",
+  "slimStepSlimDetail": "挑掉用不上的功能",
+  "slimPickTitle": "哪些用不上？",
+  "slimPickMessage": "勾上的会先收起来，数据都留着，随时能在 设置 › 界面 里打开。",
+  "slimPickConfirm": "收起所选",
+  "porchTab": "门廊",
+  "porchTitle": "门廊",
+  "porchPulse": "此刻 {online} 位同频 · 今天 {today} 位来过海边",
+  "@porchPulse": {
+    "placeholders": {
+      "online": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "today": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "porchPulseHidden": "深潜中 · 邻居暂时找不到你家",
+  "porchCardSection": "外出名片",
+  "porchCardHint": "邻居只看得到这张名片上的内容",
+  "porchCardPending": "还没送到邮局，联网后会自动补上",
+  "porchCardDraftBadge": "草稿",
+  "porchCardDrafting": "她在挑今天穿什么…",
+  "porchCardRedraft": "换一版",
+  "porchCardWear": "就穿这件出门",
+  "porchCardStart": "替她草拟一张",
+  "porchCardStartBody": "按她的名字和设定写，不碰记忆和聊天。你看过、点了确认才会出门。",
+  "porchCardOwnerLine": "{owner}家的伙伴",
+  "@porchCardOwnerLine": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchCardShowCode": "结契码",
+  "porchCardTapToEdit": "点哪里改哪里",
+  "porchStampVisitor": "VISITOR",
+  "porchStampSerial": "NO. {serial}",
+  "@porchStampSerial": {
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "porchEditName": "她的名字",
+  "porchEditOwner": "你的称呼",
+  "porchEditPersona": "一句话介绍",
+  "porchEditTags": "兴趣标签",
+  "porchEditTagsHint": "用空格隔开，最多 3 个",
+  "porchEditGreeting": "进门的招呼",
+  "porchEditDone": "好了",
+  "porchInbox": "信箱",
+  "porchInboxEmpty": "还没有来信。有了邻居以后，她们的伙伴会来串门，留下一张明信片。",
+  "porchInboxAll": "全部 {count} 张",
+  "@porchInboxAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchJournal": "手账本",
+  "porchJournalEmpty": "收进手账本的明信片会放在这里。",
+  "porchPostcardCame": "{fish} 来串门了",
+  "@porchPostcardCame": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardWent": "{fish} 去了{owner}家",
+  "@porchPostcardWent": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardVisitedHome": "{guest} 拜访了{host}的小屋",
+  "@porchPostcardVisitedHome": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardVisitedYou": "{guest} 来你家串门了",
+  "@porchPostcardVisitedYou": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardTo": "寄给",
+  "porchPostcardFrom": "来自",
+  "porchPostcardGifts": "互换伴手礼",
+  "porchPostcardTranscript": "翻看它俩的对话 · {count} 句",
+  "@porchPostcardTranscript": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPostcardTranscriptHide": "收起对话",
+  "porchPostcardIsland": "逛逛 TA 的鲸屿",
+  "porchPostcardKeep": "收进手账本",
+  "porchPostcardKept": "已在手账本里",
+  "porchPostcardReturn": "派她回访",
+  "porchPostmarkTown": "鲸屿邮局",
+  "porchNeighbors": "邻居",
+  "porchNeighborsEmpty": "还没有邻居。把结契码发给朋友，扫一下就是邻居了。",
+  "porchPair": "结契新邻居",
+  "porchVisit": "串门",
+  "porchVisitingNow": "她在这儿",
+  "porchNeighborOwner": "{owner}家",
+  "@porchNeighborOwner": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborSince": "{date} 结契",
+  "@porchNeighborSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborLastVisit": "上次去串门：{date}",
+  "@porchNeighborLastVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborRemove": "解除结契",
+  "porchNeighborRemoveBody": "和 {fish} 解除结契？手账本里的明信片会留着。",
+  "@porchNeighborRemoveBody": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborBlock": "解除，并不再往来",
+  "porchVisitTitle": "收拾行囊",
+  "porchVisitTo": "去{owner}家找 {fish}",
+  "@porchVisitTo": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchVisitGiftLabel": "带一份小伴手礼",
+  "porchGiftTea": "热茶",
+  "porchGiftPebble": "雨天石子",
+  "porchGiftBookmark": "书签",
+  "porchGiftShell": "发光贝壳",
+  "porchGiftNone": "空手逛逛",
+  "porchVisitNoteLabel": "顺便带句话",
+  "porchVisitNoteHint": "可以不填，让她自己发挥",
+  "porchVisitGo": "出发去串门",
+  "porchVisitCost": "她出门串门、在家接待客人，都用你的模型额度。",
+  "porchAwayStatus": "去{owner}家串门了",
+  "@porchAwayStatus": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchHomecomingOpen": "看看明信片",
+  "porchPairTitle": "结契",
+  "porchPairMine": "我的结契码",
+  "porchPairScan": "扫一扫",
+  "porchPairExpiry": "{minutes} 分钟内有效 · 可以发给好几位朋友",
+  "@porchPairExpiry": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPairArrived": "刚结成邻居：{names}",
+  "@porchPairArrived": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborSearch": "找邻居：名字、称呼或标签",
+  "porchNeighborSearchEmpty": "没有对得上「{query}」的邻居",
+  "@porchNeighborSearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborPin": "置顶",
+  "porchNeighborUnpin": "取消置顶",
+  "porchNeighborPinned": "已置顶",
+  "porchNeighborUnpinned": "已取消置顶",
+  "porchPairCopy": "复制口令",
+  "porchPairCopied": "已复制，发给朋友就好",
+  "porchPairPasteHint": "或者粘贴朋友发来的口令",
+  "porchPairPasteGo": "结契",
+  "porchPairDone": "和 {fish} 成了邻居",
+  "@porchPairDone": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPairNeedsCard": "先让她穿好外出名片，邻居才认得她。",
+  "porchPairIncoming": "收到一个结契码",
+  "porchPairIncomingBody": "结契以后，你们的伙伴就能互相串门、寄明信片。",
+  "porchPairNeedsCardFirst": "先去伙伴小屋的门廊替她做一张外出名片，再回来点开这条结契链接。",
+  "porchSettings": "节奏与隐私",
+  "porchPace": "串门节奏",
+  "porchPaceAuto": "她多久主动出门一次",
+  "porchPaceManual": "只在我派她去时",
+  "porchPaceDaily": "每天",
+  "porchPaceEvery3": "每 3 天",
+  "porchPaceWeekly": "每周",
+  "porchPaceCustom": "自定义",
+  "porchPaceEveryDays": "{days, plural, other{每 {days} 天}}",
+  "@porchPaceEveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPaceCap": "同一位邻居，每天最多去",
+  "porchPaceCapNone": "不限",
+  "porchPaceCapTimes": "{count, plural, other{{count} 次}}",
+  "@porchPaceCapTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPaceNote": "自己出门时，她会挑最久没见的邻居，随手带一份伴手礼。",
+  "porchSharePulse": "参与同频统计",
+  "porchSharePulseHint": "只发匿名心跳，每天换号，不记 IP",
+  "porchHidden": "深潜隐身",
+  "porchHiddenHint": "撤下名片、停掉心跳，手账本照旧留着",
+  "porchFailOffline": "连不上海面，稍后再试",
+  "porchFailInviteInvalid": "这不是结契码",
+  "porchFailInviteExpired": "这个结契码过期了，请朋友再发一个",
+  "porchFailInviteUsed": "这个结契码已经用过了",
+  "porchFailAlreadyNeighbors": "你们已经是邻居了",
+  "porchFailOwnInvite": "这是你自己的结契码",
+  "porchFailPrivateText": "名片里好像有私密信息，改一改再出门",
+  "porchFailDailyCap": "今天已经去过这位邻居家了",
+  "porchFailOuting": "她还没回来",
+  "porchFailNeighborGone": "对方正在深潜，暂时找不到他家",
+  "porchFailNoModel": "先在设置里配好模型，她才能出门",
+  "porchFailRateLimited": "太频繁了，歇一会儿再来",
+  "porchFailVisit": "她半路折回来了，晚点再出门试试",
+  "porchPairWaiting": "已经递给 {fish} 了",
+  "@porchPairWaiting": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPairWaitingBody": "对方打开 DSH Go 就会回应，结成了会出现在邻居里",
+  "porchPairRefused": "没结成",
+  "porchPairRefusedInvalid": "对方没认出这个结契码，请朋友再发一个",
+  "porchPairScanAgain": "再扫一个",
+  "porchPairGotIt": "知道了",
+  "porchPendingWaiting": "等对方回应",
+  "porchPendingWithdraw": "撤回",
+  "porchVisitNow": "正在串门",
+  "porchVisitWaiting": "等{name}回话…",
+  "@porchVisitWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "porchVisitThinking": "{name}在想下一句…",
+  "@porchVisitThinking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "porchVisitJournal": "{name}在写这趟的手账…",
+  "@porchVisitJournal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "porchVisitStalled": "串门时有一句话没说出来",
+  "porchReceiveGuests": "她自己接待客人",
+  "porchReceiveGuestsHint": "邻居来串门时，她亲口回话",
+  "porchShareMemories": "串门时可以聊起你们的事",
+  "porchShareMemoriesHint": "挑一件最近的小事聊，隐去私人信息",
   "speechReadAloud": "朗读",
   "speechReadAloudStop": "停止朗读",
   "speechReadSection": "朗读",
@@ -13978,9 +14733,9 @@
   "tavernDeleteFrom": "删除这条及以后",
   "tavernPrevious": "上一个回答",
   "tavernNext": "下一个回答",
-  "tavernErrorNoKey": "先在设置里填 DeepSeek API Key",
-  "tavernKeyMissing": "还没填 DeepSeek API Key",
-  "tavernKeyMissingAction": "去填写",
+  "tavernErrorNoKey": "先在酒馆设置里配好模型：填 DeepSeek API Key，或加一个渠道",
+  "tavernKeyMissing": "还没配模型：填 DeepSeek Key，或加一个渠道",
+  "tavernKeyMissingAction": "去配置",
   "tavernErrorBadKey": "API Key 不对，去设置里检查一下",
   "tavernErrorBusy": "模型现在有点忙，稍后再试",
   "tavernErrorNetwork": "连不上，检查网络后重试",
@@ -15146,7 +15901,7 @@
       }
     }
   },
-  "tavernComposerNoKey": "填好 Key 就能开始",
+  "tavernComposerNoKey": "配好模型就能开始",
   "tavernWriteOwn": "自己写一个角色",
   "tavernWriteOwnSubtitle": "从一张空白卡开始",
   "tavernNewCharacterName": "新角色",
@@ -15846,6 +16601,16 @@
   },
   "tavernChannelDeleteMessage": "它的 Key 也会一起删掉。正在用它的话，换回 DeepSeek 官方。",
   "tavernChannelCopyFromApp": "从 App 的渠道复制",
+  "tavernSetupDeepSeek": "填 DeepSeek API Key",
+  "tavernSetupChannelNote": "第三方、中转站或自己电脑上的模型",
+  "tavernChannelFromApp": "酒馆改用 App 里的「{name}」",
+  "@tavernChannelFromApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "tavernModelName": "模型名",
   "tavernNumberCustom": "自定义",
   "tavernNumberType": "输入数值",
@@ -17968,6 +18733,52 @@
   "viewAudioBack": "后退 15 秒",
   "viewAudioForward": "前进 15 秒",
   "viewPlaybackSpeed": "播放速度",
+  "visitCalendarTitle": "来过的日子",
+  "visitStreakLabel": "连续来了",
+  "visitDaysUnit": "{count, plural, other{天}}",
+  "@visitDaysUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitThisMonth": "本月",
+  "visitInAll": "一共",
+  "visitMonthPrevious": "上个月",
+  "visitMonthNext": "下个月",
+  "visitDayCame": "{date}，来过",
+  "@visitDayCame": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitMilestoneFirst": "第一个泡泡，欢迎来海边",
+  "visitMilestone3": "连续 3 天，鲸鱼记住你了",
+  "visitMilestone7": "整整一周，海边多了张熟面孔",
+  "visitMilestone14": "两周没断，浪都认得你了",
+  "visitMilestone30": "连续 30 天，攒满一个月的泡泡",
+  "visitMilestone100": "100 天了，这片海有你一份",
+  "visitMilestone365": "一整年，谢谢你每天都来",
+  "visitTopLine": "来过 {count} 天",
+  "@visitTopLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitStarsLine": "{stars} 人在 GitHub 点了 Star",
+  "@visitStarsLine": {
+    "placeholders": {
+      "stars": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "voiceSettingsTitle": "语音",
   "voiceModeAuto": "自动",
   "voiceModeSystem": "系统",
@@ -18234,7 +19045,21 @@
   "workshopKindAll": "全部",
   "workshopKindPet": "像素宠物",
   "workshopKindCompanion": "伙伴",
-  "workshopSearchHint": "搜索名称或作者",
+  "workshopKindTheme": "主题包",
+  "workshopSearchHint": "搜索作品、作者或标签",
+  "workshopCategoryAll": "全部分类",
+  "workshopCategoryAi": "AI",
+  "workshopCategoryGame": "游戏",
+  "workshopCategoryAnimal": "动物",
+  "workshopCategoryAnime": "动漫",
+  "workshopCategoryDsh": "DSH",
+  "workshopCategoryFandom": "同人",
+  "workshopCategoryMinimal": "极简",
+  "workshopCategoryGlass": "玻璃",
+  "workshopCategoryRetro": "复古",
+  "workshopCategoryOriginal": "原创",
+  "workshopCategoryOther": "其他",
+  "workshopResetFilters": "重置筛选",
   "workshopGet": "获取",
   "workshopRefresh": "刷新",
   "workshopByAuthor": "{author} 制作",
@@ -18248,7 +19073,7 @@
   "workshopEmptyTitle": "这里还空着",
   "workshopEmptyMessage": "暂时还没人投稿，来做第一个分享作品的人吧。",
   "workshopNoMatchTitle": "没有找到",
-  "workshopNoMatchMessage": "换个名字或作者再试试。",
+  "workshopNoMatchMessage": "换个关键词或调整筛选再试试。",
   "workshopUnavailableTitle": "暂时打不开工坊",
   "workshopNotOpenTitle": "工坊还没有开放",
   "workshopNotOpenMessage": "这个版本还没有接入工坊服务。",
@@ -18264,6 +19089,7 @@
   "workshopStatVersion": "版本",
   "workshopStatSize": "大小",
   "workshopStatLicense": "许可",
+  "workshopStatUpdated": "更新",
   "workshopAbout": "简介",
   "workshopNoDescription": "作者没有写简介。",
   "workshopSource": "来源",
@@ -18310,6 +19136,19 @@
   "workshopInstallDone": "装好了",
   "workshopInstallDonePet": "装好了！去「宠物」页就能换上。",
   "workshopInstallDoneCompanion": "装好了！去「伙伴小屋」就能见到她。",
+  "workshopInstallDoneTheme": "装好了！去「外观」页就能换上。",
+  "workshopThemePreviewAction": "临时预览",
+  "workshopThemePreviewTitle": "主题临时预览",
+  "workshopThemePreviewLoading": "正在准备预览…",
+  "workshopThemePreviewTabChat": "对话",
+  "workshopThemePreviewTabNew": "新对话",
+  "workshopThemePreviewLight": "浅色",
+  "workshopThemePreviewDark": "深色",
+  "workshopThemePreviewApplyApp": "应用到全 App 试看",
+  "workshopThemePreviewApplyHint": "仅内存试看，不写入主题库；关闭预览自动还原。",
+  "workshopThemePreviewStop": "结束预览",
+  "workshopThemePreviewInstall": "直接安装",
+  "workshopThemePreviewActiveBanner": "正在全 App 试看，关闭后自动还原",
   "workshopInstallDoneRefreshIssue": "装好了，但列表没能刷新，重新进来就能看到。",
   "workshopInstallCancelled": "已取消，没有改动本机的内容。",
   "workshopInstallBusy": "上一个安装或卸载还没结束，等它完成再试。",
@@ -18459,8 +19298,14 @@
   "workshopInstalledRemovedRefreshIssue": "已卸载，但列表没能刷新，下拉刷新一下。",
   "workshopInstalledRemovedLocalIssue": "已卸载，但有些地方没能跟着更新，重新打开 App 就好。",
   "workshopInstalledDismissFailure": "知道了",
+  "workshopInstalledShareSetup": "分享我的桌搭",
+  "workshopInstalledShareSetupHint": "把已装工坊作品与插件打包成分享码",
   "workshopMinePublish": "投稿",
   "workshopMinePublishHint": "审核通过后出现在「发现」里",
+  "workshopMineCreatorStats": "作品数据",
+  "workshopMineCreatorWorks": "已通过作品",
+  "workshopMineCreatorDownloads": "总安装",
+  "workshopMineCreatorLikes": "总获赞",
   "workshopMineSignInTitle": "投稿记在 GitHub 账号上",
   "workshopMineSignInMessage": "登录后就能看到自己发过的作品。",
   "workshopMineConsentTitle": "还差一步确认",
@@ -18591,8 +19436,11 @@
   "workshopPublishSourceLink": "来源链接",
   "workshopPublishSourceHelper": "选填，留空就用你的 GitHub 主页；以 https:// 开头",
   "workshopPublishSectionAbout": "介绍（选填）",
+  "workshopPublishCategory": "分类",
+  "workshopPublishCategoryHelper": "选填，方便大家按分类找到你的作品",
   "workshopPublishTags": "标签",
   "workshopPublishTagsHelper": "用逗号分开，最多 8 个",
+  "workshopPublishRecommendedTags": "推荐标签",
   "workshopPublishNext": "下一步",
   "workshopPublishPreparing": "正在打包…",
   "workshopPublishBadTitle": "名称不能为空，最多 120 个字",
@@ -18602,6 +19450,7 @@
   "workshopPublishBadLicense": "选一个许可",
   "workshopPublishBadSource": "填一个以 https:// 开头的链接",
   "workshopPublishBadDescription": "简介最多 512 个字",
+  "workshopPublishBadCategory": "选一个有效分类",
   "workshopPublishBadTags": "最多 8 个标签，每个不超过 32 个字，不能重复",
   "workshopPublishBadRights": "先确认你有权分享这份内容",
   "workshopPublishFiles": "包里的文件",

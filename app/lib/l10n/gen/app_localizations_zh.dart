@@ -2912,7 +2912,9 @@ class L10nZh extends L10n {
   String get botsFeaturedPlugins => '精选插件';
 
   @override
-  String get botsPluginSource => '插件信息来自 dshfind';
+  String botsPluginSource(String source) {
+    return '插件信息来自 $source';
+  }
 
   @override
   String get botsPromptIdeas => '玩法';
@@ -5323,6 +5325,18 @@ class L10nZh extends L10n {
   String get companionLogCollapse => '回到小屋';
 
   @override
+  String get companionLogHalf => '半屏看记录';
+
+  @override
+  String get companionOrbFrameHint => '拖动挪她，双指缩放';
+
+  @override
+  String get companionOrbFrameReset => '复位';
+
+  @override
+  String get companionOrbFrameDone => '完成';
+
+  @override
   String get companionMenuHistory => '查看聊天记录';
 
   @override
@@ -5411,6 +5425,32 @@ class L10nZh extends L10n {
 
   @override
   String get companionGreetBack => '嗯？又回来啦。';
+
+  @override
+  String get companionGreetEasterEgg => '刚才听见你在关于页敲了十下门……找到藏起来的船票啦？';
+
+  @override
+  String get companionGreetStargazer => '哇，看到你给 DSH Go 点亮的那颗星星啦！有你在前面打光，深海一点都不黑了。';
+
+  @override
+  String companionGreetWorkshopLikes(int total) {
+    return '好消息呀！你的工坊作品已经收获 $total 个喜欢啦，大家都挺喜欢的呢。';
+  }
+
+  @override
+  String companionGreetWorkshopLikesWork(String title, int total) {
+    return '好消息呀！你的「$title」已经收获 $total 个喜欢啦，大家都挺喜欢的呢。';
+  }
+
+  @override
+  String companionGreetWorkshopDownloads(int total) {
+    return '哇，你的工坊作品已经被大家装了 $total 次啦，真厉害！';
+  }
+
+  @override
+  String companionGreetWorkshopDownloadsWork(String title, int total) {
+    return '哇，你的「$title」已经被大家装了 $total 次啦，真厉害！';
+  }
 
   @override
   String get companionWake => '嗯……我没睡着，就是眯了一下。';
@@ -5655,7 +5695,7 @@ class L10nZh extends L10n {
   String get companionModelTitle => '她的模型';
 
   @override
-  String get companionModelFullHint => '她这个会话的模型，看屏吐槽和整理记忆也跟着用';
+  String get companionModelFullHint => '看屏吐槽、整理记忆也用它';
 
   @override
   String get companionModelFlash => 'DeepSeek Flash';
@@ -7789,6 +7829,56 @@ class L10nZh extends L10n {
 
   @override
   String get companionSpeechPullHint => '下拉看对话记录';
+
+  @override
+  String get companionBindSessionTitle => '绑定已有会话';
+
+  @override
+  String get companionBindSessionHint => '切回之前留在主机上的伙伴小屋对话';
+
+  @override
+  String get companionBindSessionSheetHint => '显示这台主机上原有的伙伴小屋对话（含已归档）。';
+
+  @override
+  String get companionBindSessionDisconnected => '现在连不上主机，连上以后再选吧。';
+
+  @override
+  String get companionBindSessionLoading => '正在查找伙伴小屋会话…';
+
+  @override
+  String get companionBindSessionEmpty => '这台主机上没有其他可绑定的伙伴小屋会话。';
+
+  @override
+  String get companionBindSessionLoadFailed => '暂时读不到主机上的会话列表，稍后再试。';
+
+  @override
+  String get companionBindSessionCurrent => '当前绑定';
+
+  @override
+  String get companionBindSessionArchived => '已归档';
+
+  @override
+  String get companionBindSessionConfirmTitle => '绑定这段对话？';
+
+  @override
+  String companionBindSessionConfirmBody(String title) {
+    return '小屋会切到「$title」继续聊，当前对话会归档保留在主机上。若你曾让她忘过某些事，旧对话里原本说过的内容仍会留着。';
+  }
+
+  @override
+  String get companionBindSessionConfirmAction => '绑定';
+
+  @override
+  String get companionBindSessionDone => '已经切回这段对话啦。';
+
+  @override
+  String get companionBindSessionUnsupported => '这台主机的引擎版本太旧，先升级主机再绑定旧会话吧。';
+
+  @override
+  String get companionBindSessionInUse => '这段对话正绑在另一位伙伴身上。';
+
+  @override
+  String get companionBindSessionFailed => '没绑上，稍后再试一次。';
 
   @override
   String get automaticDiagnosticsRecover => '恢复本地记录';
@@ -10458,6 +10548,92 @@ class L10nZh extends L10n {
   String get fileUploadFailed => '没能传到电脑';
 
   @override
+  String get fileSharingTitle => 'Ubuntu 目录共享';
+
+  @override
+  String get fileSharingWorkspaceTitle => '开放工作区共享';
+
+  @override
+  String get fileSharingWorkspaceHint => '允许外部文件管理器或其他应用读写 /root/workspace（支持引擎运行期并发访问）。';
+
+  @override
+  String get fileSharingWorkspaceActive => '已开放：外部支持 SAF 的应用可读写 /root/workspace。';
+
+  @override
+  String get fileSharingRootMaintenanceTitle => 'Ubuntu 根目录（维护模式）';
+
+  @override
+  String get fileSharingRootMaintenanceHint => '高危：停机并锁定引擎启动，供外部文件管理器读写完整 rootfs 抢修系统库或配置。';
+
+  @override
+  String get fileSharingRootMaintenanceActive => '已开启维护模式：引擎启动已锁定，用完请及时关闭。';
+
+  @override
+  String get fileSharingOpenFilesTitle => '在文件管理器中查看';
+
+  @override
+  String get fileSharingOpenFilesHint => '仅通过 Android 存储访问框架（SAF）开放，电脑 USB（MTP）不会显示此目录。';
+
+  @override
+  String get fileSharingWorking => '处理中…';
+
+  @override
+  String get fileSharingEnableRootTitle => '开启 Ubuntu 根目录维护模式？';
+
+  @override
+  String get fileSharingEnableRootBody =>
+      '开启后将先彻底停止 Ubuntu 与 DSH 引擎，维护期间会锁定引擎启动入口，防止外部修改系统文件时冲突。\n\n完整 rootfs（含系统库、脚本和配置目录）将通过 SAF 对你授权的外部文件管理器开放读写。抢修或替换文件完成后，请立即关闭维护模式恢复启动。';
+
+  @override
+  String get fileSharingEnableRootConfirm => '停机并开启维护模式';
+
+  @override
+  String get fileSharingDisableRootTitle => '关闭维护模式并恢复启动';
+
+  @override
+  String get fileSharingBannerTitle => 'Ubuntu 根目录维护模式已开启';
+
+  @override
+  String get fileSharingBannerBody => '引擎启动已锁定，外部文件管理器现可读写 rootfs。修复完成后请关闭维护模式。';
+
+  @override
+  String get fileSharingBannerOpen => '挂载说明';
+
+  @override
+  String get fileSharingBannerExitAndStart => '关闭并恢复启动';
+
+  @override
+  String get fileSharingBannerExitOnly => '仅关闭维护模式';
+
+  @override
+  String get fileSharingMountGuideTitle => '如何挂载 DSH Go 目录';
+
+  @override
+  String get fileSharingMountGuideBody =>
+      '当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「DSH Go」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。';
+
+  @override
+  String get fileSharingMountGuideEnableFirst => '请先开启「开放工作区共享」或「Ubuntu 根目录（维护模式）」，再前往外部文件管理器挂载。';
+
+  @override
+  String get fileSharingFailureAction => '根目录维护模式';
+
+  @override
+  String get fileSharingEngineLocked => '根目录维护模式已开启（已锁定启动）';
+
+  @override
+  String get fileSharingUnavailable => '当前版本不支持 Ubuntu 目录共享，请更新 App。';
+
+  @override
+  String get fileSharingSaveFailed => '保存共享开关失败，请稍后重试。';
+
+  @override
+  String get fileSharingErrorLocked => '根目录维护模式已开启，请先关闭维护模式再启动引擎。';
+
+  @override
+  String get fileSharingErrorFailed => '操作未完成，请查看引擎状态和日志。';
+
+  @override
   String get harmonyUnknownResults => '有工具调用中断、结果未知（可能已执行）。先处理它们，才能继续在此对话调用工具。';
 
   @override
@@ -10841,6 +11017,12 @@ class L10nZh extends L10n {
   String get hubSessionLoadEarlier => '加载更早的轮次';
 
   @override
+  String get hubSessionShowInChat => '在对话中查看';
+
+  @override
+  String get hubSessionShowSteps => '查看步骤';
+
+  @override
   String get hubSessionError => '出错';
 
   @override
@@ -11048,7 +11230,7 @@ class L10nZh extends L10n {
   String get hubPluginDetails => '插件详情';
 
   @override
-  String get hubPluginFeatured => 'dshfind 推荐';
+  String get hubPluginFeatured => '编辑推荐';
 
   @override
   String get hubPluginWebOnly => '仅网页版';
@@ -11304,6 +11486,9 @@ class L10nZh extends L10n {
   String get hubAboutAuthor => 'DSH Go 原作者';
 
   @override
+  String get hubAboutWebsite => '个人网站';
+
+  @override
   String get hubAboutBilibili => 'B站主页';
 
   @override
@@ -11375,6 +11560,342 @@ class L10nZh extends L10n {
 
   @override
   String get hubQuickPanelItemsNone => '没有选择，左滑不会打开';
+
+  @override
+  String easterEggKnockHint(int remaining) {
+    return '再敲 $remaining 下';
+  }
+
+  @override
+  String easterEggKeepsakePill(int unlocked, int total) {
+    return '$unlocked/$total 枚藏品';
+  }
+
+  @override
+  String get easterEggTicketEyebrow => 'DEEP-SEA SONAR · 秘密频道';
+
+  @override
+  String get easterEggTicketTitle => '你敲开了烟囱底下的暗门';
+
+  @override
+  String get easterEggTicketBody => '谢谢你一路点到这里。DSH Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。';
+
+  @override
+  String get easterEggTicketFirstEcho => '相逢日';
+
+  @override
+  String get easterEggTicketHull => '航行版本';
+
+  @override
+  String get easterEggTicketBadges => '点亮藏品';
+
+  @override
+  String get easterEggOpenCabinet => '打开深海藏品匣';
+
+  @override
+  String get easterEggKeepTicket => '收好船票';
+
+  @override
+  String get easterEggCabinetTitle => '深海藏品匣';
+
+  @override
+  String get easterEggCabinetSubtitle => '散落在航程里的暗记，未来也会挂上你的飞鱼名片';
+
+  @override
+  String get easterEggViewTicket => '重看纪念船票';
+
+  @override
+  String get easterEggBadgeUnlit => '未点亮';
+
+  @override
+  String get easterEggBadgeKnockerTitle => '敲烟囱的人';
+
+  @override
+  String get easterEggBadgeKnockerDesc => '连敲十下作者署名，听见了烟囱深处的回响';
+
+  @override
+  String get easterEggBadgeNightTitle => '守夜航行者';
+
+  @override
+  String get easterEggBadgeNightDesc => '在万籁俱寂的凌晨时分，依然与深海保持同频';
+
+  @override
+  String get easterEggBadgeNightHint => '线索：在凌晨 0:00–5:00 之间造访此处';
+
+  @override
+  String get easterEggBadgeCabinTitle => '小屋知己';
+
+  @override
+  String get easterEggBadgeCabinDesc => '伙伴小屋里有了住客，秘密也多了一个人分享';
+
+  @override
+  String get easterEggBadgeCabinHint => '线索：去「伙伴小屋」请一位伙伴住进来，听听她怎么说';
+
+  @override
+  String get easterEggBadgeVoyagerTitle => '远海造访者';
+
+  @override
+  String get easterEggBadgeVoyagerDesc => '造访过 chimneys.ai 海岸，或连接过远方主机';
+
+  @override
+  String get easterEggBadgeVoyagerHint => '线索：点开上方 chimneys.ai 逛逛，或连接一台远程主机';
+
+  @override
+  String get easterEggBadgeWorkshopTitle => '工坊创作者';
+
+  @override
+  String get easterEggBadgeWorkshopDesc => '你的创意工坊作品已上架，分享给更多船长了';
+
+  @override
+  String get easterEggBadgeWorkshopHint => '线索：在「创意工坊」投稿并通过审核，点亮创作者印记';
+
+  @override
+  String get stargazerBadgeTitle => '星海同行者';
+
+  @override
+  String stargazerBadgeDesc(String login) {
+    return '在 GitHub 为 DSH Go 点亮星光 · 已镌刻 @$login';
+  }
+
+  @override
+  String get stargazerBadgeHint => '线索：在关于页点亮并核验一颗 GitHub Star，铸造专属鎏金铭牌';
+
+  @override
+  String get stargazerInviteEyebrow => 'STARGAZER · 纪念星章';
+
+  @override
+  String get stargazerInviteTitle => '星海同行者 · 像素铭牌';
+
+  @override
+  String get stargazerInviteBody => '点亮 GitHub Star，嵌入金星并镌刻背面钢印';
+
+  @override
+  String get stargazerInviteAction => '视检 / 点亮';
+
+  @override
+  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
+
+  @override
+  String get stargazerPlaqueTitle => '轻触进入 3D 视检';
+
+  @override
+  String get stargazerTiltHint => '拖拽可 360° 旋转视检 · 轻点按钮翻转正反面';
+
+  @override
+  String get stargazerSheetTitle => '铭牌视检';
+
+  @override
+  String get stargazerInspectFront => '正面浮雕';
+
+  @override
+  String get stargazerInspectBack => '背面钢印';
+
+  @override
+  String get stargazerInspectZoom => '放大微距';
+
+  @override
+  String get stargazerSheetLead => '每一颗 Star 都是让这条小飞鱼游向更远海域的灯塔。通过 GitHub 零权限只读核验后，这枚珐琅鎏金星章将永久镌刻你的名字。';
+
+  @override
+  String get stargazerSignInTitle => '连接 GitHub 核验 Star';
+
+  @override
+  String get stargazerSignInLead => '仅读取公开资料与公开点星状态（零代码与写权限）。';
+
+  @override
+  String stargazerVerifySignedIn(String login) {
+    return '一键核验 @$login 并铸造星章';
+  }
+
+  @override
+  String get stargazerConnectAndVerify => '连接 GitHub 核验点亮';
+
+  @override
+  String get stargazerOpenRepo => '去 GitHub 仓库点颗 Star';
+
+  @override
+  String stargazerChecking(String login) {
+    return '正在向星海航标核验 @$login 的点星记录…';
+  }
+
+  @override
+  String stargazerNotYetStarred(String login) {
+    return '已连接 @$login，不过还没在仓库看到你的星星。点下方去仓库点一下 Star，回来点「再验一次」即可立即铸造！';
+  }
+
+  @override
+  String get stargazerVerifyAgain => '点好啦，再验一次';
+
+  @override
+  String get stargazerNetworkError => '暂时没连上 GitHub 接口，请稍后再试一次。';
+
+  @override
+  String get stargazerUnconfigured => '当前构建未配置 GitHub 设备流客户端，请在发行版中核验。';
+
+  @override
+  String get stargazerForgedTitle => '鎏金星章已为你铸就';
+
+  @override
+  String get stargazerForgedBody => '这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。';
+
+  @override
+  String get stargazerEngravedAccount => '镌刻署名';
+
+  @override
+  String get stargazerEngravedDate => '点星纪年';
+
+  @override
+  String get stargazerSwitchAccount => '切换 GitHub 账号';
+
+  @override
+  String get whaleIslandTitle => '鲸屿 · 3D 盒庭';
+
+  @override
+  String whaleIslandNumberedTitle(int serialNo) {
+    return '第 $serialNo 号鲸屿';
+  }
+
+  @override
+  String get whaleIslandCardLitPendingSubtitle => '暖灯已亮 · 同步领取你的全球鲸屿编号';
+
+  @override
+  String get whaleIslandOneTapStarCta => '一键前往点 Star，领取我的专属鲸屿';
+
+  @override
+  String whaleIslandVerifyNowSignedIn(String login) {
+    return '已点过 Star？立即核验 @$login';
+  }
+
+  @override
+  String get whaleIslandVerifyNowConnect => '已点过 Star？连接 GitHub 立即领取';
+
+  @override
+  String get whaleIslandReturnGuideSignedIn => '点完 Star 切回应用，将自动为你核验并刻上专属编号';
+
+  @override
+  String get whaleIslandReturnGuideSignIn => '点完 Star 回来后，一步连接 GitHub 即可领取全球唯一编号';
+
+  @override
+  String whaleIslandDaysTogether(int days) {
+    return '同行 $days 天';
+  }
+
+  @override
+  String get whaleIslandMoodNight => '深夜';
+
+  @override
+  String get whaleIslandMoodSunset => '落日';
+
+  @override
+  String get whaleIslandMoodMorning => '清晨';
+
+  @override
+  String get whaleIslandCamOverview => '全览';
+
+  @override
+  String get whaleIslandCamWhale => '小鲸鱼';
+
+  @override
+  String get whaleIslandCamPlaque => '铭牌';
+
+  @override
+  String get whaleIslandSyncNumber => '同步鲸屿编号';
+
+  @override
+  String get whaleIslandSyncingNumber => '正在领取全球鲸屿编号…';
+
+  @override
+  String get whaleIslandClaimSyncError => 'Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。';
+
+  @override
+  String get whaleIslandClaimUnauthorized => 'GitHub 登录态已失效，请重新连接后同步鲸屿编号。';
+
+  @override
+  String get whaleIslandStageLoading => '正在点亮 3D 鲸屿暖灯…';
+
+  @override
+  String get whaleIslandStageUnavailable => '3D 鲸屿引擎暂时无法加载，可稍后重试。';
+
+  @override
+  String get whaleIslandZeroScopeNote => '零仓库写权限 · 仅核验公开点星状态';
+
+  @override
+  String whaleIslandUnlockCelebration(int serialNo) {
+    return '欢迎回家，第 $serialNo 号鲸屿的主人';
+  }
+
+  @override
+  String whaleIslandStatsScarcity(int claimed, String nextSerial) {
+    return '$claimed 位观星者已入驻 · 下一顺号 NO. $nextSerial';
+  }
+
+  @override
+  String get whaleIslandSettingsEntryTitle => '鲸屿 · 专属 3D 小屋';
+
+  @override
+  String get whaleIslandSettingsEntryUnlit => '点 Star 领取专属编号';
+
+  @override
+  String get whaleIslandEntryValueUnlit => '点 Star 领取';
+
+  @override
+  String whaleIslandSettingsEntryLit(int serial) {
+    return '第 $serial 号鲸屿 · 进入 360° 盒庭';
+  }
+
+  @override
+  String get whaleIslandStarPromptCardTitle => '点亮 Star，领走你的全球唯一 3D 小屋';
+
+  @override
+  String get whaleIslandStarPromptCardSub => '829,440 种绝版组合 · 专属金属浮雕编号铭牌';
+
+  @override
+  String get whaleIslandStarPromptPreviewBtn => '先逛 3D 小屋';
+
+  @override
+  String get whaleIslandPosterBtn => '卡片';
+
+  @override
+  String get whaleIslandPosterTitle => '鲸屿卡片';
+
+  @override
+  String get whaleIslandPosterSave => '保存到相册';
+
+  @override
+  String get whaleIslandPosterShare => '分享卡片';
+
+  @override
+  String get whaleIslandPosterSaved => '已保存到相册';
+
+  @override
+  String get whaleIslandPosterSaveFailed => '保存失败，可改用系统分享';
+
+  @override
+  String get whaleIslandPosterUnlitHint => '点亮 Star，领取你的编号';
+
+  @override
+  String get whaleIslandCardUnnumbered => '鲸屿 · 待编号';
+
+  @override
+  String get whaleIslandCardPalette => '卡片配色';
+
+  @override
+  String get whaleIslandCardVerseCreamStudio => '午后的光落在画布上，\n什么都不急。';
+
+  @override
+  String get whaleIslandCardVerseMidnightGalaxy => '夜很深的时候，\n星星和灯都还醒着。';
+
+  @override
+  String get whaleIslandCardVerseForestLetter => '信写到一半，\n窗外的树又绿了一些。';
+
+  @override
+  String get whaleIslandCardVerseSunsetAmber => '太阳落下去的时候，\n屋子亮了起来。';
+
+  @override
+  String get whaleIslandCardVerseDeepseaCabin => '舱外是很深的海，\n舱里是很暖的灯。';
+
+  @override
+  String get whaleIslandCardVerseSakuraLoft => '茶凉了一半，\n花还在落。';
 
   @override
   String get iosSaveToFiles => '存到「文件」';
@@ -12423,6 +12944,126 @@ class L10nZh extends L10n {
   }
 
   @override
+  String get marketViewOfficial => 'DSH Go 市场';
+
+  @override
+  String get marketViewCommunity => '社区目录';
+
+  @override
+  String get marketAllCategories => '全部分类';
+
+  @override
+  String get marketResetFilters => '重置筛选';
+
+  @override
+  String get marketNoFilteredPlugins => '没有符合筛选条件的插件';
+
+  @override
+  String get marketSourcePro => 'DSH Market Pro';
+
+  @override
+  String get marketSourceDshfind => 'dshfind';
+
+  @override
+  String get marketSwitchSource => '切换数据源';
+
+  @override
+  String get marketSourceNotePro => '第三方社区目录由 Bruce Van 以 MIT 协议维护，非 DSH Go 官方服务，收录不代表安全审查。';
+
+  @override
+  String get marketSourceNoteDshfind => '第三方社区目录来自 dshfind，非 DSH Go 官方服务，收录不代表安全审查。';
+
+  @override
+  String get marketOfficialEmpty => '官方目录暂时没有插件';
+
+  @override
+  String get marketTagsTitle => '标签';
+
+  @override
+  String get marketFeaturesTitle => '适配能力';
+
+  @override
+  String get marketFeatureNativeSlots => '原生入口';
+
+  @override
+  String get marketFeatureNativeCards => '原生卡片';
+
+  @override
+  String get marketFeatureMedia => '媒体生成';
+
+  @override
+  String get marketFeatureSettingsPage => '原生设置页';
+
+  @override
+  String get marketGitBadge => 'Git';
+
+  @override
+  String get marketGitInstallNote => '此插件来自 Git 仓库，安装时需要连接 GitHub。';
+
+  @override
+  String get marketSortLabel => '排序';
+
+  @override
+  String get marketSortDefault => '默认';
+
+  @override
+  String get marketSortTrending => '热门';
+
+  @override
+  String get marketSortDownloads => '最多安装';
+
+  @override
+  String get marketSortLikes => '最多赞';
+
+  @override
+  String get marketSortNewest => '最新';
+
+  @override
+  String get marketStatsDownloads => '安装';
+
+  @override
+  String get marketStatsLikes => '赞';
+
+  @override
+  String get marketLikeAction => '赞';
+
+  @override
+  String get marketLikedAction => '已赞';
+
+  @override
+  String get marketLikeRateLimited => '操作太频繁，请稍后再试';
+
+  @override
+  String get marketLikeFailed => '未能保存，请稍后再试';
+
+  @override
+  String get marketReactionsTitle => '大家怎么看';
+
+  @override
+  String get marketReactionsHint => '最多选 2 个';
+
+  @override
+  String get marketReactionsLimitNotice => '最多选择 2 个口碑标签';
+
+  @override
+  String get marketReactionStable => '稳定省心';
+
+  @override
+  String get marketReactionAdapted => '适配极佳';
+
+  @override
+  String get marketReactionUseful => '实用高效';
+
+  @override
+  String get marketReactionCute => '颜值在线';
+
+  @override
+  String get marketReactionPolished => '细节精致';
+
+  @override
+  String get marketReactionFun => '好玩有趣';
+
+  @override
   String get mediaGenerateTile => '生成';
 
   @override
@@ -13067,6 +13708,36 @@ class L10nZh extends L10n {
 
   @override
   String get performanceFluidHint => '弹性回弹、按压光晕、卡片展开成页面。几乎不增加耗电';
+
+  @override
+  String get performanceMotionDetails => '动效细节';
+
+  @override
+  String get performanceMotionDetailsHint => '按需开启渐进模糊、扫光与文字出场';
+
+  @override
+  String get performanceProgressiveBlur => '渐进边缘模糊';
+
+  @override
+  String get performanceProgressiveBlurHint => '顶栏与底栏下方柔和过渡模糊';
+
+  @override
+  String get performanceTextShimmer => '思考文字扫光';
+
+  @override
+  String get performanceTextShimmerHint => '思考与执行状态文字轻柔扫光';
+
+  @override
+  String get performanceTextScramble => '文字乱序出场';
+
+  @override
+  String get performanceTextScrambleHint => '标题与状态切换时字符轻度解码过渡';
+
+  @override
+  String get performanceDynamicToolbar => '弹出工具栏动效';
+
+  @override
+  String get performanceDynamicToolbarHint => '工具栏展开与回落使用弹簧过渡';
 
   @override
   String get performanceFollowMode => '效果跟随性能模式';
@@ -15152,6 +15823,48 @@ class L10nZh extends L10n {
   String get phoneSkillsTitle => '手机技能';
 
   @override
+  String get phoneSkillImport => '导入手机技能';
+
+  @override
+  String get phoneSkillImportHint => '选择一个 UTF-8 编码的 .md 文件';
+
+  @override
+  String get phoneSkillImportPreview => '导入预览';
+
+  @override
+  String get phoneSkillImportPreviewHint => '下方是将保存的内容。导入不会运行手机任务。';
+
+  @override
+  String get phoneSkillImportConfirm => '确认导入';
+
+  @override
+  String get phoneSkillImportDone => '已导入手机技能';
+
+  @override
+  String get phoneSkillImportExtension => '请选择 .md 文件。';
+
+  @override
+  String get phoneSkillImportEncoding => '文件不是有效的 UTF-8 文本。';
+
+  @override
+  String get phoneSkillImportFileTooLarge => '文件太大，最多 96 KiB。';
+
+  @override
+  String get phoneSkillImportTextTooLong => '技能文本太长，最多 32,768 个 UTF-16 代码单元。';
+
+  @override
+  String get phoneSkillImportReadFailed => '无法读取文件，请重新选择。';
+
+  @override
+  String get phoneSkillImportInvalid => '文件不是有效的手机技能。请检查技能信息和正文格式。';
+
+  @override
+  String get phoneSkillImportDuplicate => '已有同名技能，不会覆盖。请修改文件里的技能名后再导入。';
+
+  @override
+  String get phoneSkillImportCheckList => '保存遇到问题。请先查看列表，确认技能是否已导入。';
+
+  @override
   String get phoneSkillsSummaryNone => '做过的事会在这里变成技能';
 
   @override
@@ -15208,7 +15921,7 @@ class L10nZh extends L10n {
   String get phoneSkillStateSuspendedMisses => '已停用 · 最近不灵';
 
   @override
-  String get phoneSkillSourceWritten => '你让 DSH 写的';
+  String get phoneSkillSourceWritten => '手动添加';
 
   @override
   String get phoneSkillUse => '使用这项技能';
@@ -16341,8 +17054,8 @@ class L10nZh extends L10n {
   String get pluginsAll => '全部';
 
   @override
-  String pluginsMarketCount(int count) {
-    return '$count 个插件 · 来自 dshfind';
+  String pluginsMarketCount(int count, String source) {
+    return '$count 个插件 · 来自 $source';
   }
 
   @override
@@ -17248,6 +17961,44 @@ class L10nZh extends L10n {
 
   @override
   String get pluginsLoadRemoteLogs => '请在这台主机上查看引擎日志。';
+
+  @override
+  String get pluginsWorkshopSection => '创意工坊作品';
+
+  @override
+  String pluginsWorkshopCount(int count) {
+    return '$count 件工坊作品';
+  }
+
+  @override
+  String get pluginsWorkshopNotFound => '工坊目录中未找到';
+
+  @override
+  String get pluginsWorkshopUnavailable => '当前无法从工坊安装';
+
+  @override
+  String get pluginsWorkshopNeedHostForPlugins => '需要连接可安装插件的主机';
+
+  @override
+  String get pluginsWorkshopShareTitle => '分享桌搭';
+
+  @override
+  String get pluginsWorkshopShareDefaultName => '我的桌搭';
+
+  @override
+  String get pluginsWorkshopShareNameHint => '合集名称（选填）';
+
+  @override
+  String get pluginsWorkshopKindPet => '像素宠物';
+
+  @override
+  String get pluginsWorkshopKindCompanion => '伙伴';
+
+  @override
+  String get pluginsWorkshopKindTheme => '主题包';
+
+  @override
+  String get pluginsWorkshopInstallFailed => '没能从工坊安装';
 
   @override
   String get plugslotsSurfaceComposerTools => '加号面板';
@@ -19988,6 +20739,9 @@ class L10nZh extends L10n {
   String get searchKwFluidMotion => '灵动,弹性,回弹,光晕,丝滑';
 
   @override
+  String get searchKwMotionDetails => '动效细节,渐进模糊,扫光,乱序,工具栏';
+
+  @override
   String get searchKwNotifyEnabled => '通知开关,关闭通知';
 
   @override
@@ -20040,6 +20794,15 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwWorkspaceRecovery => '工作区,索引,救援,对话打不开,对话不见了,恢复对话';
+
+  @override
+  String get searchKwWorkspaceShare => '工作区共享,SAF,文件夹,MT管理器,目录共享,外部访问,workspace';
+
+  @override
+  String get searchKwRootMaintenance => '根目录,维护模式,rootfs,修库,libc,SAF,抢修,锁定启动';
+
+  @override
+  String get searchKwOpenDocumentsUi => '文件管理器,挂载,SAF,Material Files,MT管理器,查看目录';
 
   @override
   String get searchKwAddProvider => '添加模型,新渠道,自定义模型,Base URL';
@@ -20135,6 +20898,12 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwQuickPanel => '左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口';
+
+  @override
+  String get searchNeedsSlimShown => '已在精简模式里收起';
+
+  @override
+  String get searchKwSlimMode => '精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛';
 
   @override
   String get selfUpdateTransport => '安装路线';
@@ -20558,6 +21327,29 @@ class L10nZh extends L10n {
 
   @override
   String get shellGetStarted => '开始';
+
+  @override
+  String get shellOfficialChannelsTitle => '认准官方下载渠道';
+
+  @override
+  String get shellOfficialChannelsMessage => '近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方唯一官方渠道下载，切勿从第三方获取。';
+
+  @override
+  String get shellOfficialDownloadSection => '唯一官方下载渠道';
+
+  @override
+  String get shellOfficialGithubRepo => 'GitHub 仓库';
+
+  @override
+  String get shellOfficialWebsite => '官方网站';
+
+  @override
+  String shellOfficialAuthorSection(String author) {
+    return '作者本人主页 · $author';
+  }
+
+  @override
+  String get shellOfficialChannelsContinue => '我已了解，继续';
 
   @override
   String get shellUsagePrivacyNotice => '使用与隐私说明';
@@ -21367,6 +22159,527 @@ class L10nZh extends L10n {
   String shellQuickPanelHint(String path) {
     return '在「$path」里调整';
   }
+
+  @override
+  String get slimTitle => '精简模式';
+
+  @override
+  String get slimFooter => '开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。';
+
+  @override
+  String slimInterfaceValue(String mode) {
+    return '$mode · 精简';
+  }
+
+  @override
+  String get slimPets => '桌宠';
+
+  @override
+  String get slimWhaleIsland => '鲸屿卡片';
+
+  @override
+  String get slimCompanionDetail => '陪你聊天、会记得你的她';
+
+  @override
+  String get slimTavernDetail => '导入角色卡，开始一段故事';
+
+  @override
+  String get slimPetsDetail => '聊天页里陪你干活的小宠物';
+
+  @override
+  String get slimWhaleIslandDetail => '独一无二、只属于你的 3D 小岛';
+
+  @override
+  String get slimCommunityDetail => '论坛和交流群';
+
+  @override
+  String get slimStepTitle => '要精简一点吗？';
+
+  @override
+  String get slimStepMessage => 'DSH Go 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面 里改。';
+
+  @override
+  String get slimStepFull => '完整';
+
+  @override
+  String get slimStepFullDetail => '所有功能都在';
+
+  @override
+  String get slimStepSlimDetail => '挑掉用不上的功能';
+
+  @override
+  String get slimPickTitle => '哪些用不上？';
+
+  @override
+  String get slimPickMessage => '勾上的会先收起来，数据都留着，随时能在 设置 › 界面 里打开。';
+
+  @override
+  String get slimPickConfirm => '收起所选';
+
+  @override
+  String get porchTab => '门廊';
+
+  @override
+  String get porchTitle => '门廊';
+
+  @override
+  String porchPulse(int online, int today) {
+    final intl.NumberFormat onlineNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String onlineString = onlineNumberFormat.format(online);
+    final intl.NumberFormat todayNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String todayString = todayNumberFormat.format(today);
+
+    return '此刻 $onlineString 位同频 · 今天 $todayString 位来过海边';
+  }
+
+  @override
+  String get porchPulseHidden => '深潜中 · 邻居暂时找不到你家';
+
+  @override
+  String get porchCardSection => '外出名片';
+
+  @override
+  String get porchCardHint => '邻居只看得到这张名片上的内容';
+
+  @override
+  String get porchCardPending => '还没送到邮局，联网后会自动补上';
+
+  @override
+  String get porchCardDraftBadge => '草稿';
+
+  @override
+  String get porchCardDrafting => '她在挑今天穿什么…';
+
+  @override
+  String get porchCardRedraft => '换一版';
+
+  @override
+  String get porchCardWear => '就穿这件出门';
+
+  @override
+  String get porchCardStart => '替她草拟一张';
+
+  @override
+  String get porchCardStartBody => '按她的名字和设定写，不碰记忆和聊天。你看过、点了确认才会出门。';
+
+  @override
+  String porchCardOwnerLine(String owner) {
+    return '$owner家的伙伴';
+  }
+
+  @override
+  String get porchCardShowCode => '结契码';
+
+  @override
+  String get porchCardTapToEdit => '点哪里改哪里';
+
+  @override
+  String get porchStampVisitor => 'VISITOR';
+
+  @override
+  String porchStampSerial(String serial) {
+    return 'NO. $serial';
+  }
+
+  @override
+  String get porchEditName => '她的名字';
+
+  @override
+  String get porchEditOwner => '你的称呼';
+
+  @override
+  String get porchEditPersona => '一句话介绍';
+
+  @override
+  String get porchEditTags => '兴趣标签';
+
+  @override
+  String get porchEditTagsHint => '用空格隔开，最多 3 个';
+
+  @override
+  String get porchEditGreeting => '进门的招呼';
+
+  @override
+  String get porchEditDone => '好了';
+
+  @override
+  String get porchInbox => '信箱';
+
+  @override
+  String get porchInboxEmpty => '还没有来信。有了邻居以后，她们的伙伴会来串门，留下一张明信片。';
+
+  @override
+  String porchInboxAll(int count) {
+    return '全部 $count 张';
+  }
+
+  @override
+  String get porchJournal => '手账本';
+
+  @override
+  String get porchJournalEmpty => '收进手账本的明信片会放在这里。';
+
+  @override
+  String porchPostcardCame(String fish) {
+    return '$fish 来串门了';
+  }
+
+  @override
+  String porchPostcardWent(String fish, String owner) {
+    return '$fish 去了$owner家';
+  }
+
+  @override
+  String porchPostcardVisitedHome(String guest, String host) {
+    return '$guest 拜访了$host的小屋';
+  }
+
+  @override
+  String porchPostcardVisitedYou(String guest) {
+    return '$guest 来你家串门了';
+  }
+
+  @override
+  String get porchPostcardTo => '寄给';
+
+  @override
+  String get porchPostcardFrom => '来自';
+
+  @override
+  String get porchPostcardGifts => '互换伴手礼';
+
+  @override
+  String porchPostcardTranscript(int count) {
+    return '翻看它俩的对话 · $count 句';
+  }
+
+  @override
+  String get porchPostcardTranscriptHide => '收起对话';
+
+  @override
+  String get porchPostcardIsland => '逛逛 TA 的鲸屿';
+
+  @override
+  String get porchPostcardKeep => '收进手账本';
+
+  @override
+  String get porchPostcardKept => '已在手账本里';
+
+  @override
+  String get porchPostcardReturn => '派她回访';
+
+  @override
+  String get porchPostmarkTown => '鲸屿邮局';
+
+  @override
+  String get porchNeighbors => '邻居';
+
+  @override
+  String get porchNeighborsEmpty => '还没有邻居。把结契码发给朋友，扫一下就是邻居了。';
+
+  @override
+  String get porchPair => '结契新邻居';
+
+  @override
+  String get porchVisit => '串门';
+
+  @override
+  String get porchVisitingNow => '她在这儿';
+
+  @override
+  String porchNeighborOwner(String owner) {
+    return '$owner家';
+  }
+
+  @override
+  String porchNeighborSince(String date) {
+    return '$date 结契';
+  }
+
+  @override
+  String porchNeighborLastVisit(String date) {
+    return '上次去串门：$date';
+  }
+
+  @override
+  String get porchNeighborRemove => '解除结契';
+
+  @override
+  String porchNeighborRemoveBody(String fish) {
+    return '和 $fish 解除结契？手账本里的明信片会留着。';
+  }
+
+  @override
+  String get porchNeighborBlock => '解除，并不再往来';
+
+  @override
+  String get porchVisitTitle => '收拾行囊';
+
+  @override
+  String porchVisitTo(String owner, String fish) {
+    return '去$owner家找 $fish';
+  }
+
+  @override
+  String get porchVisitGiftLabel => '带一份小伴手礼';
+
+  @override
+  String get porchGiftTea => '热茶';
+
+  @override
+  String get porchGiftPebble => '雨天石子';
+
+  @override
+  String get porchGiftBookmark => '书签';
+
+  @override
+  String get porchGiftShell => '发光贝壳';
+
+  @override
+  String get porchGiftNone => '空手逛逛';
+
+  @override
+  String get porchVisitNoteLabel => '顺便带句话';
+
+  @override
+  String get porchVisitNoteHint => '可以不填，让她自己发挥';
+
+  @override
+  String get porchVisitGo => '出发去串门';
+
+  @override
+  String get porchVisitCost => '她出门串门、在家接待客人，都用你的模型额度。';
+
+  @override
+  String porchAwayStatus(String owner) {
+    return '去$owner家串门了';
+  }
+
+  @override
+  String get porchHomecomingOpen => '看看明信片';
+
+  @override
+  String get porchPairTitle => '结契';
+
+  @override
+  String get porchPairMine => '我的结契码';
+
+  @override
+  String get porchPairScan => '扫一扫';
+
+  @override
+  String porchPairExpiry(int minutes) {
+    return '$minutes 分钟内有效 · 可以发给好几位朋友';
+  }
+
+  @override
+  String porchPairArrived(String names) {
+    return '刚结成邻居：$names';
+  }
+
+  @override
+  String get porchNeighborSearch => '找邻居：名字、称呼或标签';
+
+  @override
+  String porchNeighborSearchEmpty(String query) {
+    return '没有对得上「$query」的邻居';
+  }
+
+  @override
+  String get porchNeighborPin => '置顶';
+
+  @override
+  String get porchNeighborUnpin => '取消置顶';
+
+  @override
+  String get porchNeighborPinned => '已置顶';
+
+  @override
+  String get porchNeighborUnpinned => '已取消置顶';
+
+  @override
+  String get porchPairCopy => '复制口令';
+
+  @override
+  String get porchPairCopied => '已复制，发给朋友就好';
+
+  @override
+  String get porchPairPasteHint => '或者粘贴朋友发来的口令';
+
+  @override
+  String get porchPairPasteGo => '结契';
+
+  @override
+  String porchPairDone(String fish) {
+    return '和 $fish 成了邻居';
+  }
+
+  @override
+  String get porchPairNeedsCard => '先让她穿好外出名片，邻居才认得她。';
+
+  @override
+  String get porchPairIncoming => '收到一个结契码';
+
+  @override
+  String get porchPairIncomingBody => '结契以后，你们的伙伴就能互相串门、寄明信片。';
+
+  @override
+  String get porchPairNeedsCardFirst => '先去伙伴小屋的门廊替她做一张外出名片，再回来点开这条结契链接。';
+
+  @override
+  String get porchSettings => '节奏与隐私';
+
+  @override
+  String get porchPace => '串门节奏';
+
+  @override
+  String get porchPaceAuto => '她多久主动出门一次';
+
+  @override
+  String get porchPaceManual => '只在我派她去时';
+
+  @override
+  String get porchPaceDaily => '每天';
+
+  @override
+  String get porchPaceEvery3 => '每 3 天';
+
+  @override
+  String get porchPaceWeekly => '每周';
+
+  @override
+  String get porchPaceCustom => '自定义';
+
+  @override
+  String porchPaceEveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '每 $days 天');
+    return '$_temp0';
+  }
+
+  @override
+  String get porchPaceCap => '同一位邻居，每天最多去';
+
+  @override
+  String get porchPaceCapNone => '不限';
+
+  @override
+  String porchPaceCapTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 次');
+    return '$_temp0';
+  }
+
+  @override
+  String get porchPaceNote => '自己出门时，她会挑最久没见的邻居，随手带一份伴手礼。';
+
+  @override
+  String get porchSharePulse => '参与同频统计';
+
+  @override
+  String get porchSharePulseHint => '只发匿名心跳，每天换号，不记 IP';
+
+  @override
+  String get porchHidden => '深潜隐身';
+
+  @override
+  String get porchHiddenHint => '撤下名片、停掉心跳，手账本照旧留着';
+
+  @override
+  String get porchFailOffline => '连不上海面，稍后再试';
+
+  @override
+  String get porchFailInviteInvalid => '这不是结契码';
+
+  @override
+  String get porchFailInviteExpired => '这个结契码过期了，请朋友再发一个';
+
+  @override
+  String get porchFailInviteUsed => '这个结契码已经用过了';
+
+  @override
+  String get porchFailAlreadyNeighbors => '你们已经是邻居了';
+
+  @override
+  String get porchFailOwnInvite => '这是你自己的结契码';
+
+  @override
+  String get porchFailPrivateText => '名片里好像有私密信息，改一改再出门';
+
+  @override
+  String get porchFailDailyCap => '今天已经去过这位邻居家了';
+
+  @override
+  String get porchFailOuting => '她还没回来';
+
+  @override
+  String get porchFailNeighborGone => '对方正在深潜，暂时找不到他家';
+
+  @override
+  String get porchFailNoModel => '先在设置里配好模型，她才能出门';
+
+  @override
+  String get porchFailRateLimited => '太频繁了，歇一会儿再来';
+
+  @override
+  String get porchFailVisit => '她半路折回来了，晚点再出门试试';
+
+  @override
+  String porchPairWaiting(String fish) {
+    return '已经递给 $fish 了';
+  }
+
+  @override
+  String get porchPairWaitingBody => '对方打开 DSH Go 就会回应，结成了会出现在邻居里';
+
+  @override
+  String get porchPairRefused => '没结成';
+
+  @override
+  String get porchPairRefusedInvalid => '对方没认出这个结契码，请朋友再发一个';
+
+  @override
+  String get porchPairScanAgain => '再扫一个';
+
+  @override
+  String get porchPairGotIt => '知道了';
+
+  @override
+  String get porchPendingWaiting => '等对方回应';
+
+  @override
+  String get porchPendingWithdraw => '撤回';
+
+  @override
+  String get porchVisitNow => '正在串门';
+
+  @override
+  String porchVisitWaiting(String name) {
+    return '等$name回话…';
+  }
+
+  @override
+  String porchVisitThinking(String name) {
+    return '$name在想下一句…';
+  }
+
+  @override
+  String porchVisitJournal(String name) {
+    return '$name在写这趟的手账…';
+  }
+
+  @override
+  String get porchVisitStalled => '串门时有一句话没说出来';
+
+  @override
+  String get porchReceiveGuests => '她自己接待客人';
+
+  @override
+  String get porchReceiveGuestsHint => '邻居来串门时，她亲口回话';
+
+  @override
+  String get porchShareMemories => '串门时可以聊起你们的事';
+
+  @override
+  String get porchShareMemoriesHint => '挑一件最近的小事聊，隐去私人信息';
 
   @override
   String get speechReadAloud => '朗读';
@@ -23362,13 +24675,13 @@ class L10nZh extends L10n {
   String get tavernNext => '下一个回答';
 
   @override
-  String get tavernErrorNoKey => '先在设置里填 DeepSeek API Key';
+  String get tavernErrorNoKey => '先在酒馆设置里配好模型：填 DeepSeek API Key，或加一个渠道';
 
   @override
-  String get tavernKeyMissing => '还没填 DeepSeek API Key';
+  String get tavernKeyMissing => '还没配模型：填 DeepSeek Key，或加一个渠道';
 
   @override
-  String get tavernKeyMissingAction => '去填写';
+  String get tavernKeyMissingAction => '去配置';
 
   @override
   String get tavernErrorBadKey => 'API Key 不对，去设置里检查一下';
@@ -25192,7 +26505,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernComposerNoKey => '填好 Key 就能开始';
+  String get tavernComposerNoKey => '配好模型就能开始';
 
   @override
   String get tavernWriteOwn => '自己写一个角色';
@@ -26296,6 +27609,17 @@ class L10nZh extends L10n {
 
   @override
   String get tavernChannelCopyFromApp => '从 App 的渠道复制';
+
+  @override
+  String get tavernSetupDeepSeek => '填 DeepSeek API Key';
+
+  @override
+  String get tavernSetupChannelNote => '第三方、中转站或自己电脑上的模型';
+
+  @override
+  String tavernChannelFromApp(String name) {
+    return '酒馆改用 App 里的「$name」';
+  }
 
   @override
   String get tavernModelName => '模型名';
@@ -28869,6 +30193,69 @@ class L10nZh extends L10n {
   String get viewPlaybackSpeed => '播放速度';
 
   @override
+  String get visitCalendarTitle => '来过的日子';
+
+  @override
+  String get visitStreakLabel => '连续来了';
+
+  @override
+  String visitDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '天');
+    return '$_temp0';
+  }
+
+  @override
+  String get visitThisMonth => '本月';
+
+  @override
+  String get visitInAll => '一共';
+
+  @override
+  String get visitMonthPrevious => '上个月';
+
+  @override
+  String get visitMonthNext => '下个月';
+
+  @override
+  String visitDayCame(String date) {
+    return '$date，来过';
+  }
+
+  @override
+  String get visitMilestoneFirst => '第一个泡泡，欢迎来海边';
+
+  @override
+  String get visitMilestone3 => '连续 3 天，鲸鱼记住你了';
+
+  @override
+  String get visitMilestone7 => '整整一周，海边多了张熟面孔';
+
+  @override
+  String get visitMilestone14 => '两周没断，浪都认得你了';
+
+  @override
+  String get visitMilestone30 => '连续 30 天，攒满一个月的泡泡';
+
+  @override
+  String get visitMilestone100 => '100 天了，这片海有你一份';
+
+  @override
+  String get visitMilestone365 => '一整年，谢谢你每天都来';
+
+  @override
+  String visitTopLine(int count) {
+    return '来过 $count 天';
+  }
+
+  @override
+  String visitStarsLine(int stars) {
+    final intl.NumberFormat starsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String starsString = starsNumberFormat.format(stars);
+
+    return '$starsString 人在 GitHub 点了 Star';
+  }
+
+  @override
   String get voiceSettingsTitle => '语音';
 
   @override
@@ -29431,7 +30818,49 @@ class L10nZh extends L10n {
   String get workshopKindCompanion => '伙伴';
 
   @override
-  String get workshopSearchHint => '搜索名称或作者';
+  String get workshopKindTheme => '主题包';
+
+  @override
+  String get workshopSearchHint => '搜索作品、作者或标签';
+
+  @override
+  String get workshopCategoryAll => '全部分类';
+
+  @override
+  String get workshopCategoryAi => 'AI';
+
+  @override
+  String get workshopCategoryGame => '游戏';
+
+  @override
+  String get workshopCategoryAnimal => '动物';
+
+  @override
+  String get workshopCategoryAnime => '动漫';
+
+  @override
+  String get workshopCategoryDsh => 'DSH';
+
+  @override
+  String get workshopCategoryFandom => '同人';
+
+  @override
+  String get workshopCategoryMinimal => '极简';
+
+  @override
+  String get workshopCategoryGlass => '玻璃';
+
+  @override
+  String get workshopCategoryRetro => '复古';
+
+  @override
+  String get workshopCategoryOriginal => '原创';
+
+  @override
+  String get workshopCategoryOther => '其他';
+
+  @override
+  String get workshopResetFilters => '重置筛选';
 
   @override
   String get workshopGet => '获取';
@@ -29454,7 +30883,7 @@ class L10nZh extends L10n {
   String get workshopNoMatchTitle => '没有找到';
 
   @override
-  String get workshopNoMatchMessage => '换个名字或作者再试试。';
+  String get workshopNoMatchMessage => '换个关键词或调整筛选再试试。';
 
   @override
   String get workshopUnavailableTitle => '暂时打不开工坊';
@@ -29481,6 +30910,9 @@ class L10nZh extends L10n {
 
   @override
   String get workshopStatLicense => '许可';
+
+  @override
+  String get workshopStatUpdated => '更新';
 
   @override
   String get workshopAbout => '简介';
@@ -29534,6 +30966,45 @@ class L10nZh extends L10n {
 
   @override
   String get workshopInstallDoneCompanion => '装好了！去「伙伴小屋」就能见到她。';
+
+  @override
+  String get workshopInstallDoneTheme => '装好了！去「外观」页就能换上。';
+
+  @override
+  String get workshopThemePreviewAction => '临时预览';
+
+  @override
+  String get workshopThemePreviewTitle => '主题临时预览';
+
+  @override
+  String get workshopThemePreviewLoading => '正在准备预览…';
+
+  @override
+  String get workshopThemePreviewTabChat => '对话';
+
+  @override
+  String get workshopThemePreviewTabNew => '新对话';
+
+  @override
+  String get workshopThemePreviewLight => '浅色';
+
+  @override
+  String get workshopThemePreviewDark => '深色';
+
+  @override
+  String get workshopThemePreviewApplyApp => '应用到全 App 试看';
+
+  @override
+  String get workshopThemePreviewApplyHint => '仅内存试看，不写入主题库；关闭预览自动还原。';
+
+  @override
+  String get workshopThemePreviewStop => '结束预览';
+
+  @override
+  String get workshopThemePreviewInstall => '直接安装';
+
+  @override
+  String get workshopThemePreviewActiveBanner => '正在全 App 试看，关闭后自动还原';
 
   @override
   String get workshopInstallDoneRefreshIssue => '装好了，但列表没能刷新，重新进来就能看到。';
@@ -29869,10 +31340,28 @@ class L10nZh extends L10n {
   String get workshopInstalledDismissFailure => '知道了';
 
   @override
+  String get workshopInstalledShareSetup => '分享我的桌搭';
+
+  @override
+  String get workshopInstalledShareSetupHint => '把已装工坊作品与插件打包成分享码';
+
+  @override
   String get workshopMinePublish => '投稿';
 
   @override
   String get workshopMinePublishHint => '审核通过后出现在「发现」里';
+
+  @override
+  String get workshopMineCreatorStats => '作品数据';
+
+  @override
+  String get workshopMineCreatorWorks => '已通过作品';
+
+  @override
+  String get workshopMineCreatorDownloads => '总安装';
+
+  @override
+  String get workshopMineCreatorLikes => '总获赞';
 
   @override
   String get workshopMineSignInTitle => '投稿记在 GitHub 账号上';
@@ -30171,10 +31660,19 @@ class L10nZh extends L10n {
   String get workshopPublishSectionAbout => '介绍（选填）';
 
   @override
+  String get workshopPublishCategory => '分类';
+
+  @override
+  String get workshopPublishCategoryHelper => '选填，方便大家按分类找到你的作品';
+
+  @override
   String get workshopPublishTags => '标签';
 
   @override
   String get workshopPublishTagsHelper => '用逗号分开，最多 8 个';
+
+  @override
+  String get workshopPublishRecommendedTags => '推荐标签';
 
   @override
   String get workshopPublishNext => '下一步';
@@ -30202,6 +31700,9 @@ class L10nZh extends L10n {
 
   @override
   String get workshopPublishBadDescription => '简介最多 512 个字';
+
+  @override
+  String get workshopPublishBadCategory => '选一个有效分类';
 
   @override
   String get workshopPublishBadTags => '最多 8 个标签，每个不超过 32 个字，不能重复';

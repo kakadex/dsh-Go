@@ -43,14 +43,14 @@ Portions of the phone control feature are derived from Phase
 used under the MIT License with the author's permission.
 ```
 
-### go.dshtui.com 首页（作者交付使用）
+### go.chimneys.ai 首页（原 go.dshtui.com，作者交付使用）
 
 | 项 | 内容 |
 |---|---|
 | 作品 | DSH Go 展示网站：HTML、CSS、JavaScript、内容检查与发布脚本、八张功能展示图 |
 | 作者 | ClayGao233 / 采云师烧饼（https://github.com/ClayGao233 、https://space.bilibili.com/28879571） |
 | 许可 | 作者交付给本项目用于 go.dshtui.com；交付包未附许可证声明，不在本仓库的 AGPL-3.0 授权范围内 |
-| 用途 | `https://go.dshtui.com/` 首页 |
+| 用途 | `https://go.chimneys.ai/` 首页 |
 
 本仓库位置：`site/home/`。在交付版本上的改动：产品名统一写作「DSH Go」，填写作者、下载、仓库、贡献者和分享元信息（`dist/site-config.js`），加入页面 CSP、下载二维码、第二个下载链接和 Star 数（`dist/index.html`、`dist/author-ui.js`、`dist/refinements.css` 末尾），统一换行符；没有发布的工作文件（作者说明、备份脚本、未用到的图片）未收入。功能展示图依据 DSH Go 的界面截图制作，含 DSH Go 的品牌图形和鲸娘形象（见 `ASSETS.md`）。页底保留作者的「网页开发」署名。
 
@@ -317,6 +317,55 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 用途 | 代码字体，随 App 分发，也注入网页版 |
 | 文件 | `app/assets/fonts/JetBrainsMono-*.ttf` |
 
+### Noto Serif SC（SIL OFL 1.1）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | Noto Serif SC，https://github.com/notofonts/noto-cjk （与思源宋体同源） |
+| 版权人 | © 2017-2023 Adobe (http://www.adobe.com/) |
+| 许可 | SIL Open Font License 1.1，全文见 `app/assets/fonts/OFL.txt`（App 内「开源许可」页内嵌同一文本） |
+| 用途 | 鲸屿卡片与 360° 盒庭的房间名、短句和落款（`app/lib/ui/whale_island/`） |
+| 文件 | `app/assets/fonts/WhaleIslandSerif-{Regular,SemiBold}.ttf` |
+
+- 本地改动：`app/tool/make_whale_island_fonts.py` 从可变字体 `NotoSerifSC-VF.ttf`（Version 2.02）实例化出 wght 400 / 600 两个静态字重，只保留卡片文案、房间名与可打印 ASCII 用到的字形；字体内部名称未改。
+
+### Cormorant Garamond（SIL OFL 1.1）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | Cormorant Garamond，https://github.com/CatharsisFonts/Cormorant |
+| 版权人 | Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) |
+| 许可 | SIL Open Font License 1.1，全文见 `app/assets/fonts/OFL.txt`（App 内「开源许可」页内嵌同一文本） |
+| 用途 | 鲸屿卡片上房间的英文名与英文短句（意大利斜体） |
+| 文件 | `app/assets/fonts/WhaleIslandItalic.ttf` |
+
+- 本地改动：同一脚本取 `@fontsource/cormorant-garamond` 的 latin 500 italic（Version 4.001），只保留可打印 ASCII 与少量标点。
+
+### KayKit: Furniture Bits (1.0)（CC0 1.0 Public Domain）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | KayKit: Furniture Bits (1.0)，https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0 （提交 `96d5930a8dbdb363409bbc2d3341718b00e17c9c`） |
+| 作者 | Kay Lousberg（https://www.kaylousberg.com ） |
+| 许可 | CC0 1.0 Universal（Public Domain Dedication，https://creativecommons.org/publicdomain/zero/1.0/ ）；上游 `LICENSE.txt` 原文存于 `app/assets/licenses/kaykit-furniture-bits.txt` |
+| 用途 | 鲸屿 3D 微缩盒庭（`app/assets/whale_island/index.html`）的室内家具 `.gltf` 模型素材 |
+
+- 来源与打包：`tooling/whale-island/pack_kaykit.mjs` 从上游仓库选取精选室内家具 `.gltf` 模型与贴图，离线打入静态单文件 `app/assets/whale_island/index.html`；原始模型仓库不直接提交进本仓库。
+- 本地改动：运行时按鲸屿 DNA 的 `theme` 与 `accentPalette` 对材质色盘与 PBR 贴图进行程序化重染与粗糙度/法线微调，保留上游几何造型。
+- 条款兼容性：CC0 1.0 Public Domain 允许在个人、教育和商业项目中自由使用、修改并随本项目（AGPL-3.0）及 App 资产再分发，不强制署名；本文件与 `app/assets/licenses/kaykit-furniture-bits.txt` 仍保留作者致谢与上游原始许可文件全文。
+
+### Three.js（MIT）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | Three.js，https://threejs.org （https://github.com/mrdoob/three.js ，npm 包 `three`，锁定版本见 `tooling/whale-island/package.json`） |
+| 版权人 | Copyright © 2010-2026 three.js authors |
+| 许可 | MIT（全文见文末「MIT License」） |
+| 用途 | 鲸屿 3D 微缩盒庭（`app/assets/whale_island/index.html`）的 WebGL2 渲染内核与 `three/addons` 组件（`OrbitControls`、`GLTFLoader`、`EffectComposer`、`RenderPass`、`UnrealBloomPass`、`OutputPass`、`RoomEnvironment` 等） |
+
+- 打包方式：`tooling/whale-island/build.mjs` 从 `tooling/whale-island/package.json` 锁定的 `three` npm 包离线打包进单文件 `app/assets/whale_island/index.html`（零外网 CDN 请求）；未修改 Three.js 源码，仅按需 tree-shake 打包。
+- 条款兼容性：MIT 与本项目 AGPL-3.0 兼容；发行前须核对打包产物中的 `three` 锁定版本与本声明一致，并按 `app/lib/ui/common/third_party_licenses.dart` 的约定同步 App 内「开源许可」页登记。
+
 ## 三、随 App 分发的原生库
 
 以下库作为 Gradle 依赖打包进 APK，未复制进源码。
@@ -465,7 +514,7 @@ OpenHarmony 的虚拟 shell / 搜索 / Git 适配使用独立固定依赖。逐�
 |---|---|---|---|
 | just-bash | 3.6.0 | npm / vercel-labs/just-bash | 包声明 Apache-2.0；非可选闭包和随包嵌入内容分别登记，不能把全部文件概括为 Apache-2.0 |
 | isomorphic-git | 1.44.9 | npm / isomorphic-git/isomorphic-git | 包声明 MIT；Node 实际入口还含 @zenfs/core/path 的 LGPL-3.0-or-later 片段，原通知与 GNU 条款已单列 |
-| re2js | 1.3.3 | npm / le0pard/re2js | MIT；已补直接依赖声明；OHOS 私有 Unicode 适配的修改说明与可重现构建见 `runtime/ohos/process/M4-1.md`，保留原 MIT 通知 |
+| re2js | 1.3.3 | npm / le0pard/re2js | MIT；已补直接依赖声明；OHOS 私有 Unicode 适配说明与归属见 `runtime/ohos/process/README.md` 与 `runtime/ohos/process/regex-src/NOTICE.md`，保留原 MIT 通知 |
 | Angular style_parser 编译副本 | 提交 `92e41e9cb417223d9888a4c23b4c0e73188f87d0` | `@mixmark-io/domino` 2.2.0 及 just-bash 3.6.0 实际捆绑文件 | MIT；Copyright (c) 2010-2022 Google LLC.；精确上游全文与两处原始许可头单独收录，同时保留 domino 的 BSD-2-Clause |
 | 其余非可选依赖 | 见 process/package-lock.json 与逐包索引 | 固定 npm 包 | 包括 TypeScript 5.9.3、sql.js 1.15.2、undici 7.29.0、run 2.1.3 等；完整 ThirdPartyNoticeText、AUTHORS、嵌入 QuickJS/devalue 通知、双许可和原始许可注释均按原文收录 |
 | esbuild / 实际主机 @esbuild/linux-x64 | 0.27.3 / 0.27.3 | npm / evanw/esbuild | MIT，Copyright (c) 2020 Evan Wallace；主机构建工具，不据此声称已打入 HAP |
@@ -496,6 +545,7 @@ Copyright (c) 2023 Phosphor Icons                              (Phosphor Icons)
 Copyright (c) 2021 RikkaW                                      (Shizuku-API)
 Copyright (c) 2018 湖北捷智云技术有限公司                        (flutter_webrtc)
 Copyright (c) 2015 Howard Yang                                 (react-native-webrtc)
+Copyright © 2010-2026 three.js authors                         (Three.js)
 ```
 
 discourse-emojis 上游未附 LICENSE 文件与版权行，按其 gemspec 声明的 MIT 使用。
@@ -1007,6 +1057,7 @@ of the date such litigation is filed.
 ### 其他许可证
 
 - SIL Open Font License 1.1：`app/assets/fonts/OFL.txt`
+- CC0 1.0 Universal（KayKit: Furniture Bits (1.0)）：https://creativecommons.org/publicdomain/zero/1.0/ ；上游原始声明全文随 App 资产存放于 `app/assets/licenses/kaykit-furniture-bits.txt`
 - GNU LGPL-3.0（spake2-android、libtalloc）：https://www.gnu.org/licenses/lgpl-3.0.txt ；它以 GNU GPL-3.0 为基础，两份全文一并附在 App 内许可页的 spake2-android 条目里：https://www.gnu.org/licenses/gpl-3.0.txt
 - GNU GPL-2.0（proot）：随 APK 附带于 `assets/runtime/licenses/proot-COPYING.txt`
 

@@ -1,4 +1,4 @@
-// 未经 HarmonyOS SDK 编译、未在真机核实。Node 停止的 Linux 证据不替代 OH NAPI 验证。
+// Node-stop Linux tests do not replace real OH NAPI lifecycle verification.
 import hilog from '@ohos.hilog';
 import common from '@ohos.app.ability.common';
 import util from '@ohos.util';
@@ -729,7 +729,8 @@ export class RuntimeController {
       const dshHome = this.paths.dshHome;
       const workspace = this.paths.workspace;
       const cache = this.context.cacheDir + '/dsh-runtime';
-      await this.storage.ensureDirectory(dshHome);
+      // The attachment store stops its own directory sync at HOME once Node starts.
+      await this.storage.ensureDirectory(dshHome, true);
       await this.storage.ensureDirectory(this.paths.agentsHome);
       await this.storage.ensureDirectory(this.paths.outputs);
       await this.storage.ensureDirectory(this.paths.linuxDirectory);
