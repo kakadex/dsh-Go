@@ -1,3 +1,8 @@
 # Nested patches are applied to upstream sources byte for byte; never convert their line endings.
 tooling/ios/phone-self-runner/*.patch -text
 runtime/tawcroot/*.diff -text
+# runtime/patches 下的补丁按 newline="" 读入并逐字节匹配上游文件（rtbuild.py:439）。
+# core.autocrlf=true 的 Windows 工作副本会把这些 .diff 转成 CRLF，导致补丁全部 0 命中，
+# 报错却写「the upstream file changed」，实为补丁自身行尾被改写。必须禁止转换。
+runtime/patches/*.diff -text
+runtime/patches/**/*.diff -text
