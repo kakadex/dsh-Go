@@ -285,7 +285,8 @@ class RemoteAutoConnectController extends Notifier<bool> {
   @override
   bool build() {
     _loaded = _load();
-    return true;
+    // 隐私收紧：默认不自动连接远程主机，启动一律停在本机，由用户手动选主机。
+    return false;
   }
 
   Future<void> _load() async {
