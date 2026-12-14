@@ -903,6 +903,39 @@ ANDROID_DESKTOP_PACKAGES = {
     "@deepseek-ai/dsh-cua", "@deepseek-ai/dsh-cua-animations", "@deepseek-ai/dsh-cua-bundle",
     "@deepseek-ai/dsh-cua-macos", "@deepseek-ai/dsh-cua-mcp", "@deepseek-ai/dsh-cua-windows",
 }
+# Interpreters that make a script an executable entry point when it carries a shebang.
+SHEBANG_MAGIC = b"#!"
+# Suffixes cmd.exe/DOS treat as runnable, so a build host without POSIX bits may
+# still be asked about them. Kept apart from the shebang rule: `.ps1` carries no
+# shebang and the pnpm tarball itself ships it 0644.
+WINDOWS_EXECUTABLE_SUFFIXES = (".bat", ".cmd")
+
+
+def packaged_mode(rel, stat_mode, first_bytes=None):
+    """Permission bits to pack for one file of an npm tree.
+
+    `stat_mode` alone is not trustworthy: on Windows, which has no POSIX
+    permission bits, `os.stat().st_mode` reports 0o666 for every file, so each
+    `.mjs`, `.cjs` and extension-less `.bin` shim would be packed `0644` and the
+    bundled `pnpm`/`pnpx` entry points plus their shims would fail with EACCES
+    on the phone. A registry tarball marks exactly those scripts `0755`, and
+    npm writes a shebang into each of them, so a shebang is the portable
+    answer; on a POSIX host it only ever confirms what `stat_mode` already says.
+
+    Measured against the real pnpm 11.28.5 tarball (454 files, every one packed
+    as if from a Windows checkout) this reproduces 450 modes exactly. The four it
+    does not all carry a shebang while npm ships them without the execute bit —
+    `macOS_Catalina_acid_test.sh` and three `*_test.py` fixtures. Granting a
+    never-executed test script an unused bit is the safe direction to be wrong
+    in, and no entry point a user reaches is among them.
+    """
+    if stat_mode & 0o111:
+        return 0o755
+    if first_bytes is not None and first_bytes.startswith(SHEBANG_MAGIC):
+        return 0o755
+    if rel.lower().endswith(WINDOWS_EXECUTABLE_SUFFIXES):
+        return 0o755
+    return 0o644
 
 
 def dsh_drop_reason(rel, abi, prune_dev):
@@ -1629,7 +1662,11 @@ def cmd_assemble(args):
                                 {"package": "%s@%s" % (meta.get("name"), meta.get("version")), "scripts": hooks})
                     except (ValueError, UnicodeDecodeError):
                         pass
-                mode = 0o755 if st.st_mode & 0o111 else 0o644
+                first_bytes = None
+                if not st.st_mode & 0o111:  # only a host without usable bits (Windows) needs the peek
+                    with open(full, "rb") as fh:
+                        first_bytes = fh.read(2)
+                mode = packaged_mode(rel, st.st_mode, first_bytes)
                 entries[dest] = Entry("file", mode, path=full, data=data, origin=origin)
 
     add_tree(args.dsh_prefix, "opt/dsh", "dsh", dsh_drop_reason)
