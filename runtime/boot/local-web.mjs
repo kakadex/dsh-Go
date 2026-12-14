@@ -1,16 +1,65 @@
 // All local launch modes prepare the same profile before the CLI reads its bundles.
 // Keep this outside the optional boot cache: a failed profile write must fail startup.
 import './boot-cache.mjs';
-import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, rm, stat } from 'node:fs/promises';
-import { join } from 'node:path';
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, stat } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 
-const [{ initProfile, readProfileManifest, resolveProfileDir }, { PROFILE_TEMPLATES }, { withFileLock, writeFileAtomic }] =
+const [{ initProfile, readProfileManifest, resolveProfileDir }, { PROFILE_TEMPLATES }, { withFileLock, writeFileAtomic }, { isMap, isSeq, parseDocument }] =
   await Promise.all([
     import('../dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js'),
     import('../dsh/node_modules/@deepseek-ai/dsh-official-bundles/lib/index.js'),
     import('../dsh/node_modules/@deepseek-ai/dsh-atomic-write/lib/index.js'),
+    import('../dsh/node_modules/yaml/dist/index.js'),
   ]);
+
+// DSH 0.2.x settings writes persisted inherited non-volatile defaults (such as
+// agent-loop.agents: []) into cordis.patch.yml; DSH 0.3.0-rc.1 rejects them with z.never().
+const REMOVED_CONFIG_KEYS = {
+  'agent-loop': ['agents'],
+  tools: ['mode', 'maxParallelSubCalls'],
+  'api-session-controller': ['nativeOpen'],
+};
+const JS_TAG = { tag: 'tag:yaml.org,2002:js', resolve: (value) => value };
+
+async function migratePatchFile(patchPath) {
+  if (!existsSync(patchPath)) return;
+  const before = await readFile(patchPath, 'utf8');
+  if (!Object.keys(REMOVED_CONFIG_KEYS).some((id) => before.includes(id))) return;
+  const document = parseDocument(before, { customTags: [JS_TAG] });
+  if (document.errors.length > 0 || !isSeq(document.contents)) return;
+  let changed = false;
+  for (let i = document.contents.items.length - 1; i >= 0; i--) {
+    const item = document.contents.items[i];
+    if (!isMap(item) || item.has('insert')) continue;
+    const id = item.get('id');
+    const drop = typeof id === 'string' && Object.hasOwn(REMOVED_CONFIG_KEYS, id) ? REMOVED_CONFIG_KEYS[id] : undefined;
+    if (!drop) continue;
+    const config = item.get('config', true);
+    if (!isMap(config)) continue;
+    let rowChanged = false;
+    for (const key of drop) {
+      if (config.delete(key)) rowChanged = true;
+    }
+    if (!rowChanged) continue;
+    changed = true;
+    if (config.items.length === 0) {
+      item.delete('config');
+      if (item.items.length === Number(item.has('id')) + Number(item.has('name'))) {
+        document.delete(i);
+      }
+    }
+  }
+  if (!changed) return;
+  let after;
+  try {
+    after = String(document);
+  } catch {
+    return;
+  }
+  const mode = (await stat(patchPath)).mode & 0o777;
+  await writeFileAtomic(patchPath, after, { mode });
+}
 
 // The shim also admits Android's exact rescue invocation. Consume its official
 // reset before adding the bundle, so the CLI cannot replace the result again.
@@ -24,50 +73,9 @@ const dir = resolveProfileDir(name);
 const filename = join(dir, 'package.json');
 const bundle = '@deepseek-ai/dsh-client-ui-exec-host';
 await mkdir(dir, { recursive: true });
-
-// 隐私收紧版补丁：0.3 的 withFileLock 只在“记录里的 PID 确实不存在”时才回收锁
-// （dsh-atomic-write/lib/index.js 的 holderExited 要求记录匹配 ^\d+\n$）。
-// 升级（PACKAGE_UPDATED）会杀掉进程却来不及释放锁；PRoot 里 PID 空间与宿主共用，
-// 重启后同一个 PID 常被新进程复用，于是残留锁被判为“仍在持有”，每次启动都在
-// 2 秒后抛 FILE_LOCK_TIMEOUT，永不自愈。dsh-run 用独立包名和全新数据目录，所以不触发。
-//
-// 判据：锁内记录的 PID 若与本进程不同，且探测证明它已不存在，则持锁者已消失。
-// 比“按 mtime 超时”可靠——升级后立刻重启也能清掉，且不会误删活跃写入者。
-//
-// 探测优先用 /proc/<pid>（Android 的 PRoot 里一定存在，且不像 kill 那样受权限干扰）；
-// 没有 /proc 的环境（Windows 开发机）退回 process.kill(pid, 0)，ESRCH 才认为已消失。
-function pidAlive(pid) {
-  if (existsSync('/proc')) return existsSync(`/proc/${pid}`);
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error.code !== 'ESRCH';
-  }
-}
-
-function clearAbandonedLock(lockPath) {
-  let record;
-  try {
-    record = readFileSync(lockPath, 'utf8');
-  } catch {
-    return; // 没有锁，正常路径
-  }
-  const match = /^(\d+)\n?$/.exec(record);
-  if (!match) {
-    // 空文件或格式不符：holderExited 永远返回 false，同样不可回收。
-    rm(lockPath, { force: true }).catch(() => {});
-    return;
-  }
-  const pid = Number(match[1]);
-  if (pid === process.pid) return;
-  if (pidAlive(pid)) return; // 持锁者仍活着
-  rm(lockPath, { force: true }).catch(() => {});
-}
-
-clearAbandonedLock(`${filename}.lock`);
 await withFileLock(filename, async () => {
   if (!existsSync(filename)) initProfile(dir, PROFILE_TEMPLATES.web.bundles);
+  if (name === 'web') await migratePatchFile(join(dir, 'cordis.patch.yml'));
   const manifest = readProfileManifest('dsh-app', dir);
   const dsh = manifest.dsh ?? {};
   const profile = dsh.profile ?? {};
@@ -81,3 +89,9 @@ await withFileLock(filename, async () => {
   const mode = (await stat(filename)).mode & 0o777;
   await writeFileAtomic(filename, JSON.stringify(next, null, 2) + '\n', { mode });
 });
+if (name === 'web') {
+  const homePatch = join(dirname(dirname(dir)), 'cordis.patch.yml');
+  if (existsSync(homePatch)) {
+    await withFileLock(homePatch, () => migratePatchFile(homePatch));
+  }
+}
