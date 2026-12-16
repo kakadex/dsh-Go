@@ -101,7 +101,10 @@ dependencies:
   archive: ^4.6.0
   # Full image decoding in the pet importer's background isolate. MIT.
   image: 4.12.0
-  mobile_scanner: ^7.5.0
+  # 7.5.1 在 Flutter 3.47.8 下编译失败（MobileScannerErrorCallback 等未解析）。
+  # 上游 v2.0.0 的 pubspec.lock 锁的也是 7.5.0；镜像上 pub get 会选到 7.5.1，故精确钉住。
+  # 等 Flutter 或 mobile_scanner 修复后，恢复上游的 ^7.5.0。
+  mobile_scanner: 7.5.0
 
 # material_ui 1.12.0 起在 lib/src/tabs.dart 里给 PageView 传了
 # horizontalDragGestureRecognizer，而 Flutter 3.47.8 的 PageView 没有这个参数，
