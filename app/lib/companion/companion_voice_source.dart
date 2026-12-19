@@ -13,10 +13,10 @@ import 'dart:typed_data';
 import 'package:dsh_client/dsh_client.dart' show DshHttpAbort;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../secrets/secure_storage.dart';
 import '../speech/deepseek_speech.dart';
 
 /// The order the voice page lists them in. [deepseek] is DeepSeek's own speech
@@ -400,7 +400,7 @@ const companionVoiceKeys = VoiceSettingsKeys(
 
 /// One set of voice settings; null until read (then nothing speaks).
 abstract class VoiceOutputSettingsController extends Notifier<CompanionVoiceSettings?> {
-  static const _secure = FlutterSecureStorage();
+  static const _secure = AppSecureStorage();
 
   VoiceSettingsKeys get keys;
 

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dsh_app/tavern/tavern_canvas_calls.dart';
 import 'package:dsh_app/tavern/tavern_interact.dart';
@@ -306,7 +307,8 @@ void main() {
 
   test('early page answers and renderer loss settle all three operations before a late native result', () async {
     for (final lost in [false, true]) {
-      final pages = TavernScriptPages();
+      // 这是页面结算/丢帧测试，不是授权测试：显式允许 SPreset 脚本，走原有执行路径。
+      final pages = TavernScriptPages(spresetScriptsAllowed: (_) => true);
       final native = Completer<bool>();
       pages.add('ctx', (_) => native.future, chatId: 'chat');
       final lifecycle = pages.dispatch(
@@ -324,6 +326,7 @@ void main() {
       final preset = pages.evaluateSPreset(
         TavernSPresetEvaluationRequest(
           requestId: 'preset',
+          presetId: 'p1',
           chatId: 'chat',
           generationId: 'g',
           sessionId: 's',
@@ -571,15 +574,29 @@ void main() {
   });
 
   test("a preset's SPreset function is evaluated by its chat's page; a cancel is passed on, and its answer still settles it", () async {
-    final pages = TavernScriptPages();
-    TavernSPresetEvaluationRequest request(String id) => TavernSPresetEvaluationRequest(
+    final pages = TavernScriptPages(spresetScriptsAllowed: (id) => id == 'p1');
+    TavernSPresetEvaluationRequest request(String id, {String presetId = 'p1'}) => TavernSPresetEvaluationRequest(
       requestId: id,
       chatId: 'c1',
       generationId: 'g',
       sessionId: 'g:s',
+      presetId: presetId,
       stage: 'OutputPreprocessing',
       source: '(x) => x',
       arguments: const [1],
+    );
+    // 未获用户逐预设允许的脚本默认不执行，也不投递给页面。
+    await expectLater(
+      pages.evaluateSPreset(request('r-denied', presetId: 'p2'), _Never()),
+      throwsA(
+        isA<TavernScriptException>().having((e) => e.code, 'code', TavernScriptErrorCode.unsupportedCapability),
+      ),
+    );
+    await expectLater(
+      pages.evaluateSPreset(request('r-no-preset', presetId: ''), _Never()),
+      throwsA(
+        isA<TavernScriptException>().having((e) => e.code, 'code', TavernScriptErrorCode.unsupportedCapability),
+      ),
     );
     // No page for that chat: said so.
     await expectLater(
@@ -623,7 +640,9 @@ void main() {
     "酒馆助手's URL image: fetched as a data URI; a failed download is the failure the engine skips; no named proxies",
     () async {
       final pages = TavernScriptPages(
+        resolve: (host) async => [InternetAddress('93.184.216.34')],
         client: () => MockClient((request) async {
+          expect(request.followRedirects, isFalse);
           if (request.url.path == '/cat.png') {
             return http.Response.bytes([1, 2, 3], 200, headers: {'content-type': 'image/png'});
           }
@@ -648,7 +667,11 @@ void main() {
       );
       expect(await pages.resolveHelperProxy('主代理', _Never()), isNull);
       // Offline chosen: nothing is fetched, and it is not a skipped image.
-      final offline = TavernScriptPages(client: () => throw StateError('fetched'), offline: () => true);
+      final offline = TavernScriptPages(
+        client: () => throw StateError('fetched'),
+        resolve: (host) async => [InternetAddress('93.184.216.34')],
+        offline: () => true,
+      );
       await expectLater(
         offline.resolveHelperImage('https://x.test/cat.png', _Never()),
         throwsA(
@@ -657,6 +680,84 @@ void main() {
       );
     },
   );
+
+  test('酒馆助手图片只抓公网 https：拒绝非 https、回环、私有与链路本地地址', () async {
+    var fetched = 0;
+    TavernScriptPages pages({Future<List<InternetAddress>> Function(String)? resolve}) => TavernScriptPages(
+      resolve: resolve ?? (host) async => [InternetAddress('93.184.216.34')],
+      client: () => MockClient((request) async {
+        fetched++;
+        return http.Response.bytes([1], 200, headers: {'content-type': 'image/png'});
+      }),
+    );
+    Future<void> rejected(TavernScriptPages p, String url) => expectLater(
+      p.resolveHelperImage(url, _Never()),
+      throwsA(isA<TavernHelperImageConversionFailure>()),
+    );
+    await rejected(pages(), 'http://x.test/cat.png');
+    await rejected(pages(), 'https://user@x.test/cat.png');
+    await rejected(pages(), 'https://127.0.0.1/cat.png');
+    await rejected(pages(), 'https://10.0.0.8/cat.png');
+    await rejected(pages(), 'https://172.16.3.4/cat.png');
+    await rejected(pages(), 'https://192.168.1.2/cat.png');
+    await rejected(pages(), 'https://169.254.169.254/latest/meta-data');
+    await rejected(pages(), 'https://[::1]/cat.png');
+    await rejected(pages(), 'https://[fe80::1]/cat.png');
+    await rejected(pages(), 'https://[fd00::1]/cat.png');
+    await rejected(pages(), 'https://[::ffff:127.0.0.1]/cat.png');
+    await rejected(pages(resolve: (_) async => [InternetAddress('127.0.0.1')]), 'https://x.test/cat.png');
+    await rejected(
+      pages(resolve: (_) async => [InternetAddress('93.184.216.34'), InternetAddress('10.0.0.1')]),
+      'https://x.test/cat.png',
+    );
+    expect(fetched, 0);
+    // 公网地址仍可抓取。
+    expect(await pages().resolveHelperImage('https://x.test/cat.png', _Never()), 'data:image/png;base64,AQ==');
+    expect(fetched, 1);
+  });
+
+  test('酒馆助手图片不跟随重定向，响应体超限与超时都中止下载', () async {
+    Future<List<InternetAddress>> publicDns(String host) async => [InternetAddress('93.184.216.34')];
+    final redirect = TavernScriptPages(
+      resolve: publicDns,
+      client: () => MockClient((request) async {
+        expect(request.followRedirects, isFalse);
+        return http.Response('', 302, headers: {'location': 'https://127.0.0.1/secret.png'});
+      }),
+    );
+    await expectLater(
+      redirect.resolveHelperImage('https://x.test/cat.png', _Never()),
+      throwsA(isA<TavernHelperImageConversionFailure>()),
+    );
+    final huge = TavernScriptPages(
+      resolve: publicDns,
+      client: () => MockClient(
+        (request) async => http.Response.bytes(
+          Uint8List(tavernHelperImageMaxBytes + 1),
+          200,
+          headers: {'content-type': 'image/png'},
+        ),
+      ),
+    );
+    await expectLater(
+      huge.resolveHelperImage('https://x.test/cat.png', _Never()),
+      throwsA(
+        isA<TavernHelperImageConversionFailure>().having((e) => e.message, 'message', contains('larger')),
+      ),
+    );
+    final never = Completer<http.Response>();
+    final slow = TavernScriptPages(
+      resolve: publicDns,
+      helperImageTimeout: const Duration(milliseconds: 20),
+      client: () => MockClient((request) => never.future),
+    );
+    await expectLater(
+      slow.resolveHelperImage('https://x.test/cat.png', _Never()),
+      throwsA(
+        isA<TavernHelperImageConversionFailure>().having((e) => e.message, 'message', contains('timed out')),
+      ),
+    );
+  });
 }
 
 class _Recording extends TavernScriptPages {

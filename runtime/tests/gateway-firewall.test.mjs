@@ -95,7 +95,7 @@ test('gateway: action firewall refreshes state and notifies SSE watchers without
   const loopUrl = new URL(loopHost.url), loopToken = loopUrl.searchParams.get('token');
   const loopRes = await fetch(`${loopUrl.origin}/dsh-go/v1/gateway`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${loopToken}` },
+    headers: { authorization: `Bearer ${loopToken}`, 'content-type': 'application/json' },
     body: JSON.stringify({ action: 'firewall' }),
   });
   assert.equal(loopRes.status, 200);
@@ -120,7 +120,7 @@ test('gateway: action firewall refreshes state and notifies SSE watchers without
   const lanUrl = new URL(lanHost.url), lanToken = lanUrl.searchParams.get('token');
   const post = body => fetch(`${lanUrl.origin}/dsh-go/v1/gateway`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${lanToken}` },
+    headers: { authorization: `Bearer ${lanToken}`, 'content-type': 'application/json' },
     body: JSON.stringify(body),
   }).then(async r => ({ status: r.status, body: await r.json() }));
 

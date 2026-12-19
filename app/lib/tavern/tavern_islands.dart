@@ -22,6 +22,33 @@ export 'tavern_code_spans.dart' show tavernFence, tavernStreamFence;
 /// relative URL names is fetched from anywhere.
 const tavernFrameBaseUrl = 'https://tavern.dshgo.invalid/';
 
+/// 酒馆网页的导航结论：加载、交给外部浏览器、拒绝。
+enum TavernPageNavigation { allow, external, block }
+
+/// 酒馆网页只允许首次主帧加载使用 about:blank 或内置 base URL；
+/// data: 与 about:srcdoc 文档不继承父页 CSP，任何帧都不加载。
+/// 其他子帧交给页面自身处理，主帧的 http(s) 链接只交给外部浏览器。
+TavernPageNavigation tavernPageNavigation(
+  String url, {
+  required bool isMainFrame,
+  required bool firstLoad,
+}) {
+  if (firstLoad && isMainFrame && (url == 'about:blank' || url == tavernFrameBaseUrl)) {
+    return TavernPageNavigation.allow;
+  }
+  // 首次之外的 base URL 既不导航，也绝不交给外部浏览器。
+  if (url == tavernFrameBaseUrl) return TavernPageNavigation.block;
+  if (url.startsWith('data:') || url.startsWith('about:srcdoc')) {
+    return TavernPageNavigation.block;
+  }
+  if (!isMainFrame) return TavernPageNavigation.allow;
+  final uri = Uri.tryParse(url);
+  if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+    return TavernPageNavigation.external;
+  }
+  return TavernPageNavigation.block;
+}
+
 /// One part of a message.
 sealed class TavernPart {
   const TavernPart();
@@ -329,6 +356,10 @@ String tavernIslandDocument(
           if (offline) 'media-src data: blob:',
           if (offline) 'font-src data:',
           if (offline) "style-src 'unsafe-inline' data:",
+          // data:/about:srcdoc 子帧不继承本页 CSP，且持有本页的 JS 桥；
+          // 无脚本或离线模式下直接禁止子帧与插件对象。
+          "frame-src 'none'",
+          "object-src 'none'",
           // With scripts on, no nonce: next to one, 'unsafe-inline' counts for
           // nothing and a card's own scripts and handlers would be refused.
           if (noScripts) "script-src 'nonce-$nonce'" else "script-src 'unsafe-inline' 'unsafe-eval'",

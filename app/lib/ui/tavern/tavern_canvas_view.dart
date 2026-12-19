@@ -24,7 +24,13 @@ import '../../tavern/tavern_canvas_answer.dart';
 import '../../tavern/tavern_canvas_audio.dart';
 import '../../tavern/tavern_canvas_calls.dart';
 import '../../tavern/tavern_canvas_helpers.dart' show tavernMvuIssueText;
-import '../../tavern/tavern_islands.dart' show TavernOptionalLibraries, tavernFrameBaseUrl, tavernPageColorsJs;
+import '../../tavern/tavern_islands.dart'
+    show
+        TavernOptionalLibraries,
+        TavernPageNavigation,
+        tavernFrameBaseUrl,
+        tavernPageColorsJs,
+        tavernPageNavigation;
 import '../../tavern/tavern_page_perf.dart';
 import '../../tavern/tavern_card_scripts.dart';
 import '../../tavern/tavern_provider.dart';
@@ -191,6 +197,10 @@ class _TavernCanvasViewState extends ConsumerState<_ChatCanvas> {
   Timer? _pendingTimer;
   ({Set<String> acks, Set<String> invokes, Set<String> spresets})? _pendingSnapshot;
   int _pauseSeq = 0;
+
+  /// 新文档的首次主帧加载尚未开始：只在这时放行 about:blank 与内置 base URL。
+  /// 页面一旦开始加载就清除，之后一律不再放行。
+  bool _freshLoad = false;
 
   static const _pendingGrace = Duration(seconds: 65);
 
@@ -621,7 +631,17 @@ class _TavernCanvasViewState extends ConsumerState<_ChatCanvas> {
           controller.setJavaScriptMode(JavaScriptMode.unrestricted),
           controller.setBackgroundColor(Colors.transparent),
           controller.addJavaScriptChannel('DshTavern', onMessageReceived: (m) => _onMessage(controller, m.message)),
-          controller.setNavigationDelegate(NavigationDelegate(onNavigationRequest: _onNavigation)),
+          controller.setNavigationDelegate(
+            NavigationDelegate(
+              onNavigationRequest: _onNavigation,
+              onPageStarted: (_) {
+                if (mounted && identical(controller, _controller)) _freshLoad = false;
+              },
+              onPageFinished: (_) {
+                if (mounted && identical(controller, _controller)) _freshLoad = false;
+              },
+            ),
+          ),
           // A card's music starts when its script says, as in a browser tab
           // the page is already playing in.
           if (controller.platform case final AndroidWebViewController android)
@@ -639,6 +659,7 @@ class _TavernCanvasViewState extends ConsumerState<_ChatCanvas> {
       // Whatever came up meanwhile (a page still loading when _open ran) is
       // replaced now: what it was given is settled.
       _pageGone();
+      _freshLoad = true;
       await controller.loadHtmlString(document, baseUrl: tavernFrameBaseUrl).catchError((_) {});
     }());
   }
@@ -955,17 +976,10 @@ class _TavernCanvasViewState extends ConsumerState<_ChatCanvas> {
 
   /// The page itself stays put; a link opens outside the app.
   NavigationDecision _onNavigation(NavigationRequest request) {
-    final url = request.url;
-    // Its own page, loaded from its base URL (WebKit asks for that load).
-    if (url == 'about:blank' ||
-        url == tavernFrameBaseUrl ||
-        url.startsWith('data:') ||
-        url.startsWith('about:srcdoc')) {
-      return NavigationDecision.navigate;
-    }
-    if (!request.isMainFrame) return NavigationDecision.navigate;
-    final uri = Uri.tryParse(url);
-    if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+    final decision = tavernPageNavigation(request.url, isMainFrame: request.isMainFrame, firstLoad: _freshLoad);
+    if (decision == TavernPageNavigation.allow) return NavigationDecision.navigate;
+    final uri = Uri.tryParse(request.url);
+    if (decision == TavernPageNavigation.external && uri != null) {
       unawaited(launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false));
     }
     return NavigationDecision.prevent;

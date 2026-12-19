@@ -5,7 +5,7 @@ class LogRedactor {
     // One instance per stdout/stderr pump, so an unfinished key cannot leak its next line.
     private var privateKeyLines = 0
 
-    /** Only PEM needs stream state; the disk logger masks all other formats once. */
+    /** 仅 PEM 需要跨行状态；其余格式由 [redact] 一次遮蔽。 */
     fun line(raw: String): String {
         // A malformed BEGIN must not hide the rest of this run's failure evidence.
         if (privateKeyLines >= PRIVATE_KEY_LINES) privateKeyLines = 0
@@ -93,7 +93,7 @@ class LogRedactor {
             RegexOption.IGNORE_CASE,
         )
 
-        /** Full disk/diagnostics masking; the live log keeps its separate token-only rule. */
+        /** 完整诊断脱敏；live 环形缓冲、投递与磁盘日志共用。 */
         fun redact(raw: String): String {
             var text = ANSI.replace(raw, "")
             if (text.length > MAX_LINE_LENGTH) {

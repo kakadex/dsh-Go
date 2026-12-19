@@ -54,7 +54,7 @@ async function startHost(undo, { dataRoot, name = 'host', gateway, dsh } = {}) {
   });
   const url = new URL(service.url), token = url.searchParams.get('token');
   const api = async (path, body) => {
-    const response = await fetch(`${url.origin}${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${token}` }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
+    const response = await fetch(`${url.origin}${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
     return { status: response.status, ...await response.json() };
   };
   undo(async () => { await service.close(); if (!dataRoot) rmSync(root, { recursive: true, force: true }); });

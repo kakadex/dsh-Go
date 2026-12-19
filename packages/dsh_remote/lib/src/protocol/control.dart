@@ -557,21 +557,53 @@ void _relayAssignment(JsonMap p) {
   if (p.containsKey('relayEndpoint')) {
     final endpoint = p['relayEndpoint'];
     final uri = endpoint is String ? Uri.tryParse(endpoint) : null;
-    if (uri == null || !uri.hasScheme) throw const ProtocolError('relayEndpoint must be a URL.');
-    if (const ['http', 'https', 'ws', 'wss', 'ftp'].contains(uri.scheme)) {
-      // WHATWG special URLs also accept scheme:path and normalize slashes;
-      // unlike a custom opaque scheme, they must resolve to a nonempty host.
-      final target = (endpoint as String)
-          .substring(uri.scheme.length + 1)
-          .replaceAll('\\', '/')
-          .replaceFirst(RegExp(r'^/+'), '');
-      final authority = Uri.tryParse('${uri.scheme}://$target');
-      if (authority == null || authority.host.isEmpty) {
-        throw const ProtocolError('relayEndpoint must be a URL.');
-      }
+    if (uri == null || !uri.hasScheme || uri.host.isEmpty) throw const ProtocolError('relayEndpoint must be a URL.');
+    final scheme = uri.scheme.toLowerCase();
+    if (scheme != 'wss' && scheme != 'ws') throw const ProtocolError('relayEndpoint must use wss://.');
+    if (uri.userInfo.isNotEmpty) throw const ProtocolError('relayEndpoint must not contain credentials.');
+    final host = uri.host.toLowerCase();
+    // 明文 ws 仅允许回环（本机开发/测试）；公网必须 wss。
+    if (scheme == 'ws' && !_relayLoopbackHost(host)) throw const ProtocolError('relayEndpoint must use wss://.');
+    // wss 也不得指向回环/私网/链路本地字面量；域名在 _attach 前解析 DNS 后再校验。
+    if (scheme == 'wss' && _relayPrivateLiteralHost(host)) {
+      throw const ProtocolError('relayEndpoint must not target a private address.');
     }
   }
   if (p.containsKey('relayTicket')) _nonEmpty(p, 'relayTicket');
   if (p.containsKey('relayNodeId')) _nonEmpty(p, 'relayNodeId');
   if (p.containsKey('relayEpoch')) _nonnegativeInt(p, 'relayEpoch');
+}
+
+bool _relayLoopbackHost(String host) =>
+    host == 'localhost' ||
+    host.endsWith('.localhost') ||
+    host == '::1' ||
+    host == '0:0:0:0:0:0:0:1' ||
+    host.startsWith('127.');
+
+/// 只判 IP 字面量；域名交给连接前的 DNS 解析校验。
+bool _relayPrivateLiteralHost(String host) {
+  final parts = host.split('.');
+  if (parts.length == 4 && parts.every((x) => int.tryParse(x) != null)) {
+    final a = int.parse(parts[0]), b = int.parse(parts[1]);
+    if (a == 0 || a == 10 || a == 127) return true;
+    if (a == 100 && (b & 0xc0) == 64) return true;
+    if (a == 169 && b == 254) return true;
+    if (a == 172 && (b & 0xf0) == 16) return true;
+    if (a == 192 && b == 168) return true;
+    if (a == 198 && (b & 0xfe) == 18) return true;
+    if (a >= 224) return true;
+    return false;
+  }
+  if (host.contains(':')) {
+    if (host == '::1' || host == '::') return true;
+    final first = int.tryParse(host.split(':').first, radix: 16);
+    if (first != null) {
+      if ((first & 0xfe00) == 0xfc00) return true; // fc00::/7
+      if ((first & 0xffc0) == 0xfe80) return true; // fe80::/10
+      if ((first & 0xffc0) == 0xfec0) return true; // fec0::/10
+      if ((first & 0xff00) == 0xff00) return true; // ff00::/8
+    }
+  }
+  return false;
 }

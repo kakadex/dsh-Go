@@ -72,7 +72,7 @@ class TavernSettings {
     this.cardTheme = true,
     this.novelIndent = true,
     this.islands = true,
-    this.islandNoScripts = false,
+    this.islandNoScripts = true,
     this.islandOffline = false,
     this.canvas = false,
     this.lowPower = false,
@@ -115,8 +115,8 @@ class TavernSettings {
   /// part in a sandboxed web view of its own, as tall as it is (岛屿).
   final bool islands;
 
-  /// Protections the user may turn on (security-as-options): the card's own
-  /// scripts don't run in islands; islands load nothing from the network.
+  /// 酒馆网页的安全选择：默认不运行卡或预设的脚本，只有用户在确认风险后
+  /// 明确放开才运行；离线时网页不加载网络资源。
   final bool islandNoScripts;
   final bool islandOffline;
 
@@ -257,7 +257,7 @@ class TavernSettingsController extends Notifier<TavernSettings> {
         cardTheme: prefs.getBool(cardThemeKey) ?? true,
         novelIndent: prefs.getBool(novelIndentKey) ?? true,
         islands: prefs.getBool(islandsKey) ?? true,
-        islandNoScripts: prefs.getBool(islandNoScriptsKey) ?? false,
+        islandNoScripts: prefs.getBool(islandNoScriptsKey) ?? true,
         islandOffline: prefs.getBool(islandOfflineKey) ?? false,
         canvas: prefs.getBool(canvasKey) ?? false,
         lowPower: prefs.getBool(lowPowerKey) ?? false,
@@ -497,3 +497,37 @@ TavernRender tavernRenderOf(TavernSettings settings) => settings.canvas
     : settings.islands
     ? TavernRender.islands
     : TavernRender.text;
+
+/// 逐预设记录用户是否明确允许运行 SPreset 脚本；没有记录的预设一律不执行。
+/// 预设内容可以被导入或更新替换，所以授权按预设 id 持久化，并在预设页由用户确认。
+class TavernSPresetScriptPermissions extends Notifier<Set<String>> {
+  static const key = 'tavern.spresetScriptAllowed';
+  var _chosen = false;
+
+  @override
+  Set<String> build() {
+    unawaited(_load());
+    return const <String>{};
+  }
+
+  Future<void> _load() async {
+    try {
+      final stored = (await SharedPreferences.getInstance()).getStringList(key);
+      if (!_chosen && stored != null) state = stored.toSet();
+    } catch (_) {}
+  }
+
+  Future<void> setAllowed(String presetId, bool allowed) async {
+    _chosen = true;
+    final next = {...state};
+    allowed ? next.add(presetId) : next.remove(presetId);
+    state = next;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(key, next.toList()..sort());
+    } catch (_) {}
+  }
+}
+
+final tavernSPresetScriptPermissionsProvider =
+    NotifierProvider<TavernSPresetScriptPermissions, Set<String>>(TavernSPresetScriptPermissions.new);

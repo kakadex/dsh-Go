@@ -586,6 +586,10 @@ class RelayTransport implements LeaseAwareTransport {
   }
 
   Future<void> _attach(Uri endpoint, String ticket) async {
+    if (!await _relayEndpointAllowed(endpoint)) {
+      _fail(const RemoteTransportClosed('CONNECTION_FAILED', 'Relay endpoint is not allowed.', retryable: false));
+      return;
+    }
     final WebSocket socket;
     try {
       socket = await _connector(endpoint, _timeout);
@@ -998,4 +1002,56 @@ class RelayTransport implements LeaseAwareTransport {
     _closedNotified = true;
     _fail(const RemoteTransportClosed('CLIENT_CLOSED', 'The client closed the connection.', retryable: false));
   }
+}
+
+/// Relay 数据端点校验：公网必须 wss 且解析到公网地址；明文 ws 只允许回环（本机调试/测试）。
+Future<bool> _relayEndpointAllowed(Uri endpoint) async {
+  final scheme = endpoint.scheme.toLowerCase();
+  if (scheme != 'wss' && scheme != 'ws') return false;
+  if (endpoint.host.isEmpty || endpoint.userInfo.isNotEmpty) return false;
+  final host = endpoint.host.toLowerCase();
+  final loopback = host == 'localhost' ||
+      host.endsWith('.localhost') ||
+      host == '::1' ||
+      host == '0:0:0:0:0:0:0:1' ||
+      host.startsWith('127.');
+  if (loopback) return scheme == 'ws';
+  final literal = InternetAddress.tryParse(endpoint.host);
+  if (literal != null) return scheme == 'wss' && !_relayPrivateAddress(literal);
+  if (scheme != 'wss') return false;
+  try {
+    final addresses = await InternetAddress.lookup(endpoint.host);
+    if (addresses.isEmpty) return false;
+    return addresses.every((a) => !_relayPrivateAddress(a));
+  } on SocketException {
+    return false;
+  }
+}
+
+bool _relayPrivateAddress(InternetAddress address) {
+  final b = address.rawAddress;
+  if (b.length == 4) return _relayPrivateIPv4(b);
+  if (b.length != 16) return true;
+  final head = b.take(10).every((x) => x == 0);
+  // IPv4-mapped (::ffff:a.b.c.d) 与 IPv4-compatible (::a.b.c.d) 按内嵌 IPv4 判断。
+  if (head && b[10] == 0xff && b[11] == 0xff) return _relayPrivateIPv4(b.sublist(12));
+  if (head && b[10] == 0 && b[11] == 0) return true; // ::、::1 等
+  if ((b[0] & 0xfe) == 0xfc) return true; // fc00::/7
+  if (b[0] == 0xfe && (b[1] & 0xc0) == 0x80) return true; // fe80::/10
+  if (b[0] == 0xfe && (b[1] & 0xc0) == 0xc0) return true; // fec0::/10
+  if (b[0] == 0xff) return true; // 组播
+  return false;
+}
+
+bool _relayPrivateIPv4(List<int> b) {
+  final a = b[0], c = b[1];
+  if (a == 0 || a == 10 || a == 127) return true;
+  if (a == 100 && (c & 0xc0) == 64) return true; // 100.64.0.0/10 CGNAT
+  if (a == 169 && c == 254) return true;
+  if (a == 172 && (c & 0xf0) == 16) return true;
+  if (a == 192 && c == 168) return true;
+  if (a == 192 && c == 0 && b[2] == 0) return true;
+  if (a == 198 && (c & 0xfe) == 18) return true;
+  if (a >= 224) return true;
+  return false;
 }

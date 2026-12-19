@@ -43,6 +43,28 @@ async function readJson(req) {
 
 function error(res, status, code, message) { send(res, status, { error: { code, message } }); }
 
+// 非 GET/HEAD 请求的跨站防护：有 Origin 时必须等于自身 http://<Host>，拒绝 Sec-Fetch-Site: cross-site，且正文必须是 JSON。
+// App 的 Dart HttpClient 与 host 自身 CLI 都不发 Origin；浏览器跨站 POST 必带 Origin，因此不能强制 Origin 存在。
+function writeAllowed(req, res) {
+  const { origin, host } = req.headers;
+  if (origin !== undefined) {
+    let same = false;
+    try { same = Boolean(host) && new URL(origin).origin === new URL(`http://${host}`).origin; }
+    catch { /* 非法 Origin 或 Host 按跨站请求处理 */ }
+    if (!same) { error(res, 403, 'forbidden', 'cross-origin request refused'); return false; }
+  }
+  if (String(req.headers['sec-fetch-site'] ?? '').toLowerCase() === 'cross-site') {
+    error(res, 403, 'forbidden', 'cross-site request refused');
+    return false;
+  }
+  const type = String(req.headers['content-type'] ?? '').split(';', 1)[0].trim().toLowerCase();
+  if (type !== 'application/json') {
+    error(res, 415, 'unsupported-media-type', 'content-type must be application/json');
+    return false;
+  }
+  return true;
+}
+
 /**
  * [build]: the installed version this is, when the runner (service/run.mjs) started it; [onRestart]
  * is then called once it has closed to let the installed version take over. [gateway] and [dsh] are for tests:
@@ -94,6 +116,7 @@ export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = 
     }
     if (!authenticated(req)) return error(res, 401, 'unauthorized', 'authentication required');
     if (closing) return error(res, 503, 'disposed', 'agent host is closing');
+    if (req.method !== 'GET' && req.method !== 'HEAD' && !writeAllowed(req, res)) return;
     if (url.pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
       send(res, 200, { name: 'dsh-go-agent-host', version: VERSION });
       return;

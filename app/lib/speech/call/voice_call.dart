@@ -20,6 +20,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../diagnostics/diagnostics_channel.dart';
+import '../../diagnostics/secret_mask.dart';
 import '../speech_audio.dart';
 import '../speech_out.dart';
 import '../voice_cloud.dart';
@@ -510,7 +511,8 @@ class VoiceCallController extends ChangeNotifier {
       if (text.isNotEmpty) {
         if (_reply.isEmpty) unawaited(const DiagnosticsChannel().recordVoiceStage('reply_received'));
         final out = _out ??= _newVoice();
-        out.add(extendsReply ? text.substring(_reply.length) : text);
+        // 隐私：朗读前脱敏（对话里可能展示过 API Key/Token）。
+        out.add(maskSecrets(extendsReply ? text.substring(_reply.length) : text, mark: ''));
       } else if (_phase == CallPhase.speaking) {
         _set(CallPhase.thinking);
       }

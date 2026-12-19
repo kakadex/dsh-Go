@@ -140,4 +140,26 @@ void main() {
     expect(pageContentType('/a/INDEX.HTM'), startsWith('text/html'));
     expect(pageContentType('/a/b.png'), 'image/png');
   });
+
+  test('with a page path, token paths only serve the page and its site folder', () async {
+    await server.close();
+    asked.clear();
+    server = await PageServer.start((path) async {
+      asked.add(path);
+      return File('${dir.path}/${path.split('/').last}');
+    }, siteRoot: '/home/me/site/dist', pagePath: '/home/me/site/dist/index.html');
+    File('${dir.path}/index.html').writeAsStringSync('<html></html>');
+    File('${dir.path}/app.js').writeAsStringSync('console.log(1)');
+    File('${dir.path}/secret.txt').writeAsStringSync('secret');
+    // 页面自身与其站点目录内文件可读。
+    expect((await get(server.urlOf('/home/me/site/dist/index.html'))).$1, 200);
+    expect((await get(server.urlOf('/home/me/site/dist/app.js'))).$1, 200);
+    expect(asked, ['/home/me/site/dist/index.html', '/home/me/site/dist/app.js']);
+    // 站点目录外的会话可读文件被拒绝，不调用 fetch。
+    asked.clear();
+    final secret = server.urlOf('/home/me/secret.txt');
+    expect((await get(secret)).$1, 404);
+    expect(server.owns(secret.toString()), isFalse);
+    expect(asked, isEmpty);
+  });
 }

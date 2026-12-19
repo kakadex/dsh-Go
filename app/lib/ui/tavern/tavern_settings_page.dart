@@ -351,7 +351,7 @@ List<Widget> tavernSettingsGroups(BuildContext context, WidgetRef ref) {
       ),
     ],
   );
-  // Protections the user may choose; off unless they do.
+  // 默认禁脚本；放开脚本、整页画布或预设脚本前都要确认风险。
   final safety = SettingsSection(
     key: const ValueKey('tavern-safety'),
     title: l10n.tavernSettingsSafety,
@@ -362,7 +362,15 @@ List<Widget> tavernSettingsGroups(BuildContext context, WidgetRef ref) {
         title: l10n.tavernIslandNoScripts,
         subtitle: l10n.tavernIslandNoScriptsSubtitle,
         value: settings.islandNoScripts,
-        onChanged: (on) => unawaited(controller.setIslandNoScripts(on)),
+        onChanged: (on) => unawaited(() async {
+          if (on) {
+            await controller.setIslandNoScripts(true);
+            return;
+          }
+          if (await confirmTavernScriptRisk(context)) {
+            await controller.setIslandNoScripts(false);
+          }
+        }()),
       ),
       SettingsSwitchTile(
         key: const ValueKey('tavern-island-offline'),

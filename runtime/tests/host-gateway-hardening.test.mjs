@@ -121,7 +121,7 @@ test('server: split UTF-8 characters survive readJson and oversized JSON is reje
   const url = new URL(service.url);
   const rename = name => fetch(new URL('/dsh-go/v1/gateway', url), {
     method: 'POST',
-    headers: { authorization: `Bearer ${url.searchParams.get('token')}` },
+    headers: { authorization: `Bearer ${url.searchParams.get('token')}`, 'content-type': 'application/json' },
     body: JSON.stringify({ action: 'rename', name }),
   });
   assert.equal((await (await rename('电脑')).json()).name, '电脑');

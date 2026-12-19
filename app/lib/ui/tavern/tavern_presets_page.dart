@@ -13,6 +13,7 @@ import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../tavern/tavern_provider.dart';
 import '../bots/bot_format.dart' show shortTime;
+import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
 import '../common/sheet_title_bar.dart';
@@ -36,6 +37,24 @@ final tavernPresetSelectionProvider = FutureProvider.family<TavernPresetSelectio
   ref.watch(tavernPresetsProvider);
   return ref.watch(tavernProvider).presetSelection(chatId: chatId);
 });
+
+/// 放开酒馆网页脚本前的风险确认：用户确认后才允许执行卡、预设或画布的脚本。
+Future<bool> confirmTavernScriptRisk(BuildContext context) async {
+  final cancel = context.l10n.commonCancel;
+  final confirm = context.l10n.commonConfirm;
+  final ok = await showAppDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      title: const Text('允许酒馆网页运行脚本？'),
+      content: const Text('开启后，角色卡、预设或整页画布的 JavaScript 可以读取当前对话与变量，并联网发送数据。只在信任来源时允许。'),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(dialog).pop(false), child: Text(cancel)),
+        TextButton(onPressed: () => Navigator.of(dialog).pop(true), child: Text(confirm)),
+      ],
+    ),
+  );
+  return ok == true;
+}
 
 /// [bytes] as text, a leading BOM kept: the engine keeps a preset's source
 /// exactly as it came (Dart's own UTF-8 decoding would drop it).

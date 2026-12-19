@@ -28,6 +28,8 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show InternetAddress;
+import 'dart:typed_data';
 
 import 'package:dsh_tavern/dsh_tavern.dart';
 import 'package:http/http.dart' as http;
@@ -49,14 +51,30 @@ typedef TavernScriptInteractor = Future<TavernInteractAnswer> Function(
 
 class TavernScriptPages
     implements TavernScriptHost, TavernSPresetScriptHost, TavernHelperImageHost, TavernHelperProxyHost {
-  TavernScriptPages({http.Client Function()? client, bool Function()? offline})
+  TavernScriptPages({
+    http.Client Function()? client,
+    bool Function()? offline,
+    Future<List<InternetAddress>> Function(String host)? resolve,
+    this.spresetScriptsAllowed,
+    this.helperImageTimeout = tavernHelperImageTimeout,
+  })
     : _client = client ?? http.Client.new,
-      _offline = offline ?? (() => false);
+      _offline = offline ?? (() => false),
+      _resolve = resolve ?? InternetAddress.lookup;
 
   final http.Client Function() _client;
 
   /// 酒馆设置 › 安全's 离线 choice: then no image is fetched for a script.
   final bool Function() _offline;
+
+  /// 解析图片主机，测试可替换；生产用系统 DNS。
+  final Future<List<InternetAddress>> Function(String host) _resolve;
+
+  /// 只有用户在预设页逐预设确认过的 SPreset 脚本才允许执行。
+  final bool Function(String presetId)? spresetScriptsAllowed;
+
+  /// 单张酒馆助手图片下载的总超时。
+  final Duration helperImageTimeout;
 
   final _pages = <String, TavernScriptPage>{};
 
@@ -367,6 +385,14 @@ class TavernScriptPages
     TavernSPresetEvaluationRequest request,
     TavernScriptCancellation cancellation,
   ) async {
+    final presetId = request.presetId;
+    if (presetId == null || presetId.isEmpty || !(spresetScriptsAllowed?.call(presetId) ?? false)) {
+      throw TavernScriptException(
+        code: TavernScriptErrorCode.unsupportedCapability,
+        operation: 'evaluateSPreset',
+        message: '此预设的脚本尚未在预设页明确允许运行；为保护聊天数据，默认不执行。',
+      );
+    }
     final contextId = _chats.entries
         .where((e) => e.value == request.chatId && _pages.containsKey(e.key))
         .lastOrNull
@@ -430,17 +456,60 @@ class TavernScriptPages
         message: "Offline is on in 酒馆设置 › 安全: a script's image is not fetched from the web.",
       );
     }
-    final client = _client();
-    unawaited(cancellation.whenCancelled.then((_) => client.close()));
-    final http.Response response;
+    final uri = Uri.tryParse(source);
+    if (uri == null || !uri.isScheme('https') || uri.host.isEmpty || uri.userInfo.isNotEmpty) {
+      throw const TavernHelperImageConversionFailure(
+        stage: TavernHelperImageConversionStage.download,
+        message: 'Only public https image URLs are fetched.',
+      );
+    }
+    final literal = InternetAddress.tryParse(uri.host);
+    final List<InternetAddress> addresses;
     try {
-      response = await client.get(Uri.parse(source));
+      addresses = literal != null
+          ? [literal]
+          : await _resolve(uri.host).timeout(helperImageTimeout);
+    } on TimeoutException {
+      throw const TavernHelperImageConversionFailure(
+        stage: TavernHelperImageConversionStage.download,
+        message: 'The image host lookup timed out.',
+      );
     } on Object catch (e) {
       if (cancellation.isCancelled) rethrow;
+      throw TavernHelperImageConversionFailure(stage: TavernHelperImageConversionStage.download, message: '$e');
+    }
+    if (addresses.isEmpty || addresses.any((address) => !tavernHelperImageAddressAllowed(address))) {
+      throw const TavernHelperImageConversionFailure(
+        stage: TavernHelperImageConversionStage.download,
+        message: 'The image host is not a public address.',
+      );
+    }
+    final client = _client();
+    unawaited(cancellation.whenCancelled.then((_) => client.close()));
+    try {
+      return await _fetchHelperImage(client, uri, cancellation).timeout(helperImageTimeout);
+    } on TimeoutException {
+      throw const TavernHelperImageConversionFailure(
+        stage: TavernHelperImageConversionStage.download,
+        message: 'The image download timed out.',
+      );
+    } on Object catch (e) {
+      if (cancellation.isCancelled) rethrow;
+      if (e is TavernHelperImageConversionFailure) rethrow;
       throw TavernHelperImageConversionFailure(stage: TavernHelperImageConversionStage.download, message: '$e');
     } finally {
       client.close();
     }
+  }
+
+  /// 下载一张图片：禁止重定向，按流累计并在硬上限处中止。
+  Future<String> _fetchHelperImage(
+    http.Client client,
+    Uri uri,
+    TavernScriptCancellation cancellation,
+  ) async {
+    final request = http.Request('GET', uri)..followRedirects = false;
+    final response = await client.send(request);
     if (response.statusCode != 200) {
       throw TavernHelperImageConversionFailure(
         stage: TavernHelperImageConversionStage.download,
@@ -448,13 +517,33 @@ class TavernScriptPages
       );
     }
     final type = response.headers['content-type']?.split(';').first.trim();
-    if (type == null || !type.startsWith('image/') || response.bodyBytes.isEmpty) {
+    if (type == null || !type.startsWith('image/')) {
       throw TavernHelperImageConversionFailure(
         stage: TavernHelperImageConversionStage.base64,
         message: 'Not an image (${type ?? 'no type'}).',
       );
     }
-    return 'data:$type;base64,${base64Encode(response.bodyBytes)}';
+    final body = BytesBuilder(copy: false);
+    await for (final chunk in response.stream) {
+      if (cancellation.isCancelled) {
+        throw StateError('The image download was cancelled.');
+      }
+      if (body.length + chunk.length > tavernHelperImageMaxBytes) {
+        throw const TavernHelperImageConversionFailure(
+          stage: TavernHelperImageConversionStage.download,
+          message: 'The image is larger than the allowed size.',
+        );
+      }
+      body.add(chunk);
+    }
+    final bytes = body.takeBytes();
+    if (bytes.isEmpty) {
+      throw TavernHelperImageConversionFailure(
+        stage: TavernHelperImageConversionStage.base64,
+        message: 'Not an image ($type).',
+      );
+    }
+    return 'data:$type;base64,${base64Encode(bytes)}';
   }
 
   /// The app keeps no ST-style named proxies: none by that name.
@@ -507,6 +596,52 @@ TavernScriptException _unavailable(TavernScriptCallbackRequest request, String m
 
 TavernScriptException _spresetGone(String message) =>
     TavernScriptException(code: TavernScriptErrorCode.hostUnavailable, operation: 'evaluateSPreset', message: message);
+
+/// 酒馆助手图片下载的硬上限与总超时。
+const tavernHelperImageMaxBytes = 10 * 1024 * 1024;
+const tavernHelperImageTimeout = Duration(seconds: 15);
+
+/// 只允许全球单播地址：拒绝回环、私有、链路本地、组播、未指定地址，
+/// 以及内嵌 IPv4 的非公网地址。
+bool tavernHelperImageAddressAllowed(InternetAddress address) {
+  final bytes = address.rawAddress;
+  if (bytes.length == 4) return _publicIPv4(bytes);
+  if (bytes.length != 16) return false;
+  final allZero = bytes.take(10).every((b) => b == 0);
+  // IPv4-mapped (::ffff:a.b.c.d) 与 NAT64 (64:ff9b::/96) 内嵌 IPv4。
+  if (allZero && bytes[10] == 0xff && bytes[11] == 0xff) return _publicIPv4(bytes.sublist(12));
+  if (bytes[0] == 0x00 && bytes[1] == 0x64 && bytes[2] == 0xff && bytes[3] == 0x9b &&
+      bytes.sublist(4, 12).every((b) => b == 0)) {
+    return _publicIPv4(bytes.sublist(12));
+  }
+  // :: 与 ::1。
+  if (allZero && bytes.sublist(10).every((b) => b == 0)) return false;
+  if (allZero && bytes[10] == 0 && bytes[11] == 0 && bytes[12] == 0 &&
+      bytes[13] == 0 && bytes[14] == 0 && bytes[15] == 1) {
+    return false;
+  }
+  // 已弃用的 IPv4-compatible (::a.b.c.d) 也按内嵌 IPv4 判断。
+  if (allZero && bytes[10] == 0 && bytes[11] == 0) return _publicIPv4(bytes.sublist(12));
+  // fc00::/7 唯一本地、fe80::/10 链路本地、fec0::/10 站点本地、ff00::/8 组播。
+  if ((bytes[0] & 0xfe) == 0xfc) return false;
+  if (bytes[0] == 0xfe && (bytes[1] & 0xc0) == 0x80) return false;
+  if (bytes[0] == 0xfe && (bytes[1] & 0xc0) == 0xc0) return false;
+  if (bytes[0] == 0xff) return false;
+  return true;
+}
+
+bool _publicIPv4(List<int> b) {
+  final a = b[0], c = b[1];
+  if (a == 0 || a == 10 || a == 127) return false;
+  if (a == 100 && (c & 0xc0) == 64) return false; // 100.64.0.0/10 运营商级 NAT。
+  if (a == 169 && c == 254) return false;
+  if (a == 172 && (c & 0xf0) == 16) return false;
+  if (a == 192 && c == 168) return false;
+  if (a == 192 && c == 0 && b[2] == 0) return false;
+  if (a == 198 && (c & 0xfe) == 18) return false; // 198.18.0.0/15 基准测试。
+  if (a >= 224) return false; // 组播与保留段。
+  return true;
+}
 
 TavernScriptException _unsupported(String operation) => TavernScriptException(
   code: TavernScriptErrorCode.unsupportedCapability,

@@ -125,7 +125,8 @@ class AgentBackendChoiceController extends Notifier<String?> {
     _initialStartups.clear();
     try {
       final prefs = await SharedPreferences.getInstance();
-      final autoConnect = prefs.getBool(RemoteAutoConnectController.prefsKey) ?? true;
+      // 隐私收紧：默认不预加载远程主机的启动偏好，与远程自动连接默认关闭保持一致。
+      final autoConnect = prefs.getBool(RemoteAutoConnectController.prefsKey) ?? false;
       final decoded = HostRef.decode(prefs.getString(ActiveHostController.prefsKey), defaultHost);
       final normalized = decoded.isLocal && defaultHost.isThisComputer ? defaultHost : decoded;
       final hosts = <HostRef>{defaultHost, if (autoConnect) normalized};

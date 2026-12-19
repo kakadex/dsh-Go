@@ -109,6 +109,7 @@ class TavernSPresetEvaluationRequest {
     this.identifier,
     this.cacheKey,
     this.sessionScope,
+    this.presetId,
     this.kind = TavernSPresetEvaluationKind.functionExpression,
     this.reset = false,
     this.captureLogs = false,
@@ -127,6 +128,8 @@ class TavernSPresetEvaluationRequest {
   /// toolRegistry operation and its raw UUID keys; callbacks use sessionId to
   /// retain exactly the registered object, including same-UUID code changes.
   final String? cacheKey;
+  /// 本次生成所用预设的 id；App 用它做逐预设的脚本执行授权。
+  final String? presetId;
   final TavernSPresetEvaluationKind kind;
   final bool reset;
   final bool captureLogs;
@@ -142,6 +145,7 @@ class TavernSPresetEvaluationRequest {
     'source': source,
     'identifier': identifier,
     'cacheKey': cacheKey,
+    'presetId': presetId,
     'kind': kind.name,
     'reset': reset,
     'captureLogs': captureLogs,

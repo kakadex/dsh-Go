@@ -154,7 +154,7 @@ server.listen(0, '127.0.0.1', () => {
   const token = url.searchParams.get('token');
   const response = await fetch(`${url.origin}/dsh-go/v1/dsh`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${token}` },
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
     body: JSON.stringify({ action: 'start' }),
   });
   const body = await response.json();

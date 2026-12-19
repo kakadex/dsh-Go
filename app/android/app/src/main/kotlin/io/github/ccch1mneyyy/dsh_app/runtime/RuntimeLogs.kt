@@ -68,12 +68,12 @@ class RuntimeLogs(
     private var flushThrough = 0L
     private val flushes = mutableListOf<Pair<Long, CompletableFuture<Unit>>>()
 
-    /** Live entries retain the token-only mask; only the disk copy uses full diagnostics rules. */
+    /** 写入即脱敏：live 环形缓冲、投递与磁盘都走同一套完整规则。 */
     fun accept(line: String, stream: String, storageLine: String = line) {
-        val liveLine = CrashClassifier.redact(line)
-        val diskLine = LogRedactor.redact(storageLine)
+        // 流式 PEM 遮蔽在 storageLine 里已完成，完整规则再兜底其余格式。
+        val redacted = LogRedactor.redact(storageLine)
         synchronized(guard) {
-            add(liveLine, stream, diskLine = diskLine)
+            add(redacted, stream, diskLine = redacted)
             schedule(BATCH_MS)
         }
     }

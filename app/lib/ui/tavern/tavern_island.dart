@@ -260,6 +260,10 @@ class _IslandPageState extends ConsumerState<_IslandPage> {
   int _generation = 0;
   (String, bool, bool, bool, int, String?)? _loaded;
 
+  /// 新文档的首次主帧加载尚未开始：只在这时放行 about:blank 与内置 base URL。
+  /// 页面一旦开始加载（onPageStarted/onPageFinished）就清除，之后一律不再放行。
+  bool _freshLoad = false;
+
   /// Its turn to load came ([_IslandQueue]).
   bool _turn = false;
 
@@ -420,8 +424,12 @@ class _IslandPageState extends ConsumerState<_IslandPage> {
             NavigationDelegate(
               onNavigationRequest: (request) =>
                   mounted && controller == _controller ? _onNavigation(request) : NavigationDecision.prevent,
+              onPageStarted: (_) {
+                if (mounted && controller == _controller) _freshLoad = false;
+              },
               onPageFinished: (_) {
                 if (!mounted || _gone || controller != _controller) return;
+                _freshLoad = false;
                 _pushColors(finished: true);
               },
             ),
@@ -434,6 +442,7 @@ class _IslandPageState extends ConsumerState<_IslandPage> {
       if (!current()) return;
       _sentAppearance = appearance;
       _syncAppearance();
+      _freshLoad = true;
       await controller.loadHtmlString(document, baseUrl: tavernFrameBaseUrl).catchError((_) {});
     }());
   }
@@ -500,17 +509,10 @@ class _IslandPageState extends ConsumerState<_IslandPage> {
 
   /// The page itself stays put; a link opens outside the app.
   NavigationDecision _onNavigation(NavigationRequest request) {
-    final url = request.url;
-    // Its own page, loaded from its base URL (WebKit asks for that load).
-    if (url == 'about:blank' ||
-        url == tavernFrameBaseUrl ||
-        url.startsWith('data:') ||
-        url.startsWith('about:srcdoc')) {
-      return NavigationDecision.navigate;
-    }
-    if (!request.isMainFrame) return NavigationDecision.navigate;
-    final uri = Uri.tryParse(url);
-    if (uri != null && (uri.isScheme('http') || uri.isScheme('https'))) {
+    final decision = tavernPageNavigation(request.url, isMainFrame: request.isMainFrame, firstLoad: _freshLoad);
+    if (decision == TavernPageNavigation.allow) return NavigationDecision.navigate;
+    final uri = Uri.tryParse(request.url);
+    if (decision == TavernPageNavigation.external && uri != null) {
       unawaited(launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false));
     }
     return NavigationDecision.prevent;

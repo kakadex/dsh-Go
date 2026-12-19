@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:dsh_app/tavern/tavern_preview.dart';
 import 'package:dsh_app/tavern/tavern_provider.dart';
+import 'package:dsh_app/tavern/tavern_settings.dart';
 import 'package:dsh_app/ui/tavern/tavern_message_edit_page.dart';
 import 'package:dsh_app/ui/tavern/tavern_preset_page.dart';
 import 'package:dsh_app/ui/tavern/tavern_presets_page.dart';
@@ -107,6 +108,40 @@ void main() {
     ];
     expect(order, orderedEquals([...order]..sort()));
     expect(find.text('占位'), findsOneWidget);
+  });
+
+  testWidgets('预设的 SPreset 脚本默认不允许，确认风险后才逐预设放开并持久化', (tester) async {
+    final (_, id) = await _open(tester);
+    final tile = find.byKey(const ValueKey('tavern-preset-allow-scripts'));
+    await tester.scrollUntilVisible(tile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    Switch switchOf() => tester.widget<Switch>(find.descendant(of: tile, matching: find.byType(Switch)));
+    expect(switchOf().value, isFalse);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList(TavernSPresetScriptPermissions.key), isNull);
+
+    // 取消风险确认：不放开脚本。
+    await tester.tap(find.descendant(of: tile, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    expect(find.text('允许酒馆网页运行脚本？'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, '取消'));
+    await tester.pumpAndSettle();
+    expect(switchOf().value, isFalse);
+    expect(prefs.getStringList(TavernSPresetScriptPermissions.key), isNull);
+
+    // 确认后才放开，并只记录这个预设的 id。
+    await tester.tap(find.descendant(of: tile, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, '确认'));
+    await tester.pumpAndSettle();
+    expect(switchOf().value, isTrue);
+    expect(prefs.getStringList(TavernSPresetScriptPermissions.key), [id]);
+
+    // 关闭授权不需要确认，并立即持久化。
+    await tester.tap(find.descendant(of: tile, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    expect(switchOf().value, isFalse);
+    expect(prefs.getStringList(TavernSPresetScriptPermissions.key), isEmpty);
   });
 
   testWidgets('a prompt switched on, and a number changed, are saved to the preset', (tester) async {

@@ -1,18 +1,21 @@
 // Files the App hands a live session land under its folder's .dsh-go/uploads,
 // in one piece or in chunks, and nowhere else.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { AgentHub as HostHub } from '../agent-host/lib/agents/hub.js';
 import { createAgentCommands as hostCommands, runAgentCommand as hostRun } from '../agent-host/lib/agents/commands.js';
+import { FileUploads as HostUploads } from '../agent-host/lib/agents/file-upload.js';
 import { AgentHub as BridgeHub } from '../bridge/dsh-go-bridge/lib/agents/hub.js';
 import { createAgentCommands as bridgeCommands, runAgentCommand as bridgeRun } from '../bridge/dsh-go-bridge/lib/agents/commands.js';
+import { FileUploads as BridgeUploads } from '../bridge/dsh-go-bridge/lib/agents/file-upload.js';
 
 const b64 = text => Buffer.from(text).toString('base64');
 const ok = reply => { assert.equal(reply.ok, true, JSON.stringify(reply.error)); return reply.result; };
 const fails = (reply, code) => { assert.equal(reply.ok, false); assert.equal(reply.error.code, code); };
+const DIR_LINK_TYPE = process.platform === 'win32' ? 'junction' : 'dir';
 
 async function fixture(t, Hub, commands, run) {
   const root = mkdtempSync(join(tmpdir(), 'agent-upload-')), cwd = join(root, 'project');
@@ -87,5 +90,97 @@ for (const [name, Hub, commands, run] of [['host', HostHub, hostCommands, hostRu
     assert.deepEqual(part(), ['firstlast'], 'a finished upload cannot append the final data twice');
     await f.hub.dispose();
     assert.deepEqual(readdirSync(f.uploads), []);
+  });
+}
+
+for (const [name, Uploads] of [['host', HostUploads], ['bridge', BridgeUploads]]) {
+  test(`${name}: upload refuses a linked .dsh-go or uploads directory and writes nothing outside`, t => {
+    const root = mkdtempSync(join(tmpdir(), 'agent-upload-links-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const cwd = join(root, 'project'), outside = join(root, 'outside');
+    mkdirSync(cwd); mkdirSync(outside);
+
+    const linkedRoot = join(cwd, '.dsh-go');
+    symlinkSync(outside, linkedRoot, DIR_LINK_TYPE);
+    assert.throws(() => new Uploads(cwd).put({ name: 'note.txt', data: b64('x') }), /symbolic link/);
+    assert.deepEqual(readdirSync(outside), []);
+    assert.deepEqual(readdirSync(cwd), ['.dsh-go']);
+    rmSync(linkedRoot, { force: true });
+
+    const dot = join(cwd, '.dsh-go'), linkedUploads = join(dot, 'uploads');
+    mkdirSync(dot);
+    symlinkSync(outside, linkedUploads, DIR_LINK_TYPE);
+    assert.throws(() => new Uploads(cwd).put({ name: 'note.txt', data: b64('x') }), /symbolic link/);
+    assert.deepEqual(readdirSync(outside), []);
+    assert.deepEqual(readdirSync(dot), ['uploads']);
+  });
+
+  test(`${name}: a linked .gitignore is not followed when the upload folder is created`, t => {
+    const root = mkdtempSync(join(tmpdir(), 'agent-upload-ignore-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const cwd = join(root, 'project'), outside = join(root, 'outside');
+    mkdirSync(cwd); mkdirSync(outside); mkdirSync(join(cwd, '.dsh-go'));
+    const target = join(outside, 'target'), ignore = join(cwd, '.dsh-go', '.gitignore');
+    try { symlinkSync(target, ignore, 'file'); }
+    catch (error) {
+      if (error?.code === 'EPERM' || error?.code === 'EACCES') { t.skip('OS does not allow file symlinks'); return; }
+      throw error;
+    }
+    const { path } = new Uploads(cwd).put({ name: 'note.txt', data: b64('x') });
+    assert.equal(readFileSync(path, 'utf8'), 'x');
+    assert.equal(existsSync(target), false);
+    assert.ok(lstatSync(ignore).isSymbolicLink());
+  });
+
+  test(`${name}: uploads use the canonical workspace path`, t => {
+    const root = mkdtempSync(join(tmpdir(), 'agent-upload-real-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const real = join(root, 'real'), linked = join(root, 'linked');
+    mkdirSync(real);
+    symlinkSync(real, linked, DIR_LINK_TYPE);
+    const { path } = new Uploads(linked).put({ name: 'note.txt', data: b64('x') });
+    assert.equal(path, join(realpathSync.native(real), '.dsh-go', 'uploads', 'note.txt'));
+    assert.equal(readFileSync(join(real, '.dsh-go', 'uploads', 'note.txt'), 'utf8'), 'x');
+  });
+
+  test(`${name}: one upload is bounded by its cumulative decoded bytes and an oversized chunk leaves no part`, t => {
+    const root = mkdtempSync(join(tmpdir(), 'agent-upload-limit-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const cwd = join(root, 'project'), uploads = join(cwd, '.dsh-go', 'uploads');
+    mkdirSync(cwd);
+    const files = new Uploads(cwd, { maxBytes: 8 });
+    const { upload } = files.put({ name: 'fit.bin', data: b64('12345'), more: true });
+    assert.deepEqual(files.put({ name: 'fit.bin', data: b64('678'), upload, more: true }), { upload });
+    assert.deepEqual(readdirSync(uploads), [`.${upload}.part`]);
+    assert.throws(() => files.put({ name: 'fit.bin', data: b64('9'), upload }), error => error.code === 'too-large');
+    assert.deepEqual(readdirSync(uploads), []);
+    assert.throws(() => files.put({ name: 'fit.bin', data: b64('x'), upload, more: true }), error => error.code === 'not-found');
+    // 正好等于上限可以发布，不因为边界值被拒绝。
+    const done = files.put({ name: 'fit.bin', data: b64('12345678') });
+    assert.equal(readFileSync(done.path, 'utf8'), '12345678');
+    assert.deepEqual(readdirSync(uploads), ['fit.bin']);
+    // 第一帧就超限时连 .dsh-go 都不创建。
+    const other = join(root, 'other'); mkdirSync(other);
+    const fresh = new Uploads(other, { maxBytes: 8 });
+    assert.throws(() => fresh.put({ name: 'big.bin', data: b64('123456789') }), error => error.code === 'too-large');
+    assert.deepEqual(readdirSync(other), []);
+    assert.deepEqual(files.dispose(), []);
+  });
+
+  test(`${name}: publishing never replaces an existing name or follows a directory link there`, t => {
+    const root = mkdtempSync(join(tmpdir(), 'agent-upload-publish-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const cwd = join(root, 'project'), outside = join(root, 'outside');
+    mkdirSync(cwd); mkdirSync(outside);
+    const files = new Uploads(cwd);
+    files.put({ name: 'seed.txt', data: b64('seed') });
+    const uploads = join(cwd, '.dsh-go', 'uploads');
+    symlinkSync(outside, join(uploads, 'note.txt'), DIR_LINK_TYPE);
+    const { path } = files.put({ name: 'note.txt', data: b64('new') });
+    assert.equal(path, join(cwd, '.dsh-go', 'uploads', 'note-2.txt'));
+    assert.equal(readFileSync(path, 'utf8'), 'new');
+    assert.deepEqual(readdirSync(outside), []);
+    assert.ok(lstatSync(join(uploads, 'note.txt')).isSymbolicLink());
+    assert.deepEqual(files.dispose(), []);
   });
 }

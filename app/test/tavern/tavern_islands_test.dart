@@ -213,12 +213,42 @@ void main() {
     expect(quiet, contains("script-src 'nonce-n0nce'"));
     expect(quiet, isNot(contains("'unsafe-inline' 'unsafe-eval'")));
     expect(quiet, isNot(contains("default-src 'none'")));
+    expect(quiet, contains("frame-src 'none'"));
+    expect(quiet, contains("object-src 'none'"));
 
     final offline = page(offline: true);
     expect(offline, contains("default-src 'none'"));
     expect(offline, contains('img-src data: blob:'));
+    expect(offline, contains("frame-src 'none'"));
+    expect(offline, contains("object-src 'none'"));
     expect(offline, contains("script-src 'unsafe-inline' 'unsafe-eval'\">"));
     expect(offline, isNot(contains("'unsafe-eval' 'nonce-")));
+  });
+
+  test('导航规则：首次主帧加载之外不放行 about:blank，data: 与 about:srcdoc 永不加载', () {
+    expect(tavernPageNavigation('about:blank', isMainFrame: true, firstLoad: true), TavernPageNavigation.allow);
+    expect(tavernPageNavigation(tavernFrameBaseUrl, isMainFrame: true, firstLoad: true), TavernPageNavigation.allow);
+    expect(tavernPageNavigation('about:blank', isMainFrame: true, firstLoad: false), TavernPageNavigation.block);
+    expect(tavernPageNavigation(tavernFrameBaseUrl, isMainFrame: true, firstLoad: false), TavernPageNavigation.block);
+    for (final url in ['data:text/html,<script>alert(1)</script>', 'about:srcdoc']) {
+      for (final main in [true, false]) {
+        for (final first in [true, false]) {
+          expect(
+            tavernPageNavigation(url, isMainFrame: main, firstLoad: first),
+            TavernPageNavigation.block,
+            reason: '$url main=$main first=$first',
+          );
+        }
+      }
+    }
+    expect(
+      tavernPageNavigation('https://example.com/', isMainFrame: true, firstLoad: true),
+      TavernPageNavigation.external,
+    );
+    expect(
+      tavernPageNavigation('https://example.com/', isMainFrame: false, firstLoad: false),
+      TavernPageNavigation.allow,
+    );
   });
 
   test('the island defers font links even when card scripts are disabled and omits them offline', () {
@@ -583,7 +613,7 @@ void main() {
     expect(find.byWidgetPredicate((w) => w is MarkdownBody && w.text.contains('好感')), findsOneWidget);
   });
 
-  testWidgets('酒馆设置 › 安全 keeps the two protections, off until chosen', (tester) async {
+  testWidgets('酒馆设置 › 安全 默认禁脚本；放开脚本必须先确认风险', (tester) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(390, 844) * 2;
     tester.view.devicePixelRatio = 2;
@@ -600,16 +630,40 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final key in ['tavern-island-no-scripts', 'tavern-island-offline']) {
-      await tester.scrollUntilVisible(find.byKey(ValueKey(key)), 300, scrollable: find.byType(Scrollable).first);
-      await tester.pumpAndSettle();
-      final tile = find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(Switch));
-      expect(tester.widget<Switch>(tile).value, isFalse, reason: key);
-      await tester.tap(tile);
-      await tester.pumpAndSettle();
-    }
+    Switch switchOf(Finder tile) => tester.widget<Switch>(find.descendant(of: tile, matching: find.byType(Switch)));
+    final scripts = find.byKey(const ValueKey('tavern-island-no-scripts'));
+    await tester.scrollUntilVisible(scripts, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(switchOf(scripts).value, isTrue);
+    final offline = find.byKey(const ValueKey('tavern-island-offline'));
+    await tester.scrollUntilVisible(offline, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(switchOf(offline).value, isFalse);
+
+    await tester.scrollUntilVisible(scripts, -300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    // 取消风险确认：不放开脚本，也不写入偏好。
+    await tester.tap(find.descendant(of: scripts, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    expect(find.text('允许酒馆网页运行脚本？'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, '取消'));
+    await tester.pumpAndSettle();
+    expect(switchOf(scripts).value, isTrue);
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool(TavernSettingsController.islandNoScriptsKey), isTrue);
+    expect(prefs.getBool(TavernSettingsController.islandNoScriptsKey), isNull);
+    // 确认后才放开脚本。
+    await tester.tap(find.descendant(of: scripts, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, '确认'));
+    await tester.pumpAndSettle();
+    expect(switchOf(scripts).value, isFalse);
+    expect(prefs.getBool(TavernSettingsController.islandNoScriptsKey), isFalse);
+
+    await tester.scrollUntilVisible(offline, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: offline, matching: find.byType(Switch)));
+    await tester.pumpAndSettle();
+    expect(switchOf(offline).value, isTrue);
     expect(prefs.getBool(TavernSettingsController.islandOfflineKey), isTrue);
   });
 }

@@ -15,8 +15,15 @@ const read = path => readFile(path, 'utf8').catch(failure => {
 });
 
 /** A request to the host [instance] names, with its token in a header, never in the URL. */
+// 带正文的 POST 补上 JSON Content-Type，满足 host 写入请求的校验；Authorization 仍只走请求头。
 export const callHost = (instance, path, init) => fetch(new URL(path, instance.url), {
-  ...init, headers: { authorization: `Bearer ${instance.token}` }, signal: AbortSignal.timeout(3000),
+  ...init,
+  headers: {
+    ...(init?.body !== undefined ? { 'content-type': 'application/json' } : {}),
+    ...init?.headers,
+    authorization: `Bearer ${instance.token}`,
+  },
+  signal: AbortSignal.timeout(3000),
 });
 
 function alive(pid) {

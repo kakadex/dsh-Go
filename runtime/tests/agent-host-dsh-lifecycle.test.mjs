@@ -97,7 +97,7 @@ async function api(hostUrl, action) {
   const token = url.searchParams.get('token');
   const response = await fetch(`${url.origin}/dsh-go/v1/dsh`, {
     method: action ? 'POST' : 'GET',
-    headers: { authorization: `Bearer ${token}` },
+    headers: { authorization: `Bearer ${token}`, ...(action ? { 'content-type': 'application/json' } : {}) },
     body: action ? JSON.stringify({ action }) : undefined,
   });
   return { status: response.status, body: await response.json() };

@@ -127,6 +127,7 @@ class _WebPreviewState extends ConsumerState<_WebPreview> {
                     asked: true,
                   ),
             siteRoot: _folderOf(artifact.path),
+            pagePath: artifact.path,
           );
       if (!mounted || epoch != _epoch) {
         if (_server != server) unawaited(server.close());

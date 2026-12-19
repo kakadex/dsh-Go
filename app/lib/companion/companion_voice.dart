@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import '../diagnostics/secret_mask.dart';
 import '../phone/phone_channel.dart';
 import '../speech/deepseek_speech.dart';
 import '../speech/speech_audio.dart';
@@ -270,6 +271,8 @@ class CompanionSpeaker {
 
   /// Queues [text] under [id]; [flush] first drops whatever she is saying.
   void speak(String id, String text, {bool flush = false}) {
+    // 隐私：台词可能含密钥（用户展示配置/日志等），送 TTS 前统一脱敏。
+    text = maskSecrets(text, mark: '');
     if (flush) stop();
     if (_settings.source == CompanionVoiceSource.system) {
       // In order, each after the engine is up; a line it won't take ends as

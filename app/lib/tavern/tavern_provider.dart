@@ -96,7 +96,10 @@ TavernModelConfig tavernModelConfig(
 /// to a canvas page's script context goes to that page.
 final tavernScriptPagesProvider = Provider<TavernScriptPages>((ref) {
   ref.watch(tavernProvider);
-  return TavernScriptPages(offline: () => ref.read(tavernSettingsProvider).islandOffline);
+  return TavernScriptPages(
+    offline: () => ref.read(tavernSettingsProvider).islandOffline,
+    spresetScriptsAllowed: (presetId) => ref.read(tavernSPresetScriptPermissionsProvider).contains(presetId),
+  );
 });
 
 /// Every character, as the library lists them.

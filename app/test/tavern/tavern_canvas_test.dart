@@ -156,7 +156,12 @@ Future<(PreviewTavern, String, _Canvas)> _chat(
   PreviewTavern? source,
   PreviewTavern? backend,
 }) async {
-  SharedPreferences.setMockInitialValues({TavernSettingsController.canvasKey: true, ...prefs});
+  SharedPreferences.setMockInitialValues({
+    TavernSettingsController.canvasKey: true,
+    // 脚本默认收紧后，交互类测试显式放开脚本；不运行脚本的测试会自己传 true 覆盖。
+    TavernSettingsController.islandNoScriptsKey: false,
+    ...prefs,
+  });
   final tavern = source ?? backend ?? PreviewTavern(tick: tick);
   final String chat;
   if (group) {
@@ -564,7 +569,12 @@ void main() {
       expect(mvu, matches(RegExp("share\\('$name'|\\['$name',")), reason: name);
     }
     expect(page(noScripts: true), contains("script-src 'nonce-n0nce'"));
+    expect(page(noScripts: true), contains("frame-src 'none'"));
+    expect(page(noScripts: true), contains("object-src 'none'"));
     expect(page(offline: true), contains("default-src 'none'"));
+    expect(page(offline: true), contains("frame-src 'none'"));
+    expect(page(offline: true), contains("object-src 'none'"));
+    expect(page(offline: true), isNot(contains('frame-src about:')));
     // Offline with scripts on: no nonce beside 'unsafe-inline', or a card's
     // own scripts and handlers would be refused.
     expect(page(offline: true), contains("script-src 'unsafe-inline' 'unsafe-eval'\">"));

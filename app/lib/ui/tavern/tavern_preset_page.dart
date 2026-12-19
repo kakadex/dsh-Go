@@ -13,6 +13,7 @@ import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../tavern/tavern_generation.dart';
 import '../../tavern/tavern_provider.dart';
+import '../../tavern/tavern_settings.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
@@ -311,6 +312,23 @@ class TavernPresetPage extends ConsumerWidget {
               min: tavernPenaltyRange.min,
               max: tavernPenaltyRange.max,
               onChanged: (v) => set('frequency_penalty', v.toDouble()),
+            ),
+          ],
+        ),
+        SettingsSection(
+          key: const ValueKey('tavern-preset-scripts'),
+          title: l10n.tavernSettingsSafety,
+          children: [
+            SettingsSwitchTile(
+              key: const ValueKey('tavern-preset-allow-scripts'),
+              icon: AppIcons.code,
+              title: '允许此预设运行 SPreset 脚本',
+              subtitle: '默认关闭。开启后，此预设的脚本可在整页画布中执行并读取聊天内容；只对信任的预设开启。',
+              value: ref.watch(tavernSPresetScriptPermissionsProvider).contains(presetId),
+              onChanged: (on) => unawaited(() async {
+                if (on && !await confirmTavernScriptRisk(context)) return;
+                await ref.read(tavernSPresetScriptPermissionsProvider.notifier).setAllowed(presetId, on);
+              }()),
             ),
           ],
         ),

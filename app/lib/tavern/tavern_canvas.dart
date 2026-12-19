@@ -385,8 +385,11 @@ String tavernCanvasDocument({
           if (offline) 'img-src data: blob:',
           if (offline) 'media-src data: blob:',
           if (offline) 'font-src data:',
-          if (offline) 'frame-src about:',
           if (offline) "style-src 'unsafe-inline' data:",
+          // data:/about:srcdoc 子帧不继承本页 CSP，且持有本页的 JS 桥；
+          // 无脚本或离线模式下直接禁止子帧与插件对象。
+          "frame-src 'none'",
+          "object-src 'none'",
           // With scripts on, no nonce: next to one, 'unsafe-inline' counts for
           // nothing and a card's own scripts and handlers would be refused.
           if (noScripts) "script-src 'nonce-$nonce'" else "script-src 'unsafe-inline' 'unsafe-eval'",

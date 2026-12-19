@@ -264,6 +264,7 @@ class _SPresetGeneration {
       stage: stage,
       source: source,
       identifier: identifier,
+      presetId: presetId,
       kind: kind,
       reset: reset,
       captureLogs: logEnabled,

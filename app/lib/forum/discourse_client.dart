@@ -176,7 +176,11 @@ class DiscourseClient implements ForumApi {
     final uri = endpoint(path, query);
     http.Response response;
     try {
-      final request = http.Request(method, uri)..headers.addAll(_headers);
+      // 禁止跟随重定向：自定义的 User-Api-Key/User-Api-Client-Id 请求头
+      // 不会被 Dart 的跨主机重定向剥离，跟随 30x 会把论坛凭据发给别的主机。
+      final request = http.Request(method, uri)
+        ..followRedirects = false
+        ..headers.addAll(_headers);
       if (form != null) request.bodyFields = form;
       response = await http.Response.fromStream(await _http.send(request).timeout(timeout)).timeout(timeout);
     } on TimeoutException {
@@ -343,6 +347,8 @@ class DiscourseClient implements ForumApi {
   @override
   Future<ForumUpload> upload(List<int> bytes, String filename) async {
     final request = http.MultipartRequest('POST', endpoint('/uploads.json'))
+      // 禁止跨主机重定向转发 User-Api-Key（同上）。
+      ..followRedirects = false
       ..headers.addAll(_headers)
       ..fields['type'] = 'composer'
       ..fields['synchronous'] = 'true'

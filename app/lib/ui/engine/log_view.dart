@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../diagnostics/ansi.dart';
+import '../../diagnostics/redact.dart';
 import '../../l10n/l10n.dart';
 import '../terminal/terminal_palette.dart';
 import '../theme/app_icons.dart';
@@ -195,7 +196,9 @@ class TerminalCard extends StatelessWidget {
 
 /// Copy / share helpers shared by the engine screen and the setup screen.
 abstract final class LogActions {
-  static String joined(List<String> lines) => lines.map(stripAnsi).join('\n');
+  /// 复制/分享前再完整脱敏一遍：行可能来自未经原生 live ring 处理的来源，
+  /// 多行合在一起处理才能保住 PEM 私钥块的跨行上下文。
+  static String joined(List<String> lines) => redactLines(lines).join('\n');
 
   static Future<void> copy(BuildContext context, List<String> lines) async {
     await Clipboard.setData(ClipboardData(text: joined(lines)));

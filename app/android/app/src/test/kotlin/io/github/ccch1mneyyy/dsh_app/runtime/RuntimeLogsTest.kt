@@ -32,7 +32,7 @@ class RuntimeLogsTest {
         val raw = List(10_000) { "[engine] item=$it token=SYNTHETIC_SECRET_$it " + "x".repeat(220) }
         raw.forEachIndexed { i, line -> f.logs.accept(line, if (i % 2 == 0) "stdout" else "stderr") }
         val done = f.logs.flush(); hold.countDown(); done.get(5, TimeUnit.SECONDS)
-        val expected = raw.map(CrashClassifier::redact)
+        val expected = raw.map(LogRedactor::redact)
         assertEquals(expected, f.saved()); assertEquals(2_558_890L, File(f.file.path + ".1").length() + f.file.length())
         assertEquals(0L to 0L, f.logs.dropped()); assertEquals(1, f.main.size)
         f.drainMain(); assertEquals(expected, f.delivered.map { it.line })
@@ -43,12 +43,12 @@ class RuntimeLogsTest {
     @Test fun redactsBeforeRingDiskAndDeliveryAndStampsOnlySystem() = Fixture().use { f ->
         f.logs.accept("token=SYNTHETIC_SECRET", "system"); f.logs.accept("hello", "stdout"); f.flush(); f.drainMain()
         val lines = f.logs.recent(10)
-        assertEquals("[mono=123ms] ${CrashClassifier.redact("token=SYNTHETIC_SECRET")}", lines[0])
+        assertEquals("[mono=123ms] ${LogRedactor.redact("token=SYNTHETIC_SECRET")}", lines[0])
         assertEquals("hello", lines[1]); assertEquals(lines, f.saved()); assertEquals(lines, f.delivered.map { it.line })
         assertFalse(lines.joinToString().contains("SYNTHETIC_SECRET"))
     }
 
-    @Test fun fullRulesMaskDiskWhileLiveUsesTheSameCredentialTokenNames() = Fixture().use { f ->
+    @Test fun fullRulesMaskLiveRingDiskAndDelivery() = Fixture().use { f ->
         val raw = listOf(
             "\u001B[32mBasic setup\u001B[0m",
             "API_KEY=SYNTHETIC_VALUE password='synthetic phrase, tail' token=SYNTHETIC_TOKEN",
@@ -56,25 +56,51 @@ class RuntimeLogsTest {
         )
         raw.forEach { f.logs.accept(it, "stderr") }
         f.flush(); f.drainMain()
-        val live = listOf(raw[0], "API_KEY=SYNTHETIC_VALUE password='synthetic phrase, tail' token=•••",
-            "oauth_token=••• x_auth_token=••• gh_token=••• bot_token=••• next_token=page-cursor-123")
-        assertEquals(live, f.logs.recent(10))
-        assertEquals(live, f.logs.snapshot(10).entries.map { it.line })
-        assertEquals(live, f.delivered.map { it.line })
-        assertEquals(listOf("Basic •••", "API_KEY=••• password='•••' token=•••", live[2]), f.saved())
+        val redacted = listOf(
+            "Basic •••",
+            "API_KEY=••• password='•••' token=•••",
+            "oauth_token=••• x_auth_token=••• gh_token=••• bot_token=••• next_token=page-cursor-123",
+        )
+        assertEquals(redacted, f.logs.recent(10))
+        assertEquals(redacted, f.logs.snapshot(10).entries.map { it.line })
+        assertEquals(redacted, f.delivered.map { it.line })
+        assertEquals(redacted, f.saved())
         assertEquals(listOf(1L, 2L, 3L), f.delivered.map { it.seq })
     }
 
-    @Test fun streamPrivateKeyStateOnlyChangesTheDiskCopy() = Fixture().use { f ->
+    @Test fun streamedPrivateKeyIsMaskedInLiveRingDiskAndDelivery() = Fixture().use { f ->
         val redactor = LogRedactor()
         val begin = "-----BEGIN " + "PRIVATE KEY-----"
         val end = "-----END " + "PRIVATE KEY-----"
         val raw = listOf(begin, "SYNTHETIC-PRIVATE-MATERIAL", end, "done")
         raw.forEach { f.logs.accept(it, "stdout", redactor.line(it)) }
         f.flush(); f.drainMain()
-        assertEquals(raw, f.logs.recent(10))
-        assertEquals(raw, f.delivered.map { it.line })
-        assertEquals(listOf(begin, "•••", end, "done"), f.saved())
+        val redacted = listOf(begin, "•••", end, "done")
+        assertEquals(redacted, f.logs.recent(10))
+        assertEquals(redacted, f.delivered.map { it.line })
+        assertEquals(redacted, f.saved())
+    }
+
+    @Test fun liveRingMasksBearerProviderKeysAndPrivateKeyBlocks() = Fixture().use { f ->
+        val bearer = "SYNTHETIC" + "_BEARER_VALUE"
+        val provider = "sk-" + "SYNTHETIC" + "1234567890" + "abcdefghij"
+        val begin = "-----BEGIN " + "PRIVATE KEY-----"
+        val end = "-----END " + "PRIVATE KEY-----"
+        val body = "SYNTHETIC" + "_PRIVATE_MATERIAL"
+        val raw = listOf("Authorization: Bearer $bearer", "key=$provider", begin, body, end)
+        val redactor = LogRedactor()
+        raw.forEach { f.logs.accept(it, "stdout", redactor.line(it)) }
+        f.flush(); f.drainMain()
+        val redacted = listOf("Authorization: Bearer •••", "key=sk-•••", begin, "•••", end)
+        val live = f.logs.recent(10)
+        assertEquals(redacted, live)
+        assertEquals(redacted, f.logs.snapshot(10).entries.map { it.line })
+        assertEquals(redacted, f.delivered.map { it.line })
+        assertEquals(redacted, f.saved())
+        val all = live.joinToString("\n")
+        assertFalse(all.contains(bearer))
+        assertFalse(all.contains(provider))
+        assertFalse(all.contains(body))
     }
 
     @Test fun concurrentAdmissionHasOneOrderAndSnapshotCutoff() = Fixture().use { f ->

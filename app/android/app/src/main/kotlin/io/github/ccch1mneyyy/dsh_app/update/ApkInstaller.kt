@@ -11,8 +11,10 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.core.content.FileProvider
 import java.io.File
 import java.security.MessageDigest
+import java.util.UUID
 
 /**
  * Self-update through the PackageInstaller session API: the APK is streamed into a
@@ -103,8 +105,9 @@ class ApkInstaller(private val context: Context) {
                         session.fsync(out)
                     }
                 }
-                val action = "${context.packageName}.UPDATE_INSTALL_STATUS.$sessionId"
-                register(action, sessionId, confirm, onResult)
+                // 随机后缀让旧系统上的其他 App 无法猜中 sessionId 后伪造状态广播。
+                val action = "${context.packageName}.UPDATE_INSTALL_STATUS.$sessionId.${UUID.randomUUID()}"
+                register(action, sessionId, apk, confirm, onResult)
                 val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                     // The installer fills in the status extras.
                     (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
@@ -122,13 +125,19 @@ class ApkInstaller(private val context: Context) {
         }
     }
 
-    private fun register(action: String, sessionId: Int, confirm: (Intent) -> Boolean, onResult: (Map<String, Any?>) -> Unit) {
+    private fun register(action: String, sessionId: Int, apk: File, confirm: (Intent) -> Boolean, onResult: (Map<String, Any?>) -> Unit) {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(ctx: Context, intent: Intent) {
                 val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
                 val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
                 if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                    val dialog = confirmIntent(intent)
+                    // Android 13 起接收器不导出；旧系统广播可能被任意本地 App 伪造。
+                    // 旧系统不信任广播的 EXTRA_INTENT，只用已下载的 APK 构造固定的系统安装确认 Intent。
+                    val dialog = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        confirmIntent(intent)
+                    } else {
+                        systemConfirmIntent(apk)
+                    }
                     if (dialog != null && confirm(dialog)) return
                     // No way to ask the person: give the session up instead of leaving it pending.
                     runCatching { pm.packageInstaller.abandonSession(sessionId) }
@@ -153,6 +162,14 @@ class ApkInstaller(private val context: Context) {
             @Suppress("DEPRECATION")
             intent.getParcelableExtra(Intent.EXTRA_INTENT)
         }
+
+    /** 旧系统（< Android 13）安装确认：不信任广播携带的 EXTRA_INTENT，固定交给系统安装器确认界面。 */
+    private fun systemConfirmIntent(apk: File): Intent? = runCatching {
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", apk)
+        Intent(Intent.ACTION_VIEW)
+            .setDataAndType(uri, "application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }.getOrNull()
 
     private fun archiveInfo(apk: File): PackageInfo? {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

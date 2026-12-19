@@ -320,12 +320,24 @@ void main() {
     expect(decodeRelayDataFrame(encodeRelayDataFrame(ControlFrame('relay.ready', {'epoch': 1}))).payload, {'epoch': 1});
   });
 
-  test('Relay assignment URL requires a host for special schemes, not for opaque schemes', () {
+  test('Relay assignment URL must be wss (or loopback ws), without credentials', () {
     for (final type in ['connect.incoming', 'connect.accepted']) {
-      for (final endpoint in ['wss://relay.example/ws', 'https:relay.example/ws', 'custom:relay']) {
+      for (final endpoint in ['wss://relay.example/ws', 'ws://127.0.0.1:7777/ws', 'ws://localhost:7777/ws']) {
         expect(_parse(type, {'relayEndpoint': endpoint}).payload['relayEndpoint'], endpoint);
       }
-      for (final endpoint in ['ws://', 'http:', 'https://?query', 'ftp://#fragment', '/relative']) {
+      for (final endpoint in [
+        'ws://',
+        'http:',
+        'https://?query',
+        'https:relay.example/ws',
+        'custom:relay',
+        'ftp://#fragment',
+        '/relative',
+        'ws://relay.example/ws', // 公网明文 ws 拒绝
+        'wss://127.0.0.1/ws',
+        'wss://10.0.0.1/ws', // wss 指向回环/私网拒绝
+        'wss://user:pass@relay.example/ws', // 带凭据拒绝
+      ]) {
         expect(() => _parse(type, {'relayEndpoint': endpoint}), _protocolError());
       }
     }

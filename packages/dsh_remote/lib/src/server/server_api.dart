@@ -7,11 +7,15 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import '../transport/peer_connection.dart' show RemoteIceServer;
 import '../util/bytes.dart';
 
 part 'gateway.dart';
+
+/// REST 响应体字节上限：正常 JSON 响应远小于此值，防止恶意 Server 耗尽内存。
+const _maxServerResponseBytes = 8 * 1024 * 1024;
 
 /// Default hosted Server (李国宝's deployment).
 final Uri defaultRemoteServer = Uri.parse('https://dsh.r2049.cn');
@@ -667,7 +671,15 @@ class RemoteServerApi {
       final response = await req.close();
       final String text;
       try {
-        text = await utf8.decodeStream(response);
+        // REST 响应体字节上限：恶意或被攻破的 Server 不能在超时前用超大/持续 chunked 响应耗尽内存。
+        final body = BytesBuilder(copy: false);
+        await for (final chunk in response) {
+          if (body.length + chunk.length > _maxServerResponseBytes) {
+            throw const RemoteApiException('INVALID_MESSAGE', 'The server response is too large.');
+          }
+          body.add(chunk);
+        }
+        text = utf8.decode(body.takeBytes());
       } on FormatException {
         if (response.statusCode >= 300) return (response.statusCode, '');
         throw RemoteApiException(

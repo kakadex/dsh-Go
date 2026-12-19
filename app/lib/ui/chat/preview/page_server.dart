@@ -58,20 +58,22 @@ String pageContentType(String path) {
 typedef PageFetch = Future<File> Function(String hostPath);
 
 class PageServer {
-  PageServer._(this._server, this._token, this._fetch, this._siteRoot);
+  PageServer._(this._server, this._token, this._fetch, this._siteRoot, this._pagePath);
 
   /// [siteRoot]: the Host folder a root path (`/assets/app.js`) is taken from.
-  static Future<PageServer> start(PageFetch fetch, {String? siteRoot}) async {
+  /// [pagePath]: 页面自身的工作区路径；提供后只允许取页面自身与其站点目录内的资源。
+  static Future<PageServer> start(PageFetch fetch, {String? siteRoot, String? pagePath}) async {
     final random = Random.secure();
     final token = base64Url.encode(List.generate(24, (_) => random.nextInt(256))).replaceAll('=', '');
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    return PageServer._(server, token, fetch, siteRoot).._listen();
+    return PageServer._(server, token, fetch, siteRoot, pagePath).._listen();
   }
 
   final HttpServer _server;
   final String _token;
   final PageFetch _fetch;
   final String? _siteRoot;
+  final String? _pagePath;
   final _requests = <Future<void>>{};
   Future<void>? _closing;
 
@@ -96,7 +98,18 @@ class PageServer {
     if (segments.isEmpty || segments.first != _token || segments.length < 2) return null;
     final rest = _indexed(segments.sublist(1));
     if (rest == null) return null;
-    return '/${rest.join('/')}';
+    final path = '/${rest.join('/')}';
+    // 页面只能取自身与站点根（页面所在目录）内的静态资源，不能借会话读权限
+    // 读取工作区其它文件。未提供 siteRoot/pagePath 的测试构造保持原行为。
+    final root = _siteRoot;
+    final page = _pagePath;
+    if (root != null || page != null) {
+      if (path == page) return path;
+      if (root == null) return null;
+      final base = root.endsWith('/') ? root : '$root/';
+      if (!path.startsWith(base)) return null;
+    }
+    return path;
   }
 
   /// [segments] with a folder (a trailing `/`, or none at all) as its
