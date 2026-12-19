@@ -72,7 +72,7 @@ void main() {
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(find.byType(A11yRestoreSheet), findsOneWidget);
-    expect(find.textContaining('要关闭手机操控'), findsOneWidget);
+    expect(find.textContaining('不会自动打开'), findsOneWidget);
     expect(n.callsOf('grantSecureSettings'), isEmpty);
     await tester.tap(find.byKey(const Key('a11y-restore-grant')));
     await tester.pumpAndSettle();
