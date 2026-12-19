@@ -235,10 +235,11 @@ flutter {
 }
 
 // bcpkix asks for a narrow range of these, which takes a version listing from Maven Central on
-// every fresh build and fails the build when that one request does. 1.85 carries the fixes for
-// the ASN.1/signature advisories that affect 1.81.
+// every fresh build and fails the build when that one request does. 1.87 carries the fixes for
+// the ASN.1/signature advisories that affect 1.81 and no longer duplicates IANAObjectIdentifiers
+// between bcprov and bcutil (1.85 does).
 configurations.configureEach {
-    resolutionStrategy.force("org.bouncycastle:bcutil-jdk15to18:1.85", "org.bouncycastle:bcprov-jdk15to18:1.85")
+    resolutionStrategy.force("org.bouncycastle:bcutil-jdk15to18:1.87", "org.bouncycastle:bcprov-jdk15to18:1.87")
 }
 
 // Local JVM tests need the desktop JNI library, not Android's classes.jar.
@@ -267,7 +268,7 @@ dependencies {
     implementation("org.conscrypt:conscrypt-android:2.8.0")         // Apache-2.0: libadb TLS/pairing
     // MIT: self-signed adb client cert. The same jdk15to18 family libadb-android
     // pulls in bcprov-jdk15to18; adding jdk18on next to it duplicates every class.
-    implementation("org.bouncycastle:bcpkix-jdk15to18:1.85")
+    implementation("org.bouncycastle:bcpkix-jdk15to18:1.87")
     implementation("androidx.webkit:webkit:1.15.0") // Apache-2.0: web islands' force dark (webview_flutter's own version)
     // Apache-2.0: the app's clips (launch/LaunchClipPlugin.kt). Its one-item repeat buffers the
     // next round before the seam, so a video wallpaper loops without a pause; MediaPlayer's didn't.
