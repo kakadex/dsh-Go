@@ -1283,12 +1283,12 @@
     "ohos/client.diff": {
       "0.3.0-rc.2": {
         "node_modules/@modelcontextprotocol/client/dist/stdio.cjs": {
-          "after": "d6e7cd153e9edc99a852eba3b480eba42bfef2569d03e61e6a16beaf4f7c9f55",
-          "before": "a969d41733f483c4b520bd479d70efb0a12908d42d4287f601e16ece74234b19"
+          "after": "bf4bfe33b6fa00123bc376b87bbafe7fedf6a08edba99f8816634541956001d6",
+          "before": "da4e16be19801e329741bec6d51fc483bb3aa79a9cd6e3c65cb37feefe183708"
         },
         "node_modules/@modelcontextprotocol/client/dist/stdio.mjs": {
-          "after": "8a3320ea65d4846346cf714f98ebad70450147c84bf18ea441ab87bfd06cbae6",
-          "before": "26bba09797abb03929888ce234141ab89e5456a8ff3cdf5fadcb522d42f4ba3e"
+          "after": "6756e2c297b1889faf14b0b520c228b6a9d06753f368738d69cdfc0ed0bfe1b4",
+          "before": "af887c8972a37b8c3fcc78192d8f1d56c099bf8ca365f4843ec51ced6f5650da"
         }
       }
     },
