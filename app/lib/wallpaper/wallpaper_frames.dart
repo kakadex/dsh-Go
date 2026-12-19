@@ -76,11 +76,13 @@ class FrameSource {
 /// is decoded, and when the picture can't be read). It owns the frame; whoever draws it reads
 /// [value] as it paints and keeps nothing.
 class FrameLoop extends ChangeNotifier implements ValueListenable<ui.Image?> {
-  FrameLoop(this._open, {this.loop = true, this.maxSide}) {
+  FrameLoop(this._open, {this.loop = true, this.maxSide, Stopwatch Function()? stopwatch})
+    : _stopwatch = stopwatch ?? Stopwatch.new {
     unawaited(_advance());
   }
 
   final Future<ui.Codec> Function() _open;
+  final Stopwatch Function() _stopwatch;
 
   /// An animation plays. False: its first frame only.
   final bool loop;
@@ -133,7 +135,7 @@ class FrameLoop extends ChangeNotifier implements ValueListenable<ui.Image?> {
     _timer = null;
     if (_decoding || _done || _disposed || (_frame != null && !_playing)) return;
     _decoding = true;
-    final clock = Stopwatch()..start();
+    final clock = _stopwatch()..start();
     try {
       final codec = _codec ??= await _open();
       final next = await codec.getNextFrame();

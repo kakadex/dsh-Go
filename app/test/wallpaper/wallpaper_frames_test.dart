@@ -59,6 +59,29 @@ class _Codec implements ui.Codec {
   void dispose() => disposed = true;
 }
 
+/// The test's frame clock is the fake timer clock; a real Stopwatch would let a busy
+/// runner shave real milliseconds off the scheduled wait and take an extra frame.
+class _FrozenStopwatch implements Stopwatch {
+  @override
+  Duration get elapsed => Duration.zero;
+  @override
+  int get elapsedMicroseconds => 0;
+  @override
+  int get elapsedMilliseconds => 0;
+  @override
+  int get elapsedTicks => 0;
+  @override
+  int get frequency => 1000000;
+  @override
+  bool get isRunning => false;
+  @override
+  void reset() {}
+  @override
+  void start() {}
+  @override
+  void stop() {}
+}
+
 void main() {
   Future<_Codec> codecOf(WidgetTester tester, int frames, Duration duration) async {
     final stills = [
@@ -74,7 +97,7 @@ void main() {
 
   testWidgets('one frame at a time, each for its own time; paused, resumed, disposed', (tester) async {
     final codec = await codecOf(tester, 3, Duration.zero);
-    final loop = FrameLoop(() async => codec);
+    final loop = FrameLoop(() async => codec, stopwatch: _FrozenStopwatch.new);
     var painted = 0;
     loop.addListener(() => painted++);
     expect(loop.value, isNull);
