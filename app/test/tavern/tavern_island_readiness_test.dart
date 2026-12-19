@@ -218,7 +218,7 @@ void main() {
     expect(withZod, [...basic, 'assets/tavern/zod-4.6.7.min.js']);
     expect(paths, [...basic, withYaml.last, withZod.last]);
 
-    settings.replace(const TavernSettings(loaded: true));
+    settings.replace(const TavernSettings(loaded: true, islandNoScripts: false));
     subscription.read();
     await container.read(tavernCanvasLibrariesProvider.future);
     await container.read(tavernSPresetRuntimeProvider.future);
@@ -245,7 +245,7 @@ void main() {
       final controller = platform.controllers.single;
       expect(controller.documents.single, contains('script-src-attr'));
       await tester.pump(const Duration(milliseconds: 100)); // Drain the initial queue beat.
-      settings.replace(const TavernSettings(loaded: true));
+      settings.replace(const TavernSettings(loaded: true, islandNoScripts: false));
       await tester.pump(Duration.zero); // Elapse timers before drawing the invalidated widget.
       await tester.pumpAndSettle();
       expect(controller.documents, hasLength(1));
@@ -654,6 +654,9 @@ class _Navigation extends PlatformNavigationDelegate {
 
   @override
   Future<void> setOnNavigationRequest(NavigationRequestCallback onNavigationRequest) async {}
+
+  @override
+  Future<void> setOnPageStarted(PageEventCallback onPageStarted) async {}
 
   @override
   Future<void> setOnPageFinished(PageEventCallback onPageFinished) async {

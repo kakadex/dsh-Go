@@ -400,6 +400,7 @@ void main() {
     final answer = pages.evaluateSPreset(
       TavernSPresetEvaluationRequest(
         requestId: 'r',
+        presetId: 'p1',
         chatId: 'chat',
         generationId: 'g',
         sessionId: 'g:s',
@@ -484,6 +485,9 @@ class _PausedSnapshot implements TavernScriptBridge {
 }
 
 class _Pages extends TavernScriptPages {
+  // 该测试关注页面与 SPreset 的注册/投递，不是授权测试：显式允许 SPreset 脚本。
+  _Pages() : super(spresetScriptsAllowed: (_) => true);
+
   final added = <String>[];
   final removed = <String>[];
 

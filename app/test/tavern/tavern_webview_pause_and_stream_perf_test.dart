@@ -146,7 +146,7 @@ void main() {
       final navKey = GlobalKey<NavigatorState>();
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [tavernSettingsProvider.overrideWith(() => _FixedSettings(const TavernSettings(loaded: true)))],
+          overrides: [tavernSettingsProvider.overrideWith(() => _FixedSettings(const TavernSettings(loaded: true, islandNoScripts: false)))],
           child: MaterialApp(
             navigatorKey: navKey,
             home: const Scaffold(body: TavernHtmlIsland(html: '<p>Island</p>')),
@@ -269,7 +269,7 @@ void main() {
             ),
             overrides: [
               tavernProvider.overrideWith((_) => tavern),
-              tavernSettingsProvider.overrideWith(() => _FixedSettings(const TavernSettings(loaded: true))),
+              tavernSettingsProvider.overrideWith(() => _FixedSettings(const TavernSettings(loaded: true, islandNoScripts: false))),
               tavernSPresetRuntimeProvider.overrideWith((_) async => ''),
               tavernCanvasLibrariesProvider.overrideWith((_) async => const []),
               tavernChatScriptsProvider(('chat-1', null)).overrideWith(
