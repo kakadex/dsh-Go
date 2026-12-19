@@ -88,6 +88,7 @@ class RelayTransport implements LeaseAwareTransport {
     this._refreshAccessToken,
     this._onRediscoverGateway,
     this._isCancelled,
+    this._resolveHost,
   );
 
   /// Connects and waits for `connect.accepted`.
@@ -101,6 +102,9 @@ class RelayTransport implements LeaseAwareTransport {
   /// [isCancelled] retires an owner's pending socket before it can send hello.
   /// A socket that arrives after cancellation is closed without authentication;
   /// this does not retract a hello that was already sent.
+  ///
+  /// [resolveHost] 可替换系统 DNS（默认 [InternetAddress.lookup]）；
+  /// 测试用它注入 VPN fake-IP 等受控解析结果。
   static Future<RelayTransport> connect({
     required Uri url,
     required String deviceId,
@@ -115,6 +119,7 @@ class RelayTransport implements LeaseAwareTransport {
     List<RemoteTransportMode>? preferredTransports,
     Future<String> Function(bool forceRefresh)? refreshAccessToken,
     void Function()? onRediscoverGateway,
+    Future<List<InternetAddress>> Function(String host)? resolveHost,
   }) async {
     if (isCancelled?.call() == true) {
       throw const RemoteTransportException('CLIENT_CLOSED', 'The connection owner closed.', retryable: false);
@@ -163,6 +168,7 @@ class RelayTransport implements LeaseAwareTransport {
       refreshAccessToken,
       onRediscoverGateway,
       isCancelled,
+      resolveHost ?? InternetAddress.lookup,
     );
     try {
       await transport._open(accessToken).timeout(timeout);
@@ -206,6 +212,7 @@ class RelayTransport implements LeaseAwareTransport {
   final String _hostDeviceId;
   final ControlTracer? _tracer;
   final ControlSocketConnector _connector;
+  final Future<List<InternetAddress>> Function(String host) _resolveHost;
   final Duration _timeout;
   final List<String> _offered;
   final List<RemoteTransportMode>? _preferredTransports;
@@ -586,7 +593,7 @@ class RelayTransport implements LeaseAwareTransport {
   }
 
   Future<void> _attach(Uri endpoint, String ticket) async {
-    if (!await _relayEndpointAllowed(endpoint)) {
+    if (!await _relayEndpointAllowed(endpoint, _resolveHost)) {
       _fail(const RemoteTransportClosed('CONNECTION_FAILED', 'Relay endpoint is not allowed.', retryable: false));
       return;
     }
@@ -1005,12 +1012,16 @@ class RelayTransport implements LeaseAwareTransport {
 }
 
 /// Relay 数据端点校验：公网必须 wss 且解析到公网地址；明文 ws 只允许回环（本机调试/测试）。
-Future<bool> _relayEndpointAllowed(Uri endpoint) async {
+Future<bool> _relayEndpointAllowed(
+  Uri endpoint,
+  Future<List<InternetAddress>> Function(String host) resolveHost,
+) async {
   final scheme = endpoint.scheme.toLowerCase();
   if (scheme != 'wss' && scheme != 'ws') return false;
   if (endpoint.host.isEmpty || endpoint.userInfo.isNotEmpty) return false;
   final host = endpoint.host.toLowerCase();
-  final loopback = host == 'localhost' ||
+  final loopback =
+      host == 'localhost' ||
       host.endsWith('.localhost') ||
       host == '::1' ||
       host == '0:0:0:0:0:0:0:1' ||
@@ -1020,7 +1031,7 @@ Future<bool> _relayEndpointAllowed(Uri endpoint) async {
   if (literal != null) return scheme == 'wss' && !_relayPrivateAddress(literal);
   if (scheme != 'wss') return false;
   try {
-    final addresses = await InternetAddress.lookup(endpoint.host);
+    final addresses = await resolveHost(endpoint.host);
     if (addresses.isEmpty) return false;
     return addresses.every((a) => !_relayPrivateAddress(a));
   } on SocketException {
@@ -1051,7 +1062,8 @@ bool _relayPrivateIPv4(List<int> b) {
   if (a == 172 && (c & 0xf0) == 16) return true;
   if (a == 192 && c == 168) return true;
   if (a == 192 && c == 0 && b[2] == 0) return true;
-  if (a == 198 && (c & 0xfe) == 18) return true;
+  // 198.18.0.0/15 可能是 VPN 的 fake-IP DNS 返回的公网域名解析结果，不能按私网拦；
+  // 字面 IP（wss://198.18.x.x）仍由 protocol/control.dart 的 _relayPrivateLiteralHost 拒绝。
   if (a >= 224) return true;
   return false;
 }

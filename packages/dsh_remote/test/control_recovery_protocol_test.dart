@@ -336,6 +336,7 @@ void main() {
         'ws://relay.example/ws', // 公网明文 ws 拒绝
         'wss://127.0.0.1/ws',
         'wss://10.0.0.1/ws', // wss 指向回环/私网拒绝
+        'wss://198.18.0.7/ws', // fake-IP DNS 可用该段，但字面 IP 仍拒绝
         'wss://user:pass@relay.example/ws', // 带凭据拒绝
       ]) {
         expect(() => _parse(type, {'relayEndpoint': endpoint}), _protocolError());
