@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
 import '../share_code/image_shrink.dart';
-import 'agent_known_state.dart';
+import 'agent_backends_scan_state.dart';
 import 'agent_settings_state.dart';
 import 'agent_transcript_cache.dart';
 import 'attachments.dart' show DraftAttachment, withUploadedFiles;
@@ -20,6 +20,14 @@ import 'hosts_state.dart';
 import 'sessions_state.dart';
 import 'workspaces_state.dart';
 
+export 'agent_backends_scan_state.dart'
+    show
+        AgentBackendsScanController,
+        AgentBackendsScanState,
+        agentBackendsScanProvider,
+        agentDetectErrorReason,
+        agentScanClockProvider;
+
 String get _lang => appL10n.localeName.startsWith('zh') ? 'zh' : 'en';
 
 /// The agent engine the chat uses on the active Host: null is DSH itself,
@@ -27,27 +35,30 @@ String get _lang => appL10n.localeName.startsWith('zh') ? 'zh' : 'en';
 class AgentBackendChoiceController extends Notifier<String?> {
   static String keyFor(HostRef host) => 'agent_backend.${host.kind.name}.${host.id}';
   String _key = '';
+  int _seq = 0;
 
   @override
   String? build() {
     final key = keyFor(ref.watch(activeHostProvider));
     _key = key;
-    unawaited(_load(key));
+    unawaited(_load(key, ++_seq));
     return null;
   }
 
-  Future<void> _load(String key) async {
+  Future<void> _load(String key, int seq) async {
     try {
       final stored = (await SharedPreferences.getInstance()).getString(key);
-      if (ref.mounted && _key == key && stored != null && stored.isNotEmpty) state = stored;
+      if (ref.mounted && _key == key && _seq == seq && stored != null && stored.isNotEmpty) state = stored;
     } catch (_) {}
   }
 
   Future<void> select(String? backendId) async {
+    ++_seq;
+    final key = _key;
     state = backendId;
     try {
       final prefs = await SharedPreferences.getInstance();
-      backendId == null ? await prefs.remove(_key) : await prefs.setString(_key, backendId);
+      backendId == null ? await prefs.remove(key) : await prefs.setString(key, backendId);
     } catch (_) {}
   }
 }
@@ -58,9 +69,6 @@ final agentBackendChoiceProvider = NotifierProvider<AgentBackendChoiceController
 
 /// Bumped to look again past the Host's detection cache (after an install).
 class AgentBackendsRefresh extends Notifier<int> {
-  /// The bump the Host has answered: a later read of the list is an ordinary one.
-  var _answered = 0;
-
   @override
   int build() => 0;
 
@@ -71,25 +79,22 @@ final agentBackendsRefreshProvider = NotifierProvider<AgentBackendsRefresh, int>
 
 /// What the active Host has: null when it cannot run external agents (an
 /// older bridge, a relay Host for now, not connected).
-final agentBackendsProvider = FutureProvider.autoDispose<AgentBackendsSnapshot?>((ref) async {
+///
+/// Backed by [agentBackendsScanProvider] for Stale-While-Revalidate instant
+/// display and two-phase progressive per-backend probing.
+final agentBackendsProvider = FutureProvider.autoDispose<AgentBackendsSnapshot?>((ref) {
   final connection = ref.watch(activeConnectionProvider).value;
-  final bump = ref.watch(agentBackendsRefreshProvider);
   if (connection == null || !connection.client.canReachAgentBackends) return null;
-  // Once per bump: every other read leaves the Host its detection cache
-  // (detecting an ACP agent starts it).
-  final refresher = ref.read(agentBackendsRefreshProvider.notifier);
-  final refresh = bump != refresher._answered;
-  try {
-    final snapshot = await connection.client.agentBackends(lang: _lang, refresh: refresh);
-    if (refresh) refresher._answered = bump;
-    // The places that only name the agents read them from the phone.
-    if (ref.mounted) ref.read(knownAgentsProvider.notifier).keep(snapshot.backends);
-    return snapshot;
-  } on DshRemoteException catch (error) {
-    if (error.code == 'agent-backends/unsupported') return null;
-    rethrow;
+  final controller = ref.read(agentBackendsScanProvider.notifier);
+  controller.ensureActivated();
+  final scan = ref.watch(agentBackendsScanProvider);
+  if (!scan.supported) return null;
+  if (scan.snapshot != null) return scan.snapshot;
+  if (scan.error != null) {
+    return Future<AgentBackendsSnapshot?>.error(scan.error!, scan.stackTrace ?? StackTrace.current);
   }
-});
+  return Completer<AgentBackendsSnapshot?>().future;
+}, retry: (_, _) => null);
 
 /// The external backend the chat shows, when one is chosen and the Host has it.
 final activeAgentBackendProvider = Provider<String?>((ref) {

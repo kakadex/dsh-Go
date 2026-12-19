@@ -474,7 +474,7 @@
   "activityTraceTitle": "本轮轨迹",
   "activityTraceNotLoaded": "本轮记录尚未加载",
   "activityTraceOutputLimit": "输出达到上限",
-  "activityTraceEngineRestarted": "引擎重启，已中断",
+  "activityTraceEngineRestarted": "本轮已中断",
   "activityTraceBlocked": "已被拦截",
   "activityTraceHeading": "本轮轨迹  ",
   "activityTraceWaiting": "等你",
@@ -1408,6 +1408,260 @@
   "agentLoginBusy": "另一个登录还没结束",
   "agentLoginExpired": "登录码过期了，再试一次吧",
   "agentLoginFailed": "这次没能登录",
+  "agentBackendChecking": "正在检测…",
+  "agentBackendBroken": "检测异常",
+  "agentBackendNeedsComponent": "已找到 CLI · 需装组件",
+  "agentScanRescan": "重新扫描",
+  "agentScanRescanning": "正在扫描…",
+  "agentScanCliGroup": "CLI 与路径",
+  "agentScanExecutablePath": "程序路径",
+  "agentScanSourceOverride": "自定义路径",
+  "agentScanSourceEnv": "环境变量",
+  "agentScanSourceNative": "官方安装",
+  "agentScanOffPathTag": "不在 PATH 中",
+  "agentScanOffPathHint": "这个 CLI 在本机常见工具目录中找到，但不在当前终端的 PATH 中。DSH Go 可以直接调用它。",
+  "agentScanNeedsComponentHint": "已检测到本机 {name} CLI，补装运行组件后即可在 DSH Go 中使用。",
+  "@agentScanNeedsComponentHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentScanInstallComponent": "安装运行组件",
+  "agentScanBrokenFallback": "找到了程序，但检查版本或启动时出错。可以重试扫描，或在下方指定正确的可执行路径。",
+  "agentScanCustomPath": "自定义 CLI 路径",
+  "agentScanAutoDetect": "自动检测",
+  "agentScanCustomPathHint": "填入可执行文件的完整路径，留空将恢复自动检测。",
+  "agentScanBrowseFile": "选择文件",
+  "agentScanSaveAndCheck": "保存并检测",
+  "agentScanResetAuto": "恢复自动检测",
+  "agentScanPathSaved": "已更新 CLI 路径",
+  "agentScanPathReset": "已恢复自动检测",
+  "agentScanManualConfig": "手动配置引擎路径",
+  "agentScanManualConfigHint": "为 Claude、Codex 等指定主机上的可执行文件路径",
+  "agentWslTitle": "WSL 环境",
+  "agentWslScanToggle": "扫描 WSL 中的 CLI",
+  "agentWslNoAutoWake": "仅扫描正在运行的发行版；休眠中的发行版显示上次快照，不会自动唤醒。",
+  "agentWslRunning": "运行中",
+  "agentWslAsleep": "休眠中 · 快照",
+  "agentWslNoClis": "未发现 Agent CLI",
+  "agentWslNoDistros": "未检测到可扫描的 WSL 发行版",
+  "agentWslFoundIn": "WSL 中已安装",
+  "agentWslToggleFailed": "切换失败：{detail}",
+  "@agentWslToggleFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "channelOfficial": "官方登录",
+  "channelOfficialTitle": "官方登录（OAuth）",
+  "channelOfficialHint": "用 Agent 自家的账号或订阅",
+  "channelOfficialGroup": "官方登录",
+  "channelCustomGroup": "自定义与第三方渠道",
+  "channelOauthSignedIn": "已登录",
+  "channelOauthMissing": "未登录",
+  "channelOauthUnknown": "状态未知",
+  "channelInUse": "使用中",
+  "channelTransportGateway": "网关",
+  "channelTransportGatewayLong": "本地网关（推荐）",
+  "channelTransportDirect": "直连",
+  "channelTransportGatewayHint": "经主机本地网关转发：能跨协议互转、切换不用重启、可设故障转移",
+  "channelTransportDirectHint": "把地址和 Key 直接写进 Agent 配置；只给协议对得上的 Agent 用，切换要重启会话",
+  "channelTranslated": "协议转译",
+  "channelTranslatedNote": "经本地网关转译",
+  "channelActions": "更多操作",
+  "channelEdit": "编辑",
+  "channelProbe": "测速",
+  "channelProbeHint": "看看现在能不能连上、要多久",
+  "channelProbeTitle": "测试连接",
+  "channelProbeRun": "测试",
+  "channelProbeIdle": "保存前先试一下能不能连上",
+  "channelProbing": "正在连接…",
+  "channelProbeOk": "连接正常",
+  "channelProbeChat": "对话探活",
+  "channelProbeModels": "/models 返回 {count} 个模型",
+  "@channelProbeModels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelProbeFailed": "连不上",
+  "channelAddForAgent": "填一个服务商或中转站的 Key，给 {agent} 换条路",
+  "@channelAddForAgent": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "channelAgentNote": "走网关的渠道切换后下条消息就生效；直连或从官方登录切过来，正在进行的会话要重启才换。",
+  "channelAgentSubtitle": "官方登录和下面的渠道，点一下就切换",
+  "channelAllView": "全部渠道",
+  "channelAccountsNote": "官方登录是各家自己的，不能共用；点一下 Agent 看它的全部选择。",
+  "channelProtocolCount": "{count} 种协议",
+  "@channelProtocolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelGateway": "本地网关",
+  "channelGatewayOff": "没在运行 · 有 Agent 走网关渠道时自动启动",
+  "channelGatewayRoutes": "{count} 条路由",
+  "@channelGatewayRoutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelGatewayTranslated": "跨协议 {count}",
+  "@channelGatewayTranslated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelGatewayFailovers": "故障转移 {count} 次",
+  "@channelGatewayFailovers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelGatewayRequests": "{count} 次请求",
+  "@channelGatewayRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelGatewayIdle": "还没有 Agent 经过网关",
+  "channelSwitchedHot": "已切到 {name}，下条消息生效",
+  "@channelSwitchedHot": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelSwitchedNewChats": "已切到 {name}，新对话生效",
+  "@channelSwitchedNewChats": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelRestartTitle": "正在进行的会话还走旧的路",
+  "channelRestartBody": "{agent} 有会话正在运行。现在重启，它们会改走「{name}」，对话记录和工作目录都保留；也可以只让新对话生效。",
+  "@channelRestartBody": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelRestartLater": "仅新对话生效",
+  "channelRestartNow": "立即重启当前会话",
+  "channelRestarted": "会话已重启，改走 {name}",
+  "@channelRestarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelSavedRestartHint": "渠道已保存；正在进行的会话重启后改走它",
+  "channelSheetTitle": "切换渠道",
+  "channelSheetTitleOf": "{agent} 走哪条路",
+  "@channelSheetTitleOf": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "channelManage": "管理与新增渠道",
+  "channelCurrent": "当前渠道",
+  "channelCurrentLabel": "当前渠道：{label}，点按切换",
+  "@channelCurrentLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "channelSlashLabel": "切换渠道",
+  "channelSlashHint": "在官方登录和自定义渠道之间切换",
+  "channelSignInRow": "自定义渠道 / API Key",
+  "channelSignInRowHint": "第三方中转、聚合站或自己的 Key，和官方登录随时切换",
+  "channelPreset": "快捷预设",
+  "channelPresetHint": "点一下填好地址和模型，所有内容都还能改",
+  "channelNote": "备注（可选）",
+  "channelNoteHint": "比如：公司账号、按量计费",
+  "channelEndpoints": "接口地址",
+  "channelEndpointOf": "{protocol} 地址",
+  "@channelEndpointOf": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      }
+    }
+  },
+  "channelEndpointAdd": "添加其他协议地址",
+  "channelEndpointAddHint": "聚合中转站可以同时填几种协议，同一把 Key 给多个 Agent 复用",
+  "channelModelsHint": "点「拉取模型」从服务商获取，或在下面手动添加",
+  "channelModelsFetch": "拉取模型",
+  "channelModelsEmpty": "还没有模型",
+  "channelModelTypeHint": "手动添加模型名，回车添加",
+  "channelModelAdd": "添加模型",
+  "channelModelsMissing": "至少要一个模型：拉取或手动添加",
+  "channelNeedsAddressAndKey": "先填好地址和 Key",
+  "channelAdvanced": "高级配置",
+  "channelAdvancedHint": "接入方式、分档模型、鉴权头、故障转移、请求头",
+  "channelTransport": "接入方式",
+  "channelSlots": "分档模型（Claude Code）",
+  "channelSlotsHint": "Claude Code 按档位要模型时各用哪个；留空用默认模型",
+  "channelSlotSubagent": "子代理",
+  "channelSlotFast": "快速",
+  "channelOauthFromFile": "登录凭据在本机配置文件里",
+  "channelOauthFromEnv": "登录令牌来自环境变量",
+  "channelOauthFromKeychain": "登录凭据在系统钥匙串里",
+  "channelOauthFromCli": "登录状态由 CLI 报告",
+  "channelKeyLost": "主机上找不到这条渠道的 Key，请重新填写",
+  "channelKeyLostShort": "缺少 API Key",
+  "channelAuthHeader": "鉴权头",
+  "channelAuthAuto": "自动",
+  "channelFallback": "故障转移备选",
+  "channelFallbackHint": "这条连不上时网关依次改用它们，最多 {count} 条",
+  "@channelFallbackHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelHeaders": "自定义请求头",
+  "channelHeadersHint": "随每个请求发给服务商",
+  "channelExtraEnv": "附加环境变量",
+  "channelExtraEnvHint": "启动自定义 ACP 或 CLI Agent 时额外带上",
+  "channelPairAdd": "添加",
+  "channelPairValue": "值",
+  "channelUsers": "启用到哪些 Agent",
+  "channelUsersNote": "开着的 Agent 新对话走这条渠道；走网关时协议不同的 Agent 也能用。",
   "agentSendSteer": "插话中",
   "agentQueued": "排队中",
   "agentCompactedTokens": "已压缩：{before} → {after} tokens",
@@ -4157,7 +4411,7 @@
   "chatDeepSeekKeyMissing": "还没有 DeepSeek API Key",
   "chatOutputLimitReached": "已达单次输出上限",
   "chatTurnBlocked": "本轮已被拦截",
-  "chatTurnEngineRestarted": "引擎重启过，本轮已中断",
+  "chatTurnEngineRestarted": "本轮已中断，或仍在其他引擎进程中运行",
   "chatSignInAgain": "重新登录",
   "chatQuestionsTitle": "有 {count} 个问题想问你",
   "@chatQuestionsTitle": {
@@ -6527,9 +6781,24 @@
   "desktopEnterSends": "按 Enter 发送",
   "desktopEnterSendsHint": "开启后，Enter 发送、Shift+Enter 换行；关闭后，Ctrl/⌘+Enter 发送。",
   "desktopSoundsSection": "声音",
+  "desktopKeyPasteAttachment": "粘贴图片或文件",
+  "desktopDropTitle": "松手添加附件",
+  "desktopDropTitleCount": "松手添加 {count} 个附件",
+  "@desktopDropTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "desktopDropHint": "支持图片和常见文件",
+  "desktopDropImagesOnlyHint": "当前仅支持图片",
+  "desktopFoldersNotSupported": "暂不支持直接附加文件夹",
+  "desktopWindowTrayHardwareRender": "恢复硬件渲染并重启",
   "desktopWindowTrayOpen": "打开",
   "desktopWindowTrayPair": "配对手机",
   "desktopWindowTrayQuit": "退出",
+  "desktopWindowTraySoftwareRender": "使用软件渲染重启",
   "desktopWindowTrayTip": "DSH Go",
   "automaticDiagnosticsRecover": "恢复本地记录",
   "automaticDiagnosticsRecoverHint": "仅恢复本机已有的分析记录，跳过旧故障，不会重新发起请求。",
@@ -9153,6 +9422,50 @@
     }
   },
   "hiveMsgSessionReset": "原会话未恢复，已在新会话继续",
+  "roomSeatActions": "管理成员 {name}",
+  "@roomSeatActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSeatRebind": "重绑新会话",
+  "roomSeatRebindAbout": "清除旧会话绑定，下次发言时开新会话接着做",
+  "roomSeatRebindAgent": "更换为其他 Agent",
+  "roomSeatRebindAgentAbout": "保留席位与历史记录，换另一个在线 Agent 接手",
+  "roomSeatRemove": "移出群聊",
+  "roomSeatRemoveTitle": "移出 {name}？",
+  "@roomSeatRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSeatRemoveBody": "它正在处理的任务会放回看板给其他成员；之前的群内发言记录与它的独立对话都会保留。",
+  "roomSeatRemoveConfirm": "移出",
+  "roomDelete": "删除群",
+  "roomDeleteTitle": "删除群「{title}」？",
+  "@roomDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "roomDeleteBody": "会停止群内正在进行的工作，并删除这个群的讨论记录、任务看板和群内附件；各 Agent 各自的独立对话与工作区文件都会保留。删除后无法恢复。",
+  "roomDeleteConfirm": "删除群",
+  "hivePairSshNode": "配对为电脑节点",
+  "hivePairSshNodeAbout": "直接配对该主机上的 Agent 服务，无须经过 SSH 也能跨设备互通",
+  "hivePairSshNodeDone": "已配对 {name}",
+  "@hivePairSshNodeDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hostDetailsConnectionType": "连接方式",
   "hostDetailsSshNetworkHint": "通过 SSH 隧道连接。此连接不提供 LAN / P2P 路径检测或延迟测量。",
   "hubSessionDetails": "对话详情",
@@ -10025,6 +10338,10 @@
   "localeSystem": "跟随系统",
   "localeZh": "简体中文",
   "localeEn": "English",
+  "localeJa": "日本語",
+  "localeRu": "Русский",
+  "localeEs": "Español",
+  "localeKo": "한국어",
   "localEnvChooseTitle": "DSH 在哪里运行？",
   "localEnvChooseMessage": "之后可以在设置里更改",
   "localEnvThisPhoneDetail": "存储约 {storage} MB · 内存约 {memory} MB",
@@ -14671,6 +14988,10 @@
   "remotePasswordStorageHelpIos": "只保存在这台手机上，由系统钥匙串加密",
   "remoteKeyStorageHelpIos": "只保存在这台手机上，由系统钥匙串加密。支持 Ed25519、RSA、ECDSA",
   "remotePrivateKey": "私钥",
+  "remotePrivateKeySavedKeep": "已保存私钥（留空保持不变）",
+  "remotePasswordSavedKeep": "已保存密码（留空保持不变）",
+  "remotePassphraseSavedKeep": "已保存私钥密码（留空保持不变）",
+  "remoteAttachTokenSavedKeep": "已保存登录令牌（留空保持不变）",
   "remoteShow": "显示",
   "remoteImportKeyFile": "从文件导入",
   "remotePrivateKeyPassword": "私钥密码（可选）",
@@ -15552,6 +15873,7 @@
   "searchNeedsSlimShown": "已在精简模式里收起",
   "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛",
   "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限",
+  "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道",
   "selfUpdateTransport": "安装路线",
   "selfUpdateSystem": "正常安装（默认）",
   "selfUpdateShizuku": "Shizuku",
@@ -17052,7 +17374,7 @@
   "stateAlertTurnDone": "这一轮已完成",
   "stateAlertOutputLimit": "已结束 · 达到单次输出长度上限",
   "stateAlertTurnBlocked": "这一轮被拦截了",
-  "stateAlertEngineRestarted": "已中断 · 引擎重启过",
+  "stateAlertEngineRestarted": "已中断 · 本轮未正常结束",
   "stateAlertMissingKey": "出错了 · 还没有配置密钥",
   "stateAlertTurnFailed": "这一轮出错了",
   "stateRunCommand": "运行命令",

@@ -24,6 +24,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../desktop/clipboard_attachments.dart';
+import '../../desktop/platform.dart';
+import '../../desktop/ui/file_drop_overlay.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/hive_state.dart';
@@ -45,6 +48,7 @@ import 'hive_map.dart' show HiveTint;
 import 'hive_mode_badge.dart';
 import 'hive_page.dart' show HivePage, hiveClockProvider;
 import 'hive_panel.dart' show openHiveSession;
+import 'room_actions.dart';
 import 'room_dock.dart';
 import 'room_live.dart' show roomSpan;
 import 'room_made.dart';
@@ -71,6 +75,8 @@ class RoomPage extends ConsumerStatefulWidget {
 class _RoomPageState extends ConsumerState<RoomPage> {
   late final Timer _clock;
   final _line = FocusNode();
+  final _draft = TextEditingController();
+  final _composer = GlobalKey();
   final _side = GlobalKey<RoomSideSheetState>();
   final _dial = GlobalKey();
 
@@ -94,7 +100,62 @@ class _RoomPageState extends ConsumerState<RoomPage> {
   void dispose() {
     _clock.cancel();
     _line.dispose();
+    _draft.dispose();
     super.dispose();
+  }
+
+  void _addHiveAttachments(HiveAttachmentLimits limits, List<DraftAttachment> picked, {String? problem}) {
+    final (:ok, problem: said) = admitHiveDrafts(limits, _files, picked, problem: problem);
+    if (ok.isNotEmpty) {
+      Feel.tick();
+      setState(() => _files.addAll(ok));
+    }
+    if (said != null) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(said)));
+    }
+  }
+
+  Future<bool> _pasteDesktop(HiveAttachmentLimits limits) async {
+    final roomId = widget.room;
+    final big = appL10n.hiveFilesTooBig(hiveFileSize(limits.maxFileBytes));
+    final picked = await readDesktopClipboardAttachments(
+      ref.read(desktopClipboardProvider),
+      limit: limits.maxFiles - _files.length,
+      heldBytes: totalAttachmentBytes(_files),
+      maxFile: limits.maxFileBytes,
+      maxImage: limits.maxFileBytes,
+      maxTotal: limits.maxMessageBytes,
+      maxCount: limits.maxFiles,
+      countLimitMessage: appL10n.hiveFilesTooMany(limits.maxFiles),
+      imageLimitMessage: big,
+      fileLimitMessage: big,
+      totalLimitMessage: big,
+    );
+    if (picked == null) return false;
+    if (!mounted || widget.room != roomId) return true;
+    _addHiveAttachments(limits, picked.attachments, problem: picked.problem);
+    return true;
+  }
+
+  Future<void> _dropFiles(HiveAttachmentLimits limits, List<String> paths) async {
+    if (paths.isEmpty) return;
+    final roomId = widget.room;
+    final big = appL10n.hiveFilesTooBig(hiveFileSize(limits.maxFileBytes));
+    final picked = await readAttachmentFilePaths(
+      paths,
+      limit: limits.maxFiles - _files.length,
+      heldBytes: totalAttachmentBytes(_files),
+      maxFile: limits.maxFileBytes,
+      maxImage: limits.maxFileBytes,
+      maxTotal: limits.maxMessageBytes,
+      maxCount: limits.maxFiles,
+      countLimitMessage: appL10n.hiveFilesTooMany(limits.maxFiles),
+      imageLimitMessage: big,
+      fileLimitMessage: big,
+      totalLimitMessage: big,
+    );
+    if (!mounted || widget.room != roomId) return;
+    _addHiveAttachments(limits, picked.attachments, problem: picked.problem);
   }
 
   @override
@@ -198,12 +259,19 @@ class _RoomPageState extends ConsumerState<RoomPage> {
                         ),
                       Expanded(
                         child: HiveInput(
+                          key: _composer,
+                          controller: _draft,
                           height: 40,
                           bare: true,
                           focusNode: _line,
                           sendEmpty: _files.isNotEmpty,
+                          onDesktopPaste: isDesktop && limits != null ? () => _pasteDesktop(limits) : null,
+                          hasDesktopClipboardAttachment: isDesktop && limits != null
+                              ? () => ref.read(desktopClipboardProvider).hasAttachment()
+                              : null,
                           hint: hiveSayTo(l10n, to == null ? l10n.hiveEverybody : hiveSeatName(to)),
                           onSend: (text) async {
+                            final sentFiles = List.of(_files);
                             final sent = await hiveTry(
                               context,
                               () => watch.say(
@@ -211,7 +279,7 @@ class _RoomPageState extends ConsumerState<RoomPage> {
                                 text.isEmpty ? l10n.hiveFilesOnly : text,
                                 to: to?.id,
                                 attachments: [
-                                  for (final file in _files)
+                                  for (final file in sentFiles)
                                     (
                                       name: file.name,
                                       mediaType: file.mediaType ?? 'application/octet-stream',
@@ -220,7 +288,7 @@ class _RoomPageState extends ConsumerState<RoomPage> {
                                 ],
                               ),
                             );
-                            if (sent && mounted) setState(_files.clear);
+                            if (sent && mounted) setState(() => _files.removeWhere(sentFiles.contains));
                             return sent;
                           },
                         ),
@@ -234,9 +302,14 @@ class _RoomPageState extends ConsumerState<RoomPage> {
         ),
     ];
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: dshSystemOverlay(theme.brightness),
-      child: HiveBackdrop(
+    return DesktopDropOverlay(
+      enabled: watch != null && limits != null,
+      onDrop: (paths) {
+        if (limits != null) unawaited(_dropFiles(limits, paths));
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: dshSystemOverlay(theme.brightness),
+        child: HiveBackdrop(
         // On a phone everything else about the room is at the side, a pull to the left away.
         child: RoomSideSheet(
           key: _side,
@@ -255,6 +328,13 @@ class _RoomPageState extends ConsumerState<RoomPage> {
                     _side.currentState?.close();
                     setState(() => _to = seat);
                     _line.requestFocus();
+                  },
+                  onSeatRemoved: (seat) {
+                    if (_to == seat && mounted) setState(() => _to = null);
+                  },
+                  onDeleted: () {
+                    _side.currentState?.close();
+                    if (mounted) Navigator.of(context).maybePop();
                   },
                 ),
           child: Scaffold(
@@ -308,6 +388,7 @@ class _RoomPageState extends ConsumerState<RoomPage> {
           ),
         ),
       ),
+      ),
     );
   }
 
@@ -320,12 +401,13 @@ class _RoomPageState extends ConsumerState<RoomPage> {
   /// Who is in the room and what each is at. A tap goes to that one's conversation; the key at
   /// the end of a row makes the next words that one's.
   Future<void> _members(HiveModel model, HiveRoom room) async {
-    final picked = await showAppSheet<({HiveCell? enter, String? sayTo})>(
+    final picked = await showAppSheet<({HiveCell? enter, String? sayTo, bool deleted})>(
       context,
       isScrollControlled: true,
       builder: (context) => Consumer(
         builder: (context, ref, _) {
           final l10n = context.l10n;
+          final theme = Theme.of(context);
           final liveModel = ref.watch(hiveProvider);
           final liveRoom = liveModel.room(room.id) ?? room;
           final now = ref.read(hiveClockProvider)();
@@ -351,10 +433,10 @@ class _RoomPageState extends ConsumerState<RoomPage> {
                             syntheticBypass: hiveSeatSyntheticBypass(liveRoom, cell),
                             onTap: cell.device < 0
                                 ? null
-                                : () => Navigator.of(context).pop((enter: cell, sayTo: null)),
+                                : () => Navigator.of(context).pop((enter: cell, sayTo: null, deleted: false)),
                             onSayTo: liveRoom.source.watch == null
                                 ? null
-                                : () => Navigator.of(context).pop((enter: null, sayTo: seat.id)),
+                                : () => Navigator.of(context).pop((enter: null, sayTo: seat.id, deleted: false)),
                             onModeTap: liveRoom.source.watch == null || cell.device < 0 || cell.isYou
                                 ? null
                                 : () => unawaited(
@@ -367,7 +449,48 @@ class _RoomPageState extends ConsumerState<RoomPage> {
                                       onApply: (next) => setHiveSeatMode(liveRoom, seat.id, next),
                                     ),
                                   ),
+                            onManage: liveRoom.source.watch == null || cell.isYou
+                                ? null
+                                : () => unawaited(
+                                    showHiveSeatActionsSheet(
+                                      context,
+                                      room: liveRoom,
+                                      model: liveModel,
+                                      seat: seat,
+                                      cell: cell,
+                                    ).then((removed) {
+                                      if (removed && _to == seat.id && mounted) setState(() => _to = null);
+                                    }),
+                                  ),
                           ),
+                      if (liveRoom.source.watch != null)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                          child: HivePane(
+                            key: const ValueKey('room-members-delete-button'),
+                            onTap: () => unawaited(
+                              confirmDeleteHiveRoom(context, liveRoom).then((deleted) {
+                                if (deleted && context.mounted) {
+                                  Navigator.of(context).pop((enter: null, sayTo: null, deleted: true));
+                                }
+                              }),
+                            ),
+                            label: l10n.roomDelete,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                              child: Row(
+                                spacing: 10,
+                                children: [
+                                  Icon(AppIcons.delete, size: 15, color: theme.colorScheme.error),
+                                  Text(
+                                    l10n.roomDelete,
+                                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.error),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -378,6 +501,10 @@ class _RoomPageState extends ConsumerState<RoomPage> {
       ),
     );
     if (picked == null || !mounted) return;
+    if (picked.deleted) {
+      unawaited(Navigator.of(context).maybePop());
+      return;
+    }
     if (picked.enter case final cell?) return _enter(model, room, cell);
     setState(() => _to = picked.sayTo);
     _line.requestFocus();
