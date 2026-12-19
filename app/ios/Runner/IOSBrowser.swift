@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 import UIKit
 import WebKit
 
@@ -126,9 +127,11 @@ final class IOSBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
   private func approve(_ url: URL, _ request: IOSPhoneRequest) async -> Bool {
     guard let host = url.host?.lowercased() else { return false }
     if approvedHosts.contains(host) { return true }
+    let resolved = Self.resolve(host.trimmingCharacters(in: CharacterSet(charactersIn: "[]"))).map { $0.text }
+    let addresses = resolved.isEmpty ? "" : "\n→ \(resolved.joined(separator: "、"))"
     let allowed = await actions.confirm(
       request, title: "允许 AI 操作这个网站？",
-      detail: "\(host)\n\nAI 可以读取这个网站的页面、点击和填写内容，到这一轮引擎结束为止。密码和支付信息它碰不到，要由你自己填。")
+      detail: "\(host)\(addresses)\n\nAI 可以读取这个网站的页面、点击和填写内容，到这一轮引擎结束为止。密码和支付信息它碰不到，要由你自己填。")
     if allowed { approvedHosts.insert(host) }
     return allowed
   }
@@ -214,12 +217,13 @@ final class IOSBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
   // MARK: Where it can go
 
   private func allowedURL(_ value: String?) -> URL? {
-    guard let value, let url = URL(string: value), Self.allowed(url) else { return nil }
+    guard let value, let url = URL(string: value), Self.allowed(url), Self.resolvesToPublic(url) else { return nil }
     return url
   }
 
   /// Not this phone or its network: a page, or a model reading one, mustn't reach the engine's
-  /// own port or a router. A name that resolves to such an address isn't caught here.
+  /// own port or a router. Literal addresses are classified here; [resolvesToPublic] checks
+  /// where a host name actually resolves before a load is allowed.
   static func allowed(_ url: URL) -> Bool {
     guard ["http", "https"].contains(url.scheme?.lowercased() ?? ""), url.user == nil, url.password == nil,
       let raw = url.host?.lowercased()
@@ -235,13 +239,73 @@ final class IOSBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
       // Any shape of number that a browser reads as an IPv4 address.
       let octets = parts.compactMap { Int($0) }
       guard parts.count == 4, octets.count == 4, octets.allSatisfy({ (0...255).contains($0) }) else { return false }
-      switch (octets[0], octets[1]) {
-      case (0, _), (10, _), (127, _), (169, 254), (192, 168): return false
-      case (172, 16...31), (100, 64...127): return false
-      default: return true
-      }
+      return publicIPv4(octets.map { UInt8($0) })
     }
     return true
+  }
+
+  private static func publicIPv4(_ b: [UInt8]) -> Bool {
+    guard b.count == 4 else { return false }
+    switch (b[0], b[1]) {
+    case (0, _), (10, _), (127, _), (169, 254), (192, 168): return false
+    case (172, 16...31), (100, 64...127): return false
+    default: return b[0] < 224
+    }
+  }
+
+  private static func publicIPv6(_ b: [UInt8]) -> Bool {
+    guard b.count == 16 else { return false }
+    if b.allSatisfy({ $0 == 0 }) || (b[0..<15].allSatisfy({ $0 == 0 }) && b[15] == 1) { return false }
+    if b[0] == 0xfe && (b[1] & 0xc0) == 0x80 { return false } // fe80::/10
+    if (b[0] & 0xfe) == 0xfc { return false }                  // fc00::/7
+    if b[0] == 0xff { return false }                           // multicast
+    if b[0..<10].allSatisfy({ $0 == 0 }) && b[10] == 0xff && b[11] == 0xff { return false } // v4-mapped
+    return true
+  }
+
+  private static func publicAddress(_ info: UnsafeMutablePointer<addrinfo>) -> Bool {
+    switch info.pointee.ai_family {
+    case AF_INET:
+      let address = info.pointee.ai_addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1).pointee.sin_addr
+      let bytes = withUnsafeBytes(of: address) { Array($0) }
+      return publicIPv4(bytes)
+    case AF_INET6:
+      let address = info.pointee.ai_addr.withMemoryRebound(to: sockaddr_in6.self, capacity: 1).pointee.sin6_addr
+      let bytes = withUnsafeBytes(of: address) { Array($0) }
+      return publicIPv6(bytes)
+    default:
+      return false
+    }
+  }
+
+  /// What [host] resolves to right now, each with whether it is a public address.
+  private static func resolve(_ host: String) -> [(text: String, isPublic: Bool)] {
+    var hints = addrinfo()
+    hints.ai_family = AF_UNSPEC
+    hints.ai_socktype = SOCK_STREAM
+    var result: UnsafeMutablePointer<addrinfo>?
+    guard getaddrinfo(host, nil, &hints, &result) == 0, let first = result else { return [] }
+    defer { freeaddrinfo(first) }
+    var out: [(text: String, isPublic: Bool)] = []
+    var node: UnsafeMutablePointer<addrinfo>? = first
+    while let info = node {
+      var text = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+      if getnameinfo(info.pointee.ai_addr, info.pointee.ai_addrlen, &text, socklen_t(text.count), nil, 0,
+                     NI_NUMERICHOST) == 0
+      {
+        out.append((String(cString: text), publicAddress(info)))
+      }
+      node = info.pointee.ai_next
+    }
+    return out
+  }
+
+  /// Refuses a host whose name resolves to loopback, a LAN address or an otherwise non-public one.
+  static func resolvesToPublic(_ url: URL) -> Bool {
+    guard let host = url.host?.lowercased(), !host.isEmpty else { return false }
+    let raw = host.trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
+    let found = resolve(raw)
+    return !found.isEmpty && found.allSatisfy { $0.isPublic }
   }
 
   // MARK: WKNavigationDelegate
@@ -257,6 +321,10 @@ final class IOSBrowser: NSObject, WKNavigationDelegate, WKUIDelegate {
     }
     guard Self.allowed(url) else {
       notes.append("拦下了一次跳转：\(url.scheme ?? "")://\(url.host ?? "")")
+      return decisionHandler(.cancel, preferences)
+    }
+    guard Self.resolvesToPublic(url) else {
+      notes.append("拦下了一次跳转：\(url.host ?? "") 解析到本机或内网地址")
       return decisionHandler(.cancel, preferences)
     }
     // Leaving for another site takes the user's say, unless the user is the one driving.

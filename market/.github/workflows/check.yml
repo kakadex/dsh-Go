@@ -24,7 +24,7 @@ jobs:
       head: ${{ steps.resolve.outputs.head }}
       pr: ${{ steps.resolve.outputs.pr }}
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         id: resolve
         with:
           script: |
@@ -36,17 +36,17 @@ jobs:
             if(pr.base.ref!=='main'||pr.base.repo.full_name!==context.repo.owner+'/'+context.repo.repo) throw new Error('Expected an open PR to main');
             core.setOutput('pr',String(n));core.setOutput('head',pr.head.sha);core.setOutput('base',pr.base.sha);
       # Only trusted base scripts/dependencies run with a token. Never checkout PR code.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ steps.resolve.outputs.base }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         id: entry
         env:
           PR_NUMBER: ${{ steps.resolve.outputs.pr }}
@@ -70,7 +70,7 @@ jobs:
             await fs.writeFile(entry.path, entry.bytes);
             core.setOutput('eligible', 'true');
       - run: npm run build
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         if: always() && steps.resolve.outputs.head != ''
         env:
           RESULT: ${{ job.status }}
@@ -87,7 +87,7 @@ jobs:
       pull-requests: write
       actions: write
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         env:
           CHECKED_HEAD: ${{ needs.catalog.outputs.head }}
           PR_NUMBER: ${{ needs.catalog.outputs.pr }}

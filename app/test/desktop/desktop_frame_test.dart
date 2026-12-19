@@ -353,6 +353,8 @@ void main() {
     final wasActive = UsageBuild.active;
     UsageBuild.active = true;
     addTearDown(() => UsageBuild.active = wasActive);
+    // The upgrade toast is owed to an opted-in install; statistics are off by default here.
+    SharedPreferences.setMockInitialValues({UsageStatsController.enabledKey: true});
 
     useDesktop(tester, const Size(1180, 760));
     mockClipboard(tester);

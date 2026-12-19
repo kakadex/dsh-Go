@@ -19,7 +19,8 @@ class L10nJa extends L10n {
   String get a11yRestoreNeedsGrant => '権限が必要';
 
   @override
-  String get a11yRestoreNotice => '有効にすると、システム設定でユーザー補助をオフにしても自動で再びオンになります。スマホ操作を停止したい場合は DSH Go 内でオフにしてください。';
+  String get a11yRestoreNotice =>
+      '有効にすると、ユーザー補助がシステムから切断されたときに自動で復元します。システム設定で自分でオフにした場合は、DSH Go でスマホ操作を再びオンにするまで戻しません。';
 
   @override
   String get a11yRestoreForceStop => '強制停止された場合は、DSH Go を開き直すと復元されます。';
@@ -26654,11 +26655,11 @@ class L10nJa extends L10n {
       'エンジンが端末上で動作してもモデル自体はオフラインとは限りません。クラウドモデル、リモートホスト、サードパーティ製プラグインはそれぞれのサービスへデータを送信する場合があり、画面読み取り等をオンにすると関連内容がモデルに送信されることがあります。';
 
   @override
-  String get shellUsagePrivacyStats => '匿名の利用統計はデフォルトでオンです（チャット・ファイル・アカウント情報は含みません）。「設定 › プライバシーと共有」からオフにできます。';
+  String get shellUsagePrivacyStats => '匿名の利用統計はデフォルトでオフです。「設定 › プライバシーと共有」からオンにできます。チャット・ファイル・アカウント情報は含みません。';
 
   @override
   String get shellUsagePrivacyAndroid =>
-      '匿名統計をオフにしても、Androidでは基本的な日次アクティブ数を送信します。文字認識とQRペアリングにはGoogle ML Kitを使用しており、そのSDKが独自にGoogleへ統計を送信する場合があります（このスイッチでは制御できません）。';
+      '文字認識とQRペアリングにはGoogle ML Kitを使用しており、そのSDKが独自にGoogleへ統計を送信する場合があります（このスイッチでは制御できません）。';
 
   @override
   String get shellSearchChats => 'チャットを検索';
@@ -34131,7 +34132,7 @@ class L10nJa extends L10n {
   String get usageUpgradeOff => 'オフにする';
 
   @override
-  String get usageStatsAndroidFooter => '匿名の機能統計を送信します（チャット、ファイル、アカウント情報は含みません）。オフにするとAndroidでは基本的な日次アクティブ数のみを集計します。';
+  String get usageStatsAndroidFooter => '匿名の機能統計を送信します（チャット、ファイル、アカウント情報は含みません）。オフにすると何も集計・送信しません。';
 
   @override
   String viewArtifactSaved(String value) {

@@ -277,6 +277,36 @@ class UpdateSources {
   final bool useGithubApi;
   final List<UpdateMirror> mirrors;
 
+  /// Whether [url] may be downloaded as a release asset. A manifest (or a
+  /// compromised feed) must not be able to point the downloader at plaintext
+  /// HTTP or at an arbitrary host: only GitHub's release hosts, the configured
+  /// feed/channel, or the configured mirrors are trusted.
+  bool isTrustedAssetUrl(Uri url) {
+    if (url.userInfo.isNotEmpty) return false;
+    final host = url.host.toLowerCase();
+    // Loopback over plain HTTP is the local test/dev server; a real release is never served there.
+    if (url.scheme == 'http' && (host == '127.0.0.1' || host == 'localhost' || host == '::1')) return true;
+    if (url.scheme != 'https') return false;
+    if (host == 'github.com' || host == 'objects.githubusercontent.com' || host == 'release-assets.githubusercontent.com') {
+      return true;
+    }
+    bool sameOrigin(Uri base) =>
+        url.scheme == base.scheme && url.host.toLowerCase() == base.host.toLowerCase() && url.port == base.port;
+    if (feed case final f? when sameOrigin(f)) return true;
+    if (channel != null && channel!.covers(url)) return true;
+    for (final mirror in mirrors) {
+      if (mirror.prefix case final p?) {
+        final base = Uri.tryParse(p);
+        if (base != null && sameOrigin(base)) return true;
+      }
+      if (mirror.releases case final r?) {
+        final base = Uri.tryParse(r);
+        if (base != null && sameOrigin(base) && url.path.startsWith(base.path)) return true;
+      }
+    }
+    return false;
+  }
+
   List<UpdateEndpoint> metadataEndpoints({String? preferred}) {
     final manifests = [
       if (feed case final feed?) UpdateEndpoint(id: 'feed', kind: EndpointKind.manifest, url: feed, mirrorId: null),
@@ -308,6 +338,7 @@ class UpdateSources {
     final seen = <Uri>{};
     final out = <DownloadUrl>[];
     for (final url in urls) {
+      if (!isTrustedAssetUrl(url)) continue;
       if (url.host != 'github.com') {
         if (seen.add(url)) {
           final channel = this.channel;

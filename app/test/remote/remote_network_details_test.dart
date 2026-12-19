@@ -74,7 +74,10 @@ class _InspectableLink extends HostLink implements NetworkInspectableHostLink {
 void main() {
   setUp(() {
     AppLocale.use(AppLocale.zhCN);
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: _host.encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: _host.encode(),
+      'remote_auto_connect_on_startup': true,
+    });
   });
 
   test('the host link subscription sees a broadcast scheduled during the initial snapshot', () async {

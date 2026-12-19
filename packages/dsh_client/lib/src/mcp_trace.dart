@@ -1,12 +1,14 @@
 import 'json.dart';
 
-// These management replies can repeat a draft, legacy inline credentials or
-// authorization URLs. Hide only these RPCs and their full snapshot shapes;
-// no stream-id cache is needed to protect late frames after cancellation.
+// RPC arguments and results may carry credentials, prompts or terminal input.
+// The trace keeps only the endpoint and the frame's bookkeeping; payloads are
+// always replaced. These management replies can repeat a draft, legacy inline
+// credentials or authorization URLs, so their full snapshot shapes are hidden
+// too; no stream-id cache is needed to protect late frames after cancellation.
 Object? redactMcpTrace(String channel, Object? value) {
   final frame = asMap(value);
   if (frame == null) return value;
-  if (channel == 'rpc' && _privateRpc.contains(frame['method'] ?? frame['endpoint'])) {
+  if (channel == 'rpc') {
     return {
       for (final entry in frame.entries)
         entry.key: const {'payload', 'args', 'body'}.contains(entry.key) ? '<redacted>' : entry.value,

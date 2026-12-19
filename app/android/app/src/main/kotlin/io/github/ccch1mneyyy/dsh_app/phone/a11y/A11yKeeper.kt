@@ -23,11 +23,56 @@ import io.github.ccch1mneyyy.dsh_app.phone.PhoneControl
  */
 object A11yKeeper {
     private const val TAG = "DshA11yKeeper"
+    private const val PREFS = "dsh_a11y_keeper"
+    private const val KEY_REVOKED = "revoked_by_user"
 
     /** Between taking the service out and putting it back: the system must see both. */
     private const val REBIND_GAP_MS = 1_000L
 
     private var plan: KeeperPlan? = null
+
+    /** The list our own last Settings write put there; its echo in the observer is not a user change. */
+    @Volatile private var lastOwnList: String? = null
+    @Volatile private var lastSeenListed: Boolean? = null
+    @Volatile private var lastSeenMaster: Boolean? = null
+
+    private fun prefs(context: Context) =
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private fun masterOn(app: Context): Boolean =
+        Settings.Secure.getInt(app.contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, 0) == 1
+
+    /** A revocation made in system Settings stays in force until the person turns the service back on. */
+    fun revoked(context: Context): Boolean = prefs(context).getBoolean(KEY_REVOKED, false)
+
+    /** The person switched phone control on in the app: let the keeper try again. */
+    fun forgetRevocation(context: Context) {
+        prefs(context).edit().putBoolean(KEY_REVOKED, false).apply()
+    }
+
+    /**
+     * Called from the Settings observer before the next [check]. Turning our service off — or
+     * turning accessibility off — from system Settings is an explicit revocation and must not be
+     * undone; a list change that leaves us alone (another app's service) is not.
+     */
+    @Synchronized
+    fun observeExternalChange(context: Context) {
+        val app = context.applicationContext
+        if (!PhoneControl.switchedOn(app)) return
+        val plan = plan ?: KeeperPlan(app.packageName, PhoneA11yService::class.java.name).also { plan = it }
+        val list = read(app)
+        if (list == lastOwnList) return
+        val nowListed = plan.listed(list)
+        val nowMaster = masterOn(app)
+        val wasListed = lastSeenListed
+        val wasMaster = lastSeenMaster
+        lastSeenListed = nowListed
+        lastSeenMaster = nowMaster
+        if ((wasListed == true && !nowListed) || (wasMaster == true && !nowMaster)) {
+            prefs(app).edit().putBoolean(KEY_REVOKED, true).apply()
+            plan.next(false, false, null, false, SystemClock.elapsedRealtime())
+        }
+    }
 
     fun granted(context: Context): Boolean =
         context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
@@ -44,7 +89,15 @@ object A11yKeeper {
         val on = PhoneControl.switchedOn(app)
         val connected = PhoneA11yService.isConnected()
         val granted = on && !connected && granted(app)
-        val list = if (granted) read(app) else null
+        val list = read(app)
+        lastSeenListed = if (connected) true else plan.listed(list)
+        lastSeenMaster = masterOn(app) || connected
+        if (connected) forgetRevocation(app)
+        if (on && granted(app) && !connected && revoked(app)) {
+            // The person turned it off in system Settings: stay off, do not re-add or rebind.
+            plan.next(false, false, null, false, SystemClock.elapsedRealtime())
+            return false
+        }
         val step = plan.next(on, granted, list, connected, SystemClock.elapsedRealtime())
         try {
             when (step) {
@@ -73,7 +126,11 @@ object A11yKeeper {
         synchronized(PhoneControl.keeperSwitchLock) {
             if (!PhoneControl.switchedOn(app) || !granted(app)) return@synchronized false
             val current = read(app)
-            write(app, if (enable) plan.withMe(current) else plan.withoutMe(current), enable)
+            val next = if (enable) plan.withMe(current) else plan.withoutMe(current)
+            // Our own writes are not an outside change; remember the exact list they leave behind.
+            lastOwnList = next
+            lastSeenListed = plan.listed(next)
+            write(app, next, enable)
             true
         }
 

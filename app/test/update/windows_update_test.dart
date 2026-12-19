@@ -108,12 +108,26 @@ void main() {
   });
 
   group('WindowsUpdateInstaller + AppUpdateController', () {
-    test('inspect validates PE MZ header and rejects corrupt payloads', () async {
+    test('inspect uses the native Authenticode + ProductVersion result and rejects invalid payloads', () async {
       final good = File('${dir.path}/setup.exe')..writeAsBytesSync([0x4D, 0x5A, 0x90, 0x00]);
+      final unsigned = File('${dir.path}/unsigned.exe')..writeAsBytesSync([0x4D, 0x5A, 0x90, 0x00]);
       final bad = File('${dir.path}/corrupt.exe')..writeAsBytesSync([0x00, 0x00, 0x01, 0x02]);
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method != 'inspectDesktopInstaller') return null;
+        final path = (call.arguments as Map)['path'] as String;
+        if (path == good.path) return {'valid': true, 'signatureValid': true, 'versionName': '2.1.1'};
+        if (path == unsigned.path) return {'valid': true, 'signatureValid': false, 'versionName': '2.1.1'};
+        return {'valid': false, 'signatureValid': false};
+      });
       final installer = WindowsUpdateInstaller(currentVersion: '2.1.1+1', onQuit: () async {});
 
-      expect((await installer.inspect(good.path)).valid, isTrue);
+      final signed = await installer.inspect(good.path);
+      expect(signed.valid, isTrue);
+      expect(signed.signatureMatches, isTrue, reason: 'trusted Authenticode is required for an update');
+      expect(signed.versionName, '2.1.1', reason: 'the version comes from the real ProductVersion resource');
+      final untrusted = await installer.inspect(unsigned.path);
+      expect(untrusted.valid, isTrue);
+      expect(untrusted.signatureMatches, isFalse);
       expect((await installer.inspect(bad.path)).valid, isFalse);
     });
 
@@ -151,6 +165,7 @@ void main() {
             'exePath': r'C:\Users\Tester\AppData\Local\Programs\DSH Go\dsh_go.exe',
             'freeBytes': 10 * 1024 * 1024 * 1024,
           },
+          'inspectDesktopInstaller' => {'valid': true, 'signatureValid': true, 'versionName': '2.2.0'},
           'launchDesktopInstaller' => true,
           _ => null,
         };

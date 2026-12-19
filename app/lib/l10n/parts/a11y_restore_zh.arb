@@ -2,7 +2,7 @@
   "a11yRestoreTitle": "自动恢复无障碍",
   "searchKwA11yRestore": "无障碍,恢复,重连,自动恢复,掉线,授权,ADB,Shizuku,Sui,root",
   "a11yRestoreNeedsGrant": "需要授权",
-  "a11yRestoreNotice": "开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Go 里关。",
+"a11yRestoreNotice": "开启后，无障碍被系统断开时会自动恢复；如果你在系统设置里主动关掉，不会自动打开，直到你在 DSH Go 里重新开启手机操控。",
   "a11yRestoreForceStop": "被强制停止后，重新打开 DSH Go 才能恢复。",
   "a11yRestoreGrant": "授权并开启",
   "a11yRestoreGrantShizuku": "通过 Shizuku 授予",

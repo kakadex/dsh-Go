@@ -21,6 +21,12 @@ struct LaunchResult {
   std::string error_message;
 };
 
+struct InspectResult {
+  bool valid = false;
+  bool signature_valid = false;
+  std::string version_name;
+};
+
 // Reads HKCU\Software\Microsoft\Windows\CurrentVersion\Run\DSHGo.
 bool GetAutoStart();
 
@@ -31,10 +37,15 @@ bool SetAutoStart(bool enabled, const std::wstring& exe_path);
 InstallInfo GetInstallInfo(const std::wstring& exe_path);
 
 // Validates a downloaded Inno Setup installer (.exe with PE MZ header) and
-// launches it detached from the running app.
+// launches it detached from the running app. The file must carry a valid
+// Authenticode signature from a trusted publisher; unsigned updates are refused.
 LaunchResult LaunchInstaller(const std::wstring& installer_path,
                              bool silent,
                              const std::wstring& install_dir);
+
+// Real checks for a downloaded desktop installer: PE, Authenticode trust, and
+// the ProductVersion resource.
+InspectResult InspectInstaller(const std::wstring& installer_path);
 
 // Opens Windows Explorer with |target_path| selected (used for portable zip
 // update handoff).

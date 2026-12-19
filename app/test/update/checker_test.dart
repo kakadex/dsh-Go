@@ -48,7 +48,9 @@ void main() {
     test('downloads: each GitHub URL through every mirror, preferred mirror first, others as they are', () {
       final asset = Uri.parse('https://github.com/kakadex/dsh-Go/releases/download/v1.2.0/a.apk');
       final cdn = Uri.parse('https://cdn.example.com/a.apk');
-      final urls = sources.downloadUrls([cdn, asset, asset], preferredMirror: 'm1');
+      // A non-GitHub asset host is trusted only when it is the configured feed origin.
+      final withCdnFeed = UpdateSources(feed: Uri.parse('https://cdn.example.com/update.json'), mirrors: _mirrors);
+      final urls = withCdnFeed.downloadUrls([cdn, asset, asset], preferredMirror: 'm1');
       expect(urls.map((u) => u.url.toString()), [
         'https://cdn.example.com/a.apk',
         'https://mirror-one.example/$asset',
@@ -57,6 +59,21 @@ void main() {
       ]);
       expect(urls.map((u) => u.mirrorId), [null, 'm1', 'github', 'm2']);
       expect(urls[1].label, 'mirror-one.example');
+    });
+
+    test('downloads: asset URLs on an untrusted host or plaintext HTTP are dropped', () {
+      final asset = Uri.parse('https://github.com/kakadex/dsh-Go/releases/download/v1.2.0/a.apk');
+      final urls = sources.downloadUrls([
+        Uri.parse('https://evil.example/a.apk'),
+        Uri.parse('http://github.com/kakadex/dsh-Go/releases/download/v1.2.0/a.apk'),
+        asset,
+      ]);
+      expect(urls.map((u) => u.url.toString()), [
+        '$asset',
+        'https://mirror-one.example/$asset',
+        'https://mirror-two.example/$asset',
+      ]);
+      expect(urls.every((u) => u.url.host != 'evil.example' && u.url.scheme == 'https'), isTrue);
     });
   });
 

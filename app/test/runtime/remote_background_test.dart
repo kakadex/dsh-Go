@@ -126,7 +126,10 @@ void main() {
   });
 
   test('arms only after the remote link connects, keeps recovery armed, then releases', () async {
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: _host.encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: _host.encode(),
+      'remote_auto_connect_on_startup': true,
+    });
     final signals = <bool>[];
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(_channel, (call) async {
@@ -173,7 +176,10 @@ void main() {
     HttpOverrides.global = null;
     addTearDown(() => HttpOverrides.global = previousOverrides);
 
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: _host.encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: _host.encode(),
+      'remote_auto_connect_on_startup': true,
+    });
     final calls = <String>[];
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(_channel, (call) async {
@@ -238,7 +244,10 @@ void main() {
     HttpOverrides.global = null;
     addTearDown(() => HttpOverrides.global = previousOverrides);
 
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: _host.encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: _host.encode(),
+      'remote_auto_connect_on_startup': true,
+    });
     final calls = <String>[];
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(_channel, (call) async {
@@ -295,7 +304,10 @@ void main() {
     HttpOverrides.global = null;
     addTearDown(() => HttpOverrides.global = previousOverrides);
 
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: _host.encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: _host.encode(),
+      'remote_auto_connect_on_startup': true,
+    });
     final calls = <String>[];
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(_channel, (call) async {

@@ -38,7 +38,11 @@ void main() {
       });
       SharedPreferences.setMockInitialValues({});
       final previous = SharedPreferencesStorePlatform.instance;
-      final store = _Preferences({'flutter.$remoteKey': remoteView});
+      final store = _Preferences({
+        'flutter.$remoteKey': remoteView,
+        // The restarted container restores the remote host only after an explicit opt-in.
+        'flutter.remote_auto_connect_on_startup': true,
+      });
       SharedPreferencesStorePlatform.instance = store;
       addTearDown(() {
         if (!store.ready.isCompleted) store.ready.complete();

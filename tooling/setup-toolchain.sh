@@ -8,7 +8,10 @@ DEV_ROOT="${DEV_ROOT:-$HOME/dev}"
 [[ $DEV_ROOT == /* ]] || DEV_ROOT="$PWD/$DEV_ROOT"
 FLUTTER_VERSION="${FLUTTER_VERSION:-3.47.7}"
 FLUTTER_SHA256="${FLUTTER_SHA256:-af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230}"
+JDK_VERSION="${JDK_VERSION:-17.0.21.1_2}"
+JDK_SHA256="${JDK_SHA256:-0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4}"
 CMDLINE_TOOLS_BUILD="${CMDLINE_TOOLS_BUILD:-13114758}"
+CMDLINE_TOOLS_SHA256="${CMDLINE_TOOLS_SHA256:-7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee}"
 SYSTEM_IMAGE="${SYSTEM_IMAGE:-system-images;android-35;google_apis;x86_64}"
 
 JDK_DIR="$DEV_ROOT/jdk-17"
@@ -33,11 +36,10 @@ download_cached() (
 install_jdk() {
   if [ -x "$JDK_DIR/bin/java" ] && [ ! -f "$JDK_DIR/.dsh-toolchain-incomplete" ]; then log "JDK present"; return; fi
   local base="https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/linux/"
-  local name
-  name=$(curl -fsSL "$base" | grep -oE 'OpenJDK17U-jdk_x64_linux_hotspot_[0-9._]+\.tar\.gz' | sort -uV | tail -1)
-  [ -n "$name" ] || { log "could not find JDK tarball"; return 1; }
+  local name="OpenJDK17U-jdk_x64_linux_hotspot_${JDK_VERSION}.tar.gz"
   log "JDK: $name"
-  curl -fL --retry 3 -o "$DL/$name" "$base$name"
+  download_cached "$DL/$name" "$base$name"
+  echo "$JDK_SHA256  $DL/$name" | sha256sum -c -
   mkdir -p "$JDK_DIR"
   touch "$JDK_DIR/.dsh-toolchain-incomplete"
   tar -xzf "$DL/$name" -C "$JDK_DIR" --strip-components=1
@@ -63,6 +65,7 @@ install_cmdline_tools() {
   local name="commandlinetools-linux-${CMDLINE_TOOLS_BUILD}_latest.zip"
   log "cmdline-tools: $name"
   download_cached "$DL/$name" "https://dl.google.com/android/repository/$name"
+  echo "$CMDLINE_TOOLS_SHA256  $DL/$name" | sha256sum -c -
   rm -rf "$DL/cmdline-tools" && mkdir -p "$SDK_DIR/cmdline-tools"
   (cd "$DL" && unzip -q -o "$name")
   rm -rf "$SDK_DIR/cmdline-tools/latest"

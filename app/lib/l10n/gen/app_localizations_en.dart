@@ -21,7 +21,7 @@ class L10nEn extends L10n {
 
   @override
   String get a11yRestoreNotice =>
-      'Once authorized, accessibility will be turned back on if disabled in system settings. To stop phone control, turn it off in DSH Go.';
+      'Once authorized, accessibility is restored when the system drops it. If you turn it off in system settings, it stays off until you turn phone control on again in DSH Go.';
 
   @override
   String get a11yRestoreForceStop => 'After a force stop, reopen DSH Go to restore the service.';
@@ -27866,11 +27866,11 @@ class L10nEn extends L10n {
 
   @override
   String get shellUsagePrivacyStats =>
-      'Anonymous usage stats are on by default and never include chats, files, or account info. Turn them off in Settings › Privacy & Sharing.';
+      'Anonymous usage stats are off by default. Turn them on in Settings › Privacy & Sharing; they never include chats, files, or account info.';
 
   @override
   String get shellUsagePrivacyAndroid =>
-      'Android still reports basic daily activity even with anonymous stats off. Text recognition and QR pairing use Google ML Kit, which may send its own metrics to Google regardless of this switch.';
+      'Text recognition and QR pairing use Google ML Kit, which may send its own metrics to Google regardless of this switch.';
 
   @override
   String get shellSearchChats => 'Search chats';
@@ -35691,7 +35691,7 @@ class L10nEn extends L10n {
 
   @override
   String get usageStatsAndroidFooter =>
-      'Sends anonymous feature stats (no chats, files, or accounts). When off, Android collects daily active counts only.';
+      'Sends anonymous feature stats (no chats, files, or accounts). When off, nothing is collected or sent.';
 
   @override
   String viewArtifactSaved(String value) {

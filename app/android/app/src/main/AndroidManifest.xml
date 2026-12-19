@@ -248,7 +248,7 @@
         <service
             android:name=".companion.CompanionAssistantRecognitionService"
             android:exported="true"
-            android:permission="android.permission.RECORD_AUDIO">
+            android:permission="android.permission.BIND_RECOGNITION_SERVICE">
             <intent-filter>
                 <action android:name="android.speech.RecognitionService" />
             </intent-filter>

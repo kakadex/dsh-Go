@@ -32,7 +32,8 @@ const _sampleStatsJson = '''
 ''';
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  // Reporting is an opted-in behaviour on this branch; default-off is covered in usage_*_test.
+  setUp(() => SharedPreferences.setMockInitialValues({UsageStatsController.enabledKey: true}));
 
   group('MarketVoterIdentity & request signing', () {
     test('uses dedicated market.voter.identity.v1 slot without touching companion.social.identity.v1', () async {

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../diagnostics/redact.dart';
 import '../l10n/l10n.dart';
 import 'share_consumption.dart';
 
@@ -266,8 +267,8 @@ class LinkRouter {
     var handled = false;
     try {
       handled = await handler(uri);
-    } catch (error, stack) {
-      debugPrint('link handler failed for ${uri.scheme}://${uri.host}: $error\n$stack');
+    } catch (error) {
+      debugPrint('link handler failed for ${uri.scheme}://${uri.host}: ${redactDiagnostics('$error')}');
     } finally {
       if (consumption != null) unawaited(consumption.finishPath(uri.toFilePath()));
     }

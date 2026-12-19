@@ -231,9 +231,25 @@ void main() {
   });
 
   group('DSH Run preview track (DSH_UPDATE_CHANNEL=run)', () {
-    const runFeed = 'https://dl.chimneys.ai/run/update.json';
-    const runApk = 'https://dl.chimneys.ai/run/1.6.2-run.1/dsh-run-1.6.2-run.1-arm64.apk';
-    final sources = buildUpdateSources(updateChannel: 'run', channelToken: 'dshc_should_be_ignored');
+    // Privacy branch: the self-hosted copy is off by default, so the run track needs
+    // an explicit mirror (or feed) override; without one it has no update source.
+    const runOrigin = 'https://dl.chimneys.ai';
+    const runFeed = '$runOrigin/run/update.json';
+    const runApk = '$runOrigin/run/1.6.2-run.1/dsh-run-1.6.2-run.1-arm64.apk';
+    final sources = buildUpdateSources(
+      updateChannel: 'run',
+      channelToken: 'dshc_should_be_ignored',
+      mirror: runOrigin,
+    );
+
+    test('without an explicit mirror the preview track has no source at all', () {
+      final none = buildUpdateSources(updateChannel: 'run');
+      expect(none.channel, isNull);
+      expect(none.feed, isNull);
+      expect(none.useGithubApi, isFalse);
+      expect(none.mirrors, isEmpty);
+      expect(none.metadataEndpoints(), isEmpty);
+    });
 
     test('asks only dl.chimneys.ai/run/update.json; never GitHub, mirrors, or beta channel', () {
       expect(sources.channel, isNull);

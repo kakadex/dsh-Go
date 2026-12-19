@@ -32,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 import apk_delta
@@ -278,6 +279,57 @@ def remember_run_apk(cache: pathlib.Path, apk_path: pathlib.Path, *, keep: int =
         stale.unlink(missing_ok=True)
 
 
+def verify_desktop_signed(path: pathlib.Path, version: str, publisher: str) -> None:
+    """A Windows asset may only be published after Authenticode, publisher and version checks."""
+    if os.name != "nt":
+        raise ReleaseError("--desktop-setup verification requires Windows (Get-AuthenticodeSignature)")
+    if not path.is_file():
+        raise ReleaseError(f"desktop asset not found: {path}")
+    with path.open("rb") as handle:
+        if handle.read(2) != b"MZ":
+            raise ReleaseError(f"desktop asset is not a Windows PE file: {path}")
+    env = os.environ.copy()
+    env.update(DSH_ASSET_PATH=str(path), DSH_ASSET_VERSION=version, DSH_ASSET_PUBLISHER=publisher)
+    script = (
+        "$ErrorActionPreference = 'Stop'; "
+        "$sig = Get-AuthenticodeSignature -LiteralPath $env:DSH_ASSET_PATH; "
+        "if ($sig.Status -ne 'Valid') { throw \"Authenticode status: $($sig.Status)\" }; "
+        "$subject = $sig.SignerCertificate.Subject; "
+        "if ($subject -notlike ('*' + $env:DSH_ASSET_PUBLISHER + '*')) { throw \"unexpected signer: $subject\" }; "
+        "$ver = (Get-Item -LiteralPath $env:DSH_ASSET_PATH).VersionInfo.ProductVersion; "
+        "if ($ver -ne $env:DSH_ASSET_VERSION -and $ver -ne ($env:DSH_ASSET_VERSION + '.0')) { "
+        "throw \"ProductVersion $ver != $($env:DSH_ASSET_VERSION)\" }; "
+        "Write-Output \"$subject|$ver\""
+    )
+    proc = subprocess.run(
+        ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip().splitlines()
+        raise ReleaseError("desktop asset verification failed: " + (detail[-1] if detail else "unknown error"))
+
+
+def verify_desktop_asset(path: pathlib.Path, version: str, publisher: str) -> None:
+    """Checks the setup .exe itself, or the dsh_go.exe inside a portable zip."""
+    if path.suffix.lower() == ".exe":
+        verify_desktop_signed(path, version, publisher)
+        return
+    if path.suffix.lower() != ".zip":
+        raise ReleaseError(f"--desktop-setup must be a .exe or .zip file: {path}")
+    with zipfile.ZipFile(path) as archive:
+        names = [name for name in archive.namelist() if pathlib.PurePosixPath(name).name.lower() == "dsh_go.exe"]
+        if len(names) != 1:
+            raise ReleaseError("desktop zip must contain exactly one dsh_go.exe")
+        with tempfile.TemporaryDirectory(prefix="dsh-desktop-check-") as tmp:
+            target = pathlib.Path(tmp) / "dsh_go.exe"
+            with archive.open(names[0]) as source, target.open("wb") as sink:
+                shutil.copyfileobj(source, sink)
+            verify_desktop_signed(target, version, publisher)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
@@ -314,6 +366,11 @@ def main() -> None:
         type=pathlib.Path,
         metavar="PATH",
         help="Windows x64 desktop installer (-setup.exe) or portable zip to include under assets['windows-x64']",
+    )
+    parser.add_argument(
+        "--desktop-publisher",
+        metavar="NAME",
+        help="required with --desktop-setup: the Authenticode signer subject must contain this name",
     )
     parser.add_argument(
         "apks",
@@ -381,6 +438,12 @@ def main() -> None:
         desk_src = args.desktop_setup
         if not desk_src.is_file():
             sys.exit(f"desktop setup not found: {desk_src}")
+        if not args.desktop_publisher:
+            sys.exit("--desktop-publisher is required with --desktop-setup")
+        try:
+            verify_desktop_asset(desk_src, name, args.desktop_publisher)
+        except (ReleaseError, zipfile.BadZipFile) as e:
+            sys.exit(str(e))
         suffix = desk_src.suffix.lower()
         if suffix == ".exe":
             desk_asset = f"{prefix}-windows-x64-{name}-setup.exe"

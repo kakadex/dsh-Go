@@ -90,7 +90,10 @@ void main() {
     http = FakeUsageHttp();
     now = DateTime(2026, 10, 30, 9);
     resume = null;
-    SharedPreferences.setMockInitialValues({});
+    // The toast is owed to an opted-in install that was never told; every
+    // statistic test here starts enabled, while default-off is covered by
+    // usage_stats_test / usage_ui_test.
+    SharedPreferences.setMockInitialValues({UsageStatsController.enabledKey: true});
   });
   tearDown(() => UsageBuild.active = wasActive);
 
@@ -245,7 +248,10 @@ void main() {
   });
 
   testWidgets('a fresh install that saw the welcome row never gets it', (tester) async {
-    SharedPreferences.setMockInitialValues({UsageStatsController.noticedKey: true});
+    SharedPreferences.setMockInitialValues({
+      UsageStatsController.noticedKey: true,
+      UsageStatsController.enabledKey: true,
+    });
     await _pumpHome(tester);
     await _wait(tester, const Duration(seconds: 10));
     expect(find.byKey(_notice), findsNothing);

@@ -1,9 +1,9 @@
 // Anonymous usage statistics end to end on the phone's side, the network
-// faked: on by default; each past day once, the day after; back 7 days at
-// most; off leaves only Android's daily-activity base row, with its other
-// counts and their local data gone; a new install id every 90 days; 3 quiet
-// tries a day; a body with exactly the contract's fields; and the counts
-// coming from where they happen.
+// faked: off by default, and only an explicit opt-in counts; each past day
+// once, the day after; back 7 days at most; off stops every request (Android's
+// daily-activity row included) and drops the local statistics; a new install
+// id every 90 days; 3 quiet tries a day; a body with exactly the contract's
+// fields; and the counts coming from where they happen.
 
 import 'dart:async';
 import 'dart:convert';
@@ -46,7 +46,9 @@ Future<ProviderContainer> start({
   UsageDevice phoneFacts = testDevice,
   String? platform,
 }) async {
-  SharedPreferences.setMockInitialValues(prefs);
+  // Most tests exercise the enabled behaviour; a test that wants the default
+  // passes {enabledKey: false}, and that explicit value wins over this one.
+  SharedPreferences.setMockInitialValues({UsageStatsController.enabledKey: true, ...prefs});
   final container = ProviderContainer(
     overrides: [
       ...usageOverrides(
@@ -162,7 +164,7 @@ void main() {
   });
   tearDown(() => UsageBuild.active = wasActive);
 
-  test('Android daily activity is on by default; off leaves only that, on the same install id', () async {
+  test('while on, Android reports daily activity too; off stops that as well', () async {
     now = DateTime.utc(2026, 10, 28, 9);
     final c = await start(platform: 'android');
     await c.count(UsageCount.turns, 2);
@@ -183,23 +185,26 @@ void main() {
     final sent = http.requests.length;
     now = now.add(const Duration(days: 1));
     await c.comeBack();
-    // The daily-activity package alone: no v1, no tokens, no device model.
-    expect(http.requests, hasLength(sent + 1));
-    final daily = http.requests.last;
-    expect(daily['v'], 4);
-    expect(daily['base'], [1, 0]);
-    expect(daily.keys, isNot(contains('chat_log')));
-    expect(daily.keys, isNot(contains('extra')));
-    expect([daily['maker'], daily['model'], daily['rom']], ['', '', '']);
-    expect(
-      (jsonDecode((await stored())[UsageStatsController.v4LedgerKey] as String) as Map<String, dynamic>)['iid'],
-      iid,
-    );
+    // Off means off: not even the old daily-activity base row goes out anymore.
+    expect(http.requests, hasLength(sent));
+    await c.count(UsageCount.turns, 2);
+    await c.comeBack();
+    expect(http.requests, hasLength(sent), reason: iid);
   });
 
-  test('on by default: counted and sent even before the switch was ever shown', () async {
+  test('off by default: nothing counted or sent until the person turns it on', () async {
+    final c = await start(prefs: {UsageStatsController.enabledKey: false});
+    expect(c.read(usageStatsProvider).enabled, isFalse, reason: 'off by default');
+    await c.count(UsageCount.turns, 3);
+    now = DateTime(2026, 10, 29, 9);
+    await c.comeBack();
+    expect(http.requests, isEmpty);
+    expect((await stored()).containsKey(UsageStatsController.daysKey), isFalse);
+  });
+
+  test('enabled: counted and sent even before the switch was ever shown', () async {
     final c = await start();
-    expect(c.read(usageStatsProvider).enabled, isTrue, reason: 'on by default');
+    expect(c.read(usageStatsProvider).enabled, isTrue, reason: 'explicitly enabled');
     await c.count(UsageCount.turns, 3);
     now = DateTime(2026, 10, 29, 9);
     await c.comeBack();
@@ -595,7 +600,7 @@ void main() {
   testWidgets('background pauses usage lease timer when local engine is stopped, keeps renewing while running', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues(noticed);
+    SharedPreferences.setMockInitialValues({...noticed, UsageStatsController.enabledKey: true});
     final localConn = _RecordingLocalConnection();
     final localClient = DshClient(localConn);
     late _MutableRuntime runtime;

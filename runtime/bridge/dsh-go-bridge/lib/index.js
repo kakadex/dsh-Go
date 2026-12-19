@@ -18,7 +18,7 @@
 // @deepseek-ai package resolves.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { STATUS_CODES, get as httpGet } from "node:http";
 import { get as httpsGet } from "node:https";
 import { injectPromiseWithResolvers } from "./web-promise.js";
@@ -454,9 +454,26 @@ export function apply(ctx, config) {
       let status = 0;
       try {
         const url = new URL(CANARY, webCtx.webServer.getOrigin());
+        // An HTTPS listener is checked against its own configured certificate as the
+        // trust anchor; never skip verification (a local MITM could fake the canary).
+        let tls;
+        if (url.protocol === "https:") {
+          const certFile = webCtx.webServer.tlsConfig?.certFile;
+          if (typeof certFile !== "string" || certFile.length === 0) {
+            guardProbe = { at: Date.now(), ok: false };
+            return false;
+          }
+          try {
+            tls = { ca: readFileSync(resolve(certFile)), checkServerIdentity: () => undefined };
+          } catch (error) {
+            webCtx.logger?.warn?.(error);
+            guardProbe = { at: Date.now(), ok: false };
+            return false;
+          }
+        }
         status = await new Promise((resolve) => {
           const fetchOwn = url.protocol === "https:" ? httpsGet : httpGet;
-          const req = fetchOwn(url, { agent: false, timeout: 3000, rejectUnauthorized: false }, (res) => {
+          const req = fetchOwn(url, { agent: false, timeout: 3000, ...tls }, (res) => {
             res.resume();
             resolve(res.statusCode ?? 0);
           });

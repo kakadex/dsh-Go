@@ -3,7 +3,7 @@
   "a11yRestoreTitle": "自动恢复无障碍",
   "searchKwA11yRestore": "无障碍,恢复,重连,自动恢复,掉线,授权,ADB,Shizuku,Sui,root",
   "a11yRestoreNeedsGrant": "需要授权",
-  "a11yRestoreNotice": "开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Go 里关。",
+  "a11yRestoreNotice": "开启后，无障碍被系统断开时会自动恢复；如果你在系统设置里主动关掉，不会自动打开，直到你在 DSH Go 里重新开启手机操控。",
   "a11yRestoreForceStop": "被强制停止后，重新打开 DSH Go 才能恢复。",
   "a11yRestoreGrant": "授权并开启",
   "a11yRestoreGrantShizuku": "通过 Shizuku 授予",
@@ -16252,8 +16252,8 @@
   "shellUsageDisclaimerBody": "AI 也会出错。运行命令、改文件或操控手机前请核对关键操作，只给必要权限。在法律允许范围内，软件按现状提供，不影响你依法享有的权利。",
   "shellUsagePrivacyTitle": "隐私说明",
   "shellUsagePrivacyBody": "引擎跑在本机不代表模型离线。云模型、远程主机和第三方插件可能由对应服务处理数据；开启读屏等功能后，相关内容也可能发给当前模型。",
-  "shellUsagePrivacyStats": "匿名统计默认开启，不含对话、文件和账号信息，可在「设置 › 隐私与分享」关闭。",
-  "shellUsagePrivacyAndroid": "关闭匿名统计后，Android 仍会上报基础日活。文字识别与扫码配对使用 Google ML Kit，其 SDK 可能独立向 Google 上报统计，不受本开关控制。",
+  "shellUsagePrivacyStats": "匿名统计默认关闭，可在「设置 › 隐私与分享」开启；开启后也不含对话、文件和账号信息。",
+  "shellUsagePrivacyAndroid": "文字识别与扫码配对使用 Google ML Kit，其 SDK 可能独立向 Google 上报统计，不受本开关控制。",
   "shellSearchChats": "搜索对话",
   "shellCollapseChatList": "收起对话列表",
   "shellExpandChatList": "展开对话列表",
@@ -20961,7 +20961,7 @@
   "usageV4Notice": "按日汇总功能使用、模型用量和崩溃情况，不含对话。",
   "usageUpgradeLearn": "了解",
   "usageUpgradeOff": "关闭",
-  "usageStatsAndroidFooter": "上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。",
+  "usageStatsAndroidFooter": "上报匿名功能统计（不含对话、文件和账号）。关闭后不统计也不发送任何数据。",
   "viewArtifactSaved": "已存到 {value}",
   "@viewArtifactSaved": {
     "placeholders": {

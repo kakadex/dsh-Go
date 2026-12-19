@@ -107,7 +107,7 @@ hooks:
     - exec:
         cd: $home/plugins
         cmd:
-          - git clone https://github.com/discourse/docker_manager.git
+          - sh -c "if [ -d docker_manager/.git ]; then git -C docker_manager fetch --depth 1 origin f02629770bdfcdfd220d4705fc571385388bbd7d; else git clone https://github.com/discourse/docker_manager.git docker_manager; fi && git -C docker_manager checkout --detach f02629770bdfcdfd220d4705fc571385388bbd7d"
 
 ## 构建完成后执行的命令
 run:

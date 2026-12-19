@@ -82,14 +82,20 @@ void main() {
     });
   }
 
-  for (final enabled in [null, true]) {
-    test('startup restore preserves existing behavior when preference is $enabled', () async {
-      seed(HostRef.ssh(sampleSsh.id), autoConnect: enabled);
-      final c = container();
-      await until(c, activeConnectionProvider, (s) => s.value?.kind == HostKind.ssh, what: 'restored SSH connection');
-      expect(server.connects, hasLength(1));
-    });
-  }
+  test('startup restore stays local when the preference is null (privacy default)', () async {
+    seed(HostRef.ssh(sampleSsh.id));
+    final c = container();
+    await loaded(c);
+    expect(c.read(activeHostProvider), HostRef.local);
+    expect(server.connects, isEmpty);
+  });
+
+  test('startup restore still connects after an explicit opt-in', () async {
+    seed(HostRef.ssh(sampleSsh.id), autoConnect: true);
+    final c = container();
+    await until(c, activeConnectionProvider, (s) => s.value?.kind == HostKind.ssh, what: 'restored SSH connection');
+    expect(server.connects, hasLength(1));
+  });
 
   test('disabled startup auto-connect still permits manual SSH, reconnect, relay, and local', () async {
     seed(HostRef.local, autoConnect: false);

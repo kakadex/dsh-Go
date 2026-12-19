@@ -19,7 +19,7 @@ class L10nKo extends L10n {
   String get a11yRestoreNeedsGrant => '권한 필요';
 
   @override
-  String get a11yRestoreNotice => '켜두면 시스템 설정에서 접근성을 꺼도 자동으로 다시 켜져요. 휴대폰 제어를 끄려면 DSH Go 안에서 꺼주세요.';
+  String get a11yRestoreNotice => '켜두면 시스템이 접근성을 끊었을 때 자동으로 복구돼요. 시스템 설정에서 직접 끄면 DSH Go에서 휴대폰 제어를 다시 켤 때까지 되살리지 않아요.';
 
   @override
   String get a11yRestoreForceStop => '강제 종료된 경우에는 DSH Go를 다시 열어야 복구돼요.';
@@ -26703,11 +26703,11 @@ class L10nKo extends L10n {
       '엔진이 기기에서 실행된다고 해서 모델이 오프라인으로 동작하는 것은 아니에요. 클라우드 모델, 원격 호스트, 서드파티 플러그인은 해당 서비스로 데이터를 전송할 수 있으며, 화면 읽기 등의 기능을 켜면 화면 내용이 선택한 모델로 전달될 수 있어요.';
 
   @override
-  String get shellUsagePrivacyStats => '익명 사용 통계는 기본적으로 켜져 있으며 대화, 파일, 계정 정보는 포함되지 않아요. \'설정 › 개인정보 및 공유\'에서 끌 수 있어요.';
+  String get shellUsagePrivacyStats => '익명 사용 통계는 기본적으로 꺼져 있으며 \'설정 › 개인정보 및 공유\'에서 켤 수 있어요. 대화, 파일, 계정 정보는 포함되지 않아요.';
 
   @override
   String get shellUsagePrivacyAndroid =>
-      '익명 통계를 꺼도 Android에서는 기본 일일 활성 수가 집계돼요. 텍스트 인식과 QR 페어링은 Google ML Kit를 사용하며, 이 스위치와 무관하게 SDK 자체 지표를 Google에 전송할 수 있어요.';
+      '텍스트 인식과 QR 페어링은 Google ML Kit를 사용하며, 이 스위치와 무관하게 SDK 자체 지표를 Google에 전송할 수 있어요.';
 
   @override
   String get shellSearchChats => '채팅 검색';
@@ -34188,7 +34188,7 @@ class L10nKo extends L10n {
   String get usageUpgradeOff => '끄기';
 
   @override
-  String get usageStatsAndroidFooter => '익명 기능 통계를 전송해요(대화, 파일, 계정 제외). 끄면 Android에서는 기본 일일 활성 수만 집계해요.';
+  String get usageStatsAndroidFooter => '익명 기능 통계를 전송해요(대화, 파일, 계정 제외). 끄면 아무것도 집계하거나 전송하지 않아요.';
 
   @override
   String viewArtifactSaved(String value) {

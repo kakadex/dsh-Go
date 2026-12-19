@@ -69,6 +69,9 @@ class FlutterWindow : public Win32Window {
   void HandleLaunchDesktopInstaller(
       const flutter::EncodableMap* args,
       std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result);
+  void HandleInspectDesktopInstaller(
+      const flutter::EncodableMap* args,
+      std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result);
   void HandleRevealInExplorer(
       const flutter::EncodableMap* args,
       std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result);

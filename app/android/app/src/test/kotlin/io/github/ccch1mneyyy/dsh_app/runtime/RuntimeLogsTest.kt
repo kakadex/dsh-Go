@@ -146,25 +146,44 @@ class RuntimeLogsTest {
         f.flush(); assertEquals(10L to 10L, f.logs.dropped())
     }
 
-    @Test fun fullDiskLimitDoesNotChangeTheLiveQueueByteLimit() = Fixture().use { f ->
+    @Test fun oversizedLineIsTruncatedBeforeQueueingAndKeptByBothQueues() = Fixture().use { f ->
         val hold = f.hold()
         f.logs.accept("x".repeat(8 * 1024 * 1024), "stdout")
         f.logs.accept("tail", "stdout")
         hold.countDown(); f.flush(); f.drainMain()
-        assertEquals(0L to 1L, f.logs.dropped())
-        assertEquals("x".repeat(2000) + "…", f.saved()[0])
-        assertEquals("tail", f.saved()[1]); assertEquals(3, f.saved().size)
-        assertTrue(f.saved()[2].contains("disk=0 delivery=1"))
-        assertEquals(f.saved().drop(1), f.delivered.map { it.line })
+        // Redaction truncates every line to 2000 characters before it enters any queue,
+        // so one huge engine line can no longer blow the delivery byte budget.
+        assertEquals(0L to 0L, f.logs.dropped())
+        assertEquals(listOf("x".repeat(2000) + "…", "tail"), f.saved())
+        assertEquals(f.saved(), f.delivered.map { it.line })
     }
 
     @Test fun utf8ByteBudgetEvictsOldestEvenBelowLineLimit() = Fixture().use { f ->
         val hold = f.hold(); val body = "界".repeat(500_000)
-        repeat(9) { f.logs.accept("$it:$body", "stdout") }
-        assertEquals(0L to 4L, f.logs.dropped()); hold.countDown(); f.flush(); f.drainMain()
-        assertEquals((5L..9L).toList(), f.delivered.filter { it.stream == "stdout" }.map { it.seq })
-        assertTrue(f.delivered.last().line.contains("disk=0 delivery=4"))
-        assertEquals((0..8).map { "$it:" + "界".repeat(1998) + "…" }, f.saved().dropLast(1))
+        // Redaction caps each line at 2000 characters first; enough capped lines still
+        // exceed the 8 MiB queue budget well below the 20 000 line limit.
+        repeat(1500) { f.logs.accept("line:$body", "stdout") }
+        val line = "line:" + "界".repeat(1995) + "…"
+        val entryBytes = (line + "\n").toByteArray(Charsets.UTF_8).size
+        val kept = ((8L * 1024 * 1024) / entryBytes).toInt()
+        val dropped = 1500 - kept
+        assertEquals(dropped.toLong() to dropped.toLong(), f.logs.dropped())
+        hold.countDown(); f.flush(); f.drainMain()
+        assertEquals(((dropped + 1).toLong()..1500L).toList(), f.delivered.filter { it.stream == "stdout" }.map { it.seq })
+        val saved = f.saved()
+        if (!f.delivered.last().line.contains("disk=$dropped delivery=$dropped")) {
+            throw AssertionError("delivered tail: " + f.delivered.last().line.take(160))
+        }
+        // File.renameTo cannot replace an existing .1 on Windows, so rotation (and the
+        // on-disk scroll) is only meaningful on the Linux CI runner.
+        if (System.getProperty("os.name").orEmpty().startsWith("Windows")) return@use
+        // The disk keeps two rolling generations (~2 MiB each); with 6 KiB lines that is the tail.
+        val diskLines = saved.filterNot { it.contains("log queue dropped") }
+        assertTrue(diskLines.isNotEmpty())
+        assertEquals(f.delivered.filter { it.stream == "stdout" }.map { it.line }.takeLast(diskLines.size), diskLines)
+        if (saved.none { it.contains("log queue dropped") }) {
+            throw AssertionError("disk has no drop notice; saved=${saved.size}, tail=${saved.last().takeLast(40)}")
+        }
     }
 
     @Test fun deliveryOverflowIndependentOfDiskAndWarningIsOrdered() = Fixture().use { f ->

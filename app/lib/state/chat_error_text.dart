@@ -4,6 +4,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/foundation.dart';
 
 import '../l10n/l10n.dart';
+import '../diagnostics/redact.dart';
 import 'engine_error_text.dart';
 
 /// A failed action as a chat banner shows it: [text] is 「[action]：原因」, or
@@ -20,7 +21,7 @@ ChatError chatError(Object error, {required String action}) {
       details.isEmpty ? '$code\n$message' : '$code\n$message\n${jsonEncode(details)}',
     _ => '$error',
   };
-  debugPrint('$action: $detail');
+  debugPrint('$action: ${redactDiagnostics(detail)}');
   final reason = switch (error) {
     DshRemoteException(:final code, :final details) => switch (code) {
       'session/agent-busy' => appL10n.stateChatAgentBusy,

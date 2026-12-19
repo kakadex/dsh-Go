@@ -18,14 +18,15 @@ import 'support/fake_ssh.dart';
 const autoConnectKey = 'remote_auto_connect_on_startup';
 
 void main() {
-  void seed(HostRef host) => SharedPreferences.setMockInitialValues({
+  void seed(HostRef host, {bool? autoConnect}) => SharedPreferences.setMockInitialValues({
     HostsController.prefsKey: jsonEncode([sampleSsh.toJson()]),
     ActiveHostController.prefsKey: host.encode(),
+    autoConnectKey: ?autoConnect,
   });
   final relay = FakeRelayBackend(user: sampleRelayUser);
 
   testWidgets('startup preference is editable and does not disconnect the active host', (tester) async {
-    seed(HostRef.ssh(sampleSsh.id));
+    seed(HostRef.ssh(sampleSsh.id), autoConnect: true);
     usePhoneSurface(tester);
     await tester.pumpWidget(
       goldenApp(

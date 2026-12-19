@@ -8,5 +8,5 @@
   "usageV4Notice": "按日汇总功能使用、模型用量和崩溃情况，不含对话。",
   "usageUpgradeLearn": "了解",
   "usageUpgradeOff": "关闭",
-  "usageStatsAndroidFooter": "上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。"
+"usageStatsAndroidFooter": "上报匿名功能统计（不含对话、文件和账号）。关闭后不统计也不发送任何数据。"
 }

@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../diagnostics/redact.dart';
 import '../remote/ssh/agent_host_link.dart';
 import '../remote/ssh/agent_host_package.dart';
 import '../remote/ssh/ssh_link.dart';
@@ -198,7 +199,7 @@ class AgentHostController extends Notifier<AgentHostView> {
       await refresh();
     } catch (error) {
       // What runs keeps running; the next connection tries again.
-      debugPrint('agent host update: $error');
+      debugPrint('agent host update: ${redactDiagnostics('$error')}');
     }
   }
 

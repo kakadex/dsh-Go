@@ -12,6 +12,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../diagnostics/redact.dart';
 import '../l10n/l10n.dart';
 import 'chat_error_text.dart';
 import 'chat_state.dart';
@@ -280,7 +281,7 @@ class GoalDockController extends Notifier<DockGoal?> {
       _activation = (ref: view.ref, activation: view.activation);
       _publish();
     } catch (e) {
-      debugPrint('goals/get: $e');
+      debugPrint('goals/get: ${redactDiagnostics('$e')}');
     }
   }
 
@@ -364,7 +365,7 @@ String goalErrorText(Object error, {required String action}) {
       _ => null,
     };
     if (reason != null) {
-      debugPrint('$action: $error');
+      debugPrint('$action: ${redactDiagnostics('$error')}');
       return appL10n.stateActionReason(action, reason);
     }
   }

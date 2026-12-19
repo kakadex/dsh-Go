@@ -539,14 +539,21 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         existingBackground()
         tasks.addListener { onTask(it) }
         runCatching {
-            val uri = Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-            app.contentResolver.registerContentObserver(uri, false, object : ContentObserver(main) {
+            val observer = object : ContentObserver(main) {
                 override fun onChange(selfChange: Boolean) {
-                    if (isEnabled()) ticker.execute(::keep)
+                    if (isEnabled()) {
+                        // Before the keeper looks: a change made in system Settings is the person's decision.
+                        A11yKeeper.observeExternalChange(app)
+                        ticker.execute(::keep)
+                    }
                     emitStatus()
                     scheduleSyncTicker()
                 }
-            })
+            }
+            app.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), false, observer)
+            app.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor(Settings.Secure.ACCESSIBILITY_ENABLED), false, observer)
         }
         // Load persisted task-interruption journal and run A11yKeeper on ticker before first status capture.
         ticker.execute {
@@ -580,6 +587,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
                 keep()
             }
         } else {
+            A11yKeeper.forgetRevocation(app)
             tasks.clearStop()
             ticker.execute(::keep)
         }
@@ -1377,7 +1385,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         hasParkedDisplays = sessions.parkedDisplays().isNotEmpty(),
         enabled = isEnabled(),
         a11yConnected = PhoneA11yService.isConnected(),
-        a11yKeeperGranted = A11yKeeper.granted(app),
+        a11yKeeperGranted = A11yKeeper.granted(app) && !A11yKeeper.revoked(app),
         appVisible = AppVisibility.visible,
         hasSinks = sinks.isNotEmpty(),
         settingsObserving = settingsObservers.isNotEmpty(),

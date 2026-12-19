@@ -8,5 +8,5 @@
   "usageV4Notice": "일별 기능 사용량, 토큰 수, 오류 현황만 집계하며 대화는 포함되지 않아요.",
   "usageUpgradeLearn": "자세히 보기",
   "usageUpgradeOff": "끄기",
-  "usageStatsAndroidFooter": "익명 기능 통계를 전송해요(대화, 파일, 계정 제외). 끄면 Android에서는 기본 일일 활성 수만 집계해요."
+"usageStatsAndroidFooter": "익명 기능 통계를 전송해요(대화, 파일, 계정 제외). 끄면 아무것도 집계하거나 전송하지 않아요."
 }

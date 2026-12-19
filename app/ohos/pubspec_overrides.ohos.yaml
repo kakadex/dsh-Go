@@ -5,32 +5,32 @@ dependency_overrides:
   file_picker:
     git:
       url: https://atomgit.com/oh-flutter/file_picker.git
-      ref: 13.1.0-ohos.2
+      ref: df21dc2be4b7ab46322c16248e2de349709a08bb
   flutter_secure_storage:
     git:
       url: https://atomgit.com/oh-flutter/flutter_secure_storage.git
       path: flutter_secure_storage
-      ref: 11.2.0-ohos.1
+      ref: e6e94377e189de3a674d7bbcf6f6cff010bed523
   image_picker:
     git:
       url: https://atomgit.com/oh-flutter/flutter_packages.git
       path: packages/image_picker/image_picker
-      ref: image_picker-v1.2.1-ohos-1.0.1
+      ref: 1a027ce4c1739b26356fe30556c027bfad47aa94
   path_provider:
     git:
       url: https://atomgit.com/oh-flutter/path_provider.git
-      ref: 2.1.6-ohos.2
+      ref: 3905829ce2fe2cd51e8439512b3db7993521c371
   shared_preferences:
     git:
       url: https://atomgit.com/oh-flutter/shared_preferences.git
-      ref: 2.5.6-ohos.1
+      ref: a4a1076e9549b7e9b9a3345b6566938bf7942808
   url_launcher:
     git:
       url: https://atomgit.com/oh-flutter/flutter_packages.git
       path: packages/url_launcher/url_launcher
-      ref: url_launcher_v6.3.2-ohos-1.0.2
+      ref: f31db0d72e7a1d91dd023325a23dc2fba4b6ce4b
   webview_flutter:
     git:
       url: https://atomgit.com/oh-flutter/flutter_packages.git
       path: packages/webview_flutter/webview_flutter
-      ref: webview_flutter-v4.13.1-ohos-1.0.2
+      ref: 89476bb7432938a54e5b09b449d1d031e85f0e5c

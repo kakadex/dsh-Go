@@ -24,14 +24,14 @@ if grep -q '<<FILL' "$FORUM/settings/site_settings.yml"; then
   echo "提示：site_settings.yml 里还有 <<FILL 占位符，这些项会被跳过" >&2
 fi
 
-install -d -m 0755 "$STAGE"
-install -m 0644 "$HERE/apply_settings.rb" "$STAGE/apply_settings.rb"
-install -m 0644 "$FORUM/settings/site_settings.yml" "$STAGE/site_settings.yml"
-install -m 0644 "$FORUM/settings/community.yml" "$STAGE/community.yml"
+install -d -m 0700 "$STAGE"
+install -m 0600 "$HERE/apply_settings.rb" "$STAGE/apply_settings.rb"
+install -m 0600 "$FORUM/settings/site_settings.yml" "$STAGE/site_settings.yml"
+install -m 0600 "$FORUM/settings/community.yml" "$STAGE/community.yml"
 if [[ -f "$FORUM/settings/secrets.yml" ]]; then
-  # 容器里的 rails 以 discourse 用户运行，需要能读到；执行完立即删除
-  install -m 0644 "$FORUM/settings/secrets.yml" "$STAGE/secrets.yml"
+  # 只留 root（容器内也是 root）可读；执行完立即删除
+  install -m 0600 "$FORUM/settings/secrets.yml" "$STAGE/secrets.yml"
 fi
 trap 'rm -f "$STAGE/secrets.yml"' EXIT
 
-docker exec "$CONTAINER" rails runner /shared/dshgo/apply_settings.rb /shared/dshgo
+docker exec --user root "$CONTAINER" rails runner /shared/dshgo/apply_settings.rb /shared/dshgo

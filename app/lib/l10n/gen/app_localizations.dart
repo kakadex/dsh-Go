@@ -124,7 +124,7 @@ abstract class L10n {
   /// No description provided for @a11yRestoreNotice.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Go 里关。'**
+  /// **'开启后，无障碍被系统断开时会自动恢复；如果你在系统设置里主动关掉，不会自动打开，直到你在 DSH Go 里重新开启手机操控。'**
   String get a11yRestoreNotice;
 
   /// No description provided for @a11yRestoreForceStop.
@@ -48614,13 +48614,13 @@ abstract class L10n {
   /// No description provided for @shellUsagePrivacyStats.
   ///
   /// In zh, this message translates to:
-  /// **'匿名统计默认开启，不含对话、文件和账号信息，可在「设置 › 隐私与分享」关闭。'**
+  /// **'匿名统计默认关闭，可在「设置 › 隐私与分享」开启；开启后也不含对话、文件和账号信息。'**
   String get shellUsagePrivacyStats;
 
   /// No description provided for @shellUsagePrivacyAndroid.
   ///
   /// In zh, this message translates to:
-  /// **'关闭匿名统计后，Android 仍会上报基础日活。文字识别与扫码配对使用 Google ML Kit，其 SDK 可能独立向 Google 上报统计，不受本开关控制。'**
+  /// **'文字识别与扫码配对使用 Google ML Kit，其 SDK 可能独立向 Google 上报统计，不受本开关控制。'**
   String get shellUsagePrivacyAndroid;
 
   /// No description provided for @shellSearchChats.
@@ -62174,7 +62174,7 @@ abstract class L10n {
   /// No description provided for @usageStatsAndroidFooter.
   ///
   /// In zh, this message translates to:
-  /// **'上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。'**
+  /// **'上报匿名功能统计（不含对话、文件和账号）。关闭后不统计也不发送任何数据。'**
   String get usageStatsAndroidFooter;
 
   /// No description provided for @viewArtifactSaved.

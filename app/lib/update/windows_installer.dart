@@ -74,14 +74,29 @@ class WindowsUpdateInstaller implements UpdateInstaller {
     if (!isExe && !isZip) {
       return const ApkInspection(valid: false);
     }
+    if (isExe) {
+      // The native side checks Authenticode (WinVerifyTrust) and reads the real
+      // ProductVersion; an MZ header alone is not an identity.
+      try {
+        final map =
+            await _channel.invokeMethod<Map<Object?, Object?>>('inspectDesktopInstaller', {'path': path}) ??
+            const {};
+        return ApkInspection(
+          valid: map['valid'] == true,
+          versionName: map['versionName'] as String?,
+          samePackage: true,
+          signatureMatches: map['signatureValid'] == true,
+        );
+      } on Object {
+        return const ApkInspection(valid: false);
+      }
+    }
     try {
       final raf = await file.open();
       try {
         final header = await raf.read(2);
         if (header.length < 2) return const ApkInspection(valid: false);
-        final valid = isExe
-            ? header[0] == 0x4D && header[1] == 0x5A // PE 'MZ'
-            : header[0] == 0x50 && header[1] == 0x4B; // ZIP 'PK'
+        final valid = header[0] == 0x50 && header[1] == 0x4B; // ZIP 'PK'
         return ApkInspection(valid: valid, samePackage: true, signatureMatches: true);
       } finally {
         await raf.close();

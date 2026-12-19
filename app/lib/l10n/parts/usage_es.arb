@@ -8,5 +8,5 @@
   "usageV4Notice": "Resúmenes diarios de uso de funciones, tokens y fallos. Sin chats.",
   "usageUpgradeLearn": "Más información",
   "usageUpgradeOff": "Desactivar",
-  "usageStatsAndroidFooter": "Envía estadísticas anónimas de funciones (sin chats, archivos ni cuentas). Si se desactiva, Android solo registra actividad diaria básica."
+"usageStatsAndroidFooter": "Envía estadísticas anónimas de funciones (sin chats, archivos ni cuentas). Si se desactiva, no se recopila ni envía nada."
 }

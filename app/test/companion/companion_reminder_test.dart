@@ -847,7 +847,10 @@ void main() {
       binding.defaultBinaryMessenger.setMockMethodCallHandler(paths, null);
     });
     const keptHost = HostRef.ssh('current-unrelated-host');
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: keptHost.encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: keptHost.encode(),
+      'remote_auto_connect_on_startup': true,
+    });
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
       ProviderScope(

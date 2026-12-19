@@ -61,7 +61,7 @@ void _expectTokenOnlyOnChannel(FakeHttp http) {
 }
 
 void main() {
-  final sources = buildUpdateSources(channelToken: _token, mirror: 'https://dl.dshtui.com');
+  final sources = buildUpdateSources(channelToken: _token, mirror: 'https://dl.chimneys.ai');
 
   group('channel', () {
     test('the same manifest uses each official channel host and its token', () {

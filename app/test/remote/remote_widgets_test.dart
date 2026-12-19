@@ -91,7 +91,10 @@ void main() {
       HostLinkPhase.failed,
       error: HostLinkError(HostLinkErrorKind.notLoggedIn, '登录已失效'),
     );
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: const HostRef.relay('mac').encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: const HostRef.relay('mac').encode(),
+      'remote_auto_connect_on_startup': true,
+    });
     await pump(tester, const RemoteScreen());
     await frames(tester, 3);
     expect(find.text('重新登录'), findsOneWidget);
@@ -127,7 +130,10 @@ void main() {
   testWidgets('remote rows announce selection and align their status right edges', (tester) async {
     final semantics = tester.ensureSemantics();
     relay.hosts = [sampleRelayHosts.first, const RelayHost(id: 'second', name: '另一台主机', online: true)];
-    SharedPreferences.setMockInitialValues({ActiveHostController.prefsKey: const HostRef.relay('mac').encode()});
+    SharedPreferences.setMockInitialValues({
+      ActiveHostController.prefsKey: const HostRef.relay('mac').encode(),
+      'remote_auto_connect_on_startup': true,
+    });
     await pump(tester, const RemoteScreen());
     await frames(tester, 3);
     expect(
@@ -376,6 +382,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       HostsController.prefsKey: jsonEncode([sampleSsh.toJson()]),
       ActiveHostController.prefsKey: HostRef.ssh(sampleSsh.id).encode(),
+      'remote_auto_connect_on_startup': true,
     });
     final c = await pump(tester, const RemoteScreen());
     await frames(tester, 3);

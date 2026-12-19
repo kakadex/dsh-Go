@@ -2,7 +2,7 @@
   "a11yRestoreTitle": "ユーザー補助を自動復元",
   "searchKwA11yRestore": "ユーザー補助,アクセシビリティ,復元,再接続,自動復元,切断,権限,ADB,Shizuku,Sui,root",
   "a11yRestoreNeedsGrant": "権限が必要",
-  "a11yRestoreNotice": "有効にすると、システム設定でユーザー補助をオフにしても自動で再びオンになります。スマホ操作を停止したい場合は DSH Go 内でオフにしてください。",
+"a11yRestoreNotice": "有効にすると、ユーザー補助がシステムから切断されたときに自動で復元します。システム設定で自分でオフにした場合は、DSH Go でスマホ操作を再びオンにするまで戻しません。",
   "a11yRestoreForceStop": "強制停止された場合は、DSH Go を開き直すと復元されます。",
   "a11yRestoreGrant": "許可して有効化",
   "a11yRestoreGrantShizuku": "Shizuku で付与",

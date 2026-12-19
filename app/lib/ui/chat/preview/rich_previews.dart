@@ -222,7 +222,9 @@ class _WebPreviewState extends ConsumerState<_WebPreview> {
       unawaited(_controller?.loadRequest(page).catchError((_) {}));
       return NavigationDecision.prevent;
     }
-    if (Uri.tryParse(url) case final uri?) {
+    // Only web links leave the preview: an untrusted page must not be able to start
+    // dialer/SMS/custom-scheme launches on its own (tel:, sms:, intent:, file: ...).
+    if (Uri.tryParse(url) case final uri? when uri.scheme == 'http' || uri.scheme == 'https') {
       unawaited(launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false));
     }
     return NavigationDecision.prevent;

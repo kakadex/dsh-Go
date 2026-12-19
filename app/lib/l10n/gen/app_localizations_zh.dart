@@ -19,7 +19,7 @@ class L10nZh extends L10n {
   String get a11yRestoreNeedsGrant => '需要授权';
 
   @override
-  String get a11yRestoreNotice => '开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Go 里关。';
+  String get a11yRestoreNotice => '开启后，无障碍被系统断开时会自动恢复；如果你在系统设置里主动关掉，不会自动打开，直到你在 DSH Go 里重新开启手机操控。';
 
   @override
   String get a11yRestoreForceStop => '被强制停止后，重新打开 DSH Go 才能恢复。';
@@ -26564,11 +26564,10 @@ class L10nZh extends L10n {
   String get shellUsagePrivacyBody => '引擎跑在本机不代表模型离线。云模型、远程主机和第三方插件可能由对应服务处理数据；开启读屏等功能后，相关内容也可能发给当前模型。';
 
   @override
-  String get shellUsagePrivacyStats => '匿名统计默认开启，不含对话、文件和账号信息，可在「设置 › 隐私与分享」关闭。';
+  String get shellUsagePrivacyStats => '匿名统计默认关闭，可在「设置 › 隐私与分享」开启；开启后也不含对话、文件和账号信息。';
 
   @override
-  String get shellUsagePrivacyAndroid =>
-      '关闭匿名统计后，Android 仍会上报基础日活。文字识别与扫码配对使用 Google ML Kit，其 SDK 可能独立向 Google 上报统计，不受本开关控制。';
+  String get shellUsagePrivacyAndroid => '文字识别与扫码配对使用 Google ML Kit，其 SDK 可能独立向 Google 上报统计，不受本开关控制。';
 
   @override
   String get shellSearchChats => '搜索对话';
@@ -34023,7 +34022,7 @@ class L10nZh extends L10n {
   String get usageUpgradeOff => '关闭';
 
   @override
-  String get usageStatsAndroidFooter => '上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。';
+  String get usageStatsAndroidFooter => '上报匿名功能统计（不含对话、文件和账号）。关闭后不统计也不发送任何数据。';
 
   @override
   String viewArtifactSaved(String value) {

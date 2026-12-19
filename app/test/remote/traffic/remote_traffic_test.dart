@@ -73,6 +73,7 @@ Future<_App> _open(WidgetTester tester) async {
   SharedPreferences.setMockInitialValues({
     'active_host': const HostRef.relay('mac', name: '家里的 Mac').encode(),
     'last_session_id': 'S0',
+    'remote_auto_connect_on_startup': true,
   });
   usePhoneSurface(tester);
   final host = FakeHost();

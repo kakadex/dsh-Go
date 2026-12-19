@@ -403,7 +403,7 @@ jobs:
         run: |
           for pkg in $PACKAGES; do
             if [ "$pkg" = dartssh2 ]; then
-              (cd packages/dartssh2 && PUB_HOSTED_URL=https://pub.dev dart pub get)
+              (cd packages/dartssh2 && PUB_HOSTED_URL=https://pub.dev dart pub get --enforce-lockfile)
             else
               (cd "packages/$pkg" && dart pub get --enforce-lockfile)
             fi

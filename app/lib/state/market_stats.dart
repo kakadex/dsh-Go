@@ -1164,12 +1164,12 @@ class MarketEngagementController extends Notifier<MarketEngagementState> {
   Future<bool> _isAnonymousStatsEnabled() async {
     final usage = ref.read(usageStatsProvider);
     if (usage.loaded) return usage.enabled;
-    if (!usage.enabled) return false;
     try {
       final prefs = await SharedPreferences.getInstance();
-      return prefs.getBool(UsageStatsController.enabledKey) ?? usage.enabled;
+      // Not loaded yet: read the persisted opt-in directly; absent means off.
+      return prefs.getBool(UsageStatsController.enabledKey) ?? false;
     } catch (_) {
-      return usage.enabled;
+      return false;
     }
   }
 

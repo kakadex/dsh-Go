@@ -263,6 +263,8 @@ void FlutterWindow::HandleWindowsCall(
     HandleGetDesktopInstallInfo(std::move(result));
   } else if (method == "launchDesktopInstaller") {
     HandleLaunchDesktopInstaller(args, std::move(result));
+  } else if (method == "inspectDesktopInstaller") {
+    HandleInspectDesktopInstaller(args, std::move(result));
   } else if (method == "revealInExplorer") {
     HandleRevealInExplorer(args, std::move(result));
   } else {
@@ -579,6 +581,29 @@ void FlutterWindow::HandleLaunchDesktopInstaller(
     return;
   }
   result->Success(flutter::EncodableValue(true));
+}
+
+void FlutterWindow::HandleInspectDesktopInstaller(
+    const flutter::EncodableMap* args,
+    std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+  const auto* raw_path = FindString(args, "path");
+  if (raw_path == nullptr || raw_path->empty()) {
+    result->Error("invalid_args", "path is required");
+    return;
+  }
+  std::wstring installer_path;
+  if (!Utf16FromUtf8(*raw_path, &installer_path)) {
+    result->Error("invalid_args", "path is not valid UTF-8");
+    return;
+  }
+  auto info = windows_installer::InspectInstaller(installer_path);
+  flutter::EncodableMap map;
+  map[flutter::EncodableValue("valid")] = flutter::EncodableValue(info.valid);
+  map[flutter::EncodableValue("signatureValid")] =
+      flutter::EncodableValue(info.signature_valid);
+  map[flutter::EncodableValue("versionName")] =
+      flutter::EncodableValue(info.version_name);
+  result->Success(flutter::EncodableValue(std::move(map)));
 }
 
 void FlutterWindow::HandleRevealInExplorer(

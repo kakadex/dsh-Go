@@ -234,6 +234,8 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(HostRef.decode(prefs.getString(ActiveHostController.prefsKey)), const HostRef.ssh('ssh-test'));
 
+      // Restoration on the next launch is opt-in now: turn it on explicitly.
+      await prefs.setBool('remote_auto_connect_on_startup', true);
       final again = container();
       again.read(activeHostProvider);
       await until(again, activeHostProvider, (host) => host == const HostRef.ssh('ssh-test'), what: '已恢复活动主机');

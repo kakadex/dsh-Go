@@ -1,6 +1,9 @@
 #include "windows_installer.h"
 
 #include <shellapi.h>
+#include <softpub.h>
+#include <wintrust.h>
+#include <winver.h>
 
 #include <fstream>
 #include <vector>
@@ -53,6 +56,84 @@ bool HasPeMagic(const std::wstring& path) {
   BOOL ok = ::ReadFile(handle, header, 2, &read, nullptr);
   ::CloseHandle(handle);
   return ok && read == 2 && header[0] == 'M' && header[1] == 'Z';
+}
+
+// Authenticode: the certificate chain must lead to a trusted root. No publisher
+// is pinned here because this fork ships no Windows signing certificate; an
+// unsigned or untrusted installer is always refused (no silent update).
+bool VerifyAuthenticode(const std::wstring& path) {
+  WINTRUST_FILE_INFO file_info{};
+  file_info.cbStruct = sizeof(WINTRUST_FILE_INFO);
+  file_info.pcwszFilePath = path.c_str();
+  WINTRUST_DATA trust{};
+  trust.cbStruct = sizeof(WINTRUST_DATA);
+  trust.dwUIChoice = WTD_UI_NONE;
+  trust.fdwRevocationChecks = WTD_REVOKE_NONE;
+  trust.dwUnionChoice = WTD_CHOICE_FILE;
+  trust.pFile = &file_info;
+  trust.dwStateAction = WTD_STATEACTION_VERIFY;
+  GUID action = WINTRUST_ACTION_GENERIC_VERIFY_V2;
+  LONG status = ::WinVerifyTrust(nullptr, &action, &trust);
+  trust.dwStateAction = WTD_STATEACTION_CLOSE;
+  ::WinVerifyTrust(nullptr, &action, &trust);
+  return status == ERROR_SUCCESS;
+}
+
+std::string ToUtf8(const std::wstring& value) {
+  if (value.empty()) return std::string();
+  int size = ::WideCharToMultiByte(CP_UTF8, 0, value.c_str(),
+                                   static_cast<int>(value.size()), nullptr, 0,
+                                   nullptr, nullptr);
+  if (size <= 0) return std::string();
+  std::string out(static_cast<size_t>(size), '\0');
+  ::WideCharToMultiByte(CP_UTF8, 0, value.c_str(),
+                        static_cast<int>(value.size()), out.data(), size,
+                        nullptr, nullptr);
+  return out;
+}
+
+std::string ReadProductVersion(const std::wstring& path) {
+  DWORD dummy = 0;
+  DWORD size = ::GetFileVersionInfoSizeW(path.c_str(), &dummy);
+  if (size == 0) return std::string();
+  std::vector<unsigned char> buffer(size);
+  if (!::GetFileVersionInfoW(path.c_str(), 0, size, buffer.data())) {
+    return std::string();
+  }
+  struct LangAndCodePage {
+    WORD language;
+    WORD code_page;
+  };
+  LangAndCodePage* translations = nullptr;
+  UINT translations_size = 0;
+  if (!::VerQueryValueW(buffer.data(), L"\\VarFileInfo\\Translation",
+                        reinterpret_cast<void**>(&translations),
+                        &translations_size) ||
+      translations == nullptr ||
+      translations_size < sizeof(LangAndCodePage)) {
+    return std::string();
+  }
+  for (UINT i = 0; i < translations_size / sizeof(LangAndCodePage); ++i) {
+    wchar_t block[64] = {};
+    if (::swprintf_s(block, L"\\StringFileInfo\\%04x%04x\\ProductVersion",
+                     translations[i].language,
+                     translations[i].code_page) <= 0) {
+      continue;
+    }
+    wchar_t* value = nullptr;
+    UINT value_size = 0;
+    if (!::VerQueryValueW(buffer.data(), block, reinterpret_cast<void**>(&value),
+                          &value_size) ||
+        value == nullptr || value_size == 0) {
+      continue;
+    }
+    std::wstring text(value, value_size);
+    while (!text.empty() && (text.back() == L'\0' || text.back() == L' ')) {
+      text.pop_back();
+    }
+    if (!text.empty()) return ToUtf8(text);
+  }
+  return std::string();
 }
 
 bool ContainsUnsafeArgChar(const std::wstring& value) {
@@ -160,6 +241,10 @@ LaunchResult LaunchInstaller(const std::wstring& installer_path,
   if (!HasPeMagic(installer_path)) {
     return {false, "invalid_pe", "installer is not a valid Windows executable"};
   }
+  if (!VerifyAuthenticode(installer_path)) {
+    return {false, "invalid_signature",
+            "installer has no valid Authenticode signature from a trusted publisher"};
+  }
 
   std::wstring params;
   if (silent) {
@@ -201,6 +286,18 @@ LaunchResult LaunchInstaller(const std::wstring& installer_path,
     ::CloseHandle(sei.hProcess);
   }
   return {true, "", ""};
+}
+
+InspectResult InspectInstaller(const std::wstring& installer_path) {
+  InspectResult result;
+  if (installer_path.empty() || !FileExistsRegular(installer_path) ||
+      !EndsWithExe(installer_path) || !HasPeMagic(installer_path)) {
+    return result;
+  }
+  result.valid = true;
+  result.signature_valid = VerifyAuthenticode(installer_path);
+  result.version_name = ReadProductVersion(installer_path);
+  return result;
 }
 
 LaunchResult RevealInExplorer(const std::wstring& target_path) {

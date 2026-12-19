@@ -21,7 +21,7 @@ class L10nEs extends L10n {
 
   @override
   String get a11yRestoreNotice =>
-      'Una vez activada, la accesibilidad se volverá a activar si se desactiva en los ajustes del sistema. Para detener Control del teléfono, desactívalo en DSH Go.';
+      'Una vez activada, la accesibilidad se restaura si el sistema la desconecta. Si la desactivas en los ajustes del sistema, no se volverá a activar hasta que reactives Control del teléfono en DSH Go.';
 
   @override
   String get a11yRestoreForceStop => 'Tras una detención forzada, vuelve a abrir DSH Go para restaurar el servicio.';
@@ -28226,11 +28226,11 @@ class L10nEs extends L10n {
 
   @override
   String get shellUsagePrivacyStats =>
-      'Las estadísticas anónimas están activadas por defecto y nunca incluyen chats, archivos ni datos de cuenta. Puedes desactivarlas en Ajustes › Privacidad y compartir.';
+      'Las estadísticas anónimas están desactivadas por defecto. Puedes activarlas en Ajustes › Privacidad y compartir; nunca incluyen chats, archivos ni datos de cuenta.';
 
   @override
   String get shellUsagePrivacyAndroid =>
-      'Aunque desactives las estadísticas anónimas, Android sigue informando actividad diaria básica. El reconocimiento de texto y el emparejamiento por QR usan Google ML Kit, cuyo SDK puede enviar sus propias métricas a Google con independencia de este ajuste.';
+      'El reconocimiento de texto y el emparejamiento por QR usan Google ML Kit, cuyo SDK puede enviar sus propias métricas a Google con independencia de este ajuste.';
 
   @override
   String get shellSearchChats => 'Buscar chats';
@@ -36251,7 +36251,7 @@ class L10nEs extends L10n {
 
   @override
   String get usageStatsAndroidFooter =>
-      'Envía estadísticas anónimas de funciones (sin chats, archivos ni cuentas). Si se desactiva, Android solo registra actividad diaria básica.';
+      'Envía estadísticas anónimas de funciones (sin chats, archivos ni cuentas). Si se desactiva, no se recopila ni envía nada.';
 
   @override
   String viewArtifactSaved(String value) {

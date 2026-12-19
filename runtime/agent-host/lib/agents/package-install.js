@@ -14,7 +14,7 @@ const DOWNLOAD_ERRORS = new Set([...NETWORK_ERRORS, 'E502', 'E503', 'E504', 'ERR
 const STOP_GRACE_MS = 1000;
 
 /** Prefer JS entry points so Windows paths never pass through cmd.exe. */
-export function managerCommand(name, { env = process.env } = {}) {
+export function managerCommand(name, { env = process.env, fallback = true } = {}) {
   const entries = name === 'npm' ? ['npm-cli.js'] : ['pnpm.mjs', 'pnpm.cjs'];
   const bin = dirname(process.execPath);
   const entryAt = directory => entries.map(entry => join(directory, 'node_modules', name, 'bin', entry)).find(existsSync);
@@ -23,7 +23,9 @@ export function managerCommand(name, { env = process.env } = {}) {
   const rawPath = env[pathKeyOf(env)] ?? '';
   const pathDirs = splitPathEnv(rawPath);
   const home = homedir();
-  const fallbackDirs = rawPath === '' ? [] : (process.platform === 'win32'
+  // A caller with an explicit PATH can ask for PATH/bundled lookup only: a pnpm
+  // found there must not lose to a system npm found through a fallback directory.
+  const fallbackDirs = !fallback || rawPath === '' ? [] : (process.platform === 'win32'
     ? [
       env.APPDATA && join(env.APPDATA, 'npm'),
       env.PNPM_HOME,
@@ -166,7 +168,16 @@ async function canUseMirror(manager, packages, options) {
 
 /** Completion is reported by the caller after checking its installed component. */
 export async function installPackages(packages, { directory, global = false, signal, onProgress, env = process.env } = {}) {
-  const manager = managerCommand('npm', { env }) ?? (global ? undefined : managerCommand('pnpm', { env }));
+  // Explicit locations first (bundled npm, then PATH npm, then PATH pnpm), then the
+  // GUI-app fallback directories. "pnpm only when npm is absent": an npm that is
+  // really on PATH still wins; a PATH pnpm beats an npm that only exists in a
+  // hard-coded system directory.
+  const manager = global
+    ? (managerCommand('npm', { env, fallback: false }) ?? managerCommand('npm', { env }))
+    : (managerCommand('npm', { env, fallback: false }) ??
+       managerCommand('pnpm', { env, fallback: false }) ??
+       managerCommand('npm', { env }) ??
+       managerCommand('pnpm', { env }));
   if (!manager) return { code: null, tail: [global ? 'npm was not found on this host.' : 'Neither npm nor pnpm was found on this host.'] };
   const progress = (stage, details = {}) => onProgress?.({ stage, manager: manager.name, ...details });
   progress('starting');
