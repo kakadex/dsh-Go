@@ -117,6 +117,8 @@ class SetupToolchainTest(unittest.TestCase):
             env = dict(os.environ, DEV_ROOT=str(root / "dev"),
                        FLUTTER_VERSION="3.47.7", CMDLINE_TOOLS_BUILD="13114758",
                        FLUTTER_SHA256=hashlib.sha256(PAYLOAD).hexdigest(),
+                       JDK_SHA256=hashlib.sha256(PAYLOAD).hexdigest(),
+                       CMDLINE_TOOLS_SHA256=hashlib.sha256(PAYLOAD).hexdigest(),
                        PATH=str(root / "bin") + os.pathsep + os.environ.get("PATH", ""),
                        TOOLCHAIN_TEST_ROOT=str(root), TOOLCHAIN_TEST_SCENARIO=scenario)
             env.pop("BASH_ENV", None)
@@ -236,7 +238,8 @@ class SetupToolchainTest(unittest.TestCase):
                 cache.parent.mkdir(parents=True)
                 cache.write_bytes(b"partial")
                 result = self.invoke(root, script, env)
-                self.assertEqual(result["exit"], 1 if target == "flutter" else 9)
+                # Every pinned archive is verified before extraction: a bad checksum is exit 1.
+                self.assertEqual(result["exit"], 1)
                 self.assertEqual(cache.read_bytes(), b"partial")
                 self.assertFalse(result["env_written"])
                 self.assertFalse(any(c["command"] == "curl" for c in result["calls"]))
