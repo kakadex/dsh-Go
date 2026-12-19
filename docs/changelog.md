@@ -2,6 +2,28 @@
 
 每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 2.1.3 · 2026-12-19
+
+### 中文
+
+这是隐私收紧分支的补丁版本（基于上游 `2.1.2`），只修正一处回归。
+
+#### 修复
+
+- **开启 VPN 时无法连接远程主机**：Android 手机开启 VPN（TUN / fake-IP DNS）后，系统会把公网域名解析到 `198.18.0.0/15`，Relay 端点校验把它当成私网地址，连接直接报 `CONNECTION_FAILED: Relay endpoint is not allowed.`；关闭 VPN 才能连上。现在域名解析结果落在该区间时照常放行；字面 IP（如 `wss://198.18.0.7/...`）以及其它私网、回环、链路本地地址仍然拒绝。
+
+其余功能、隐私口径与 `2.1.2` 相同，Relay / TURN / P2P 的回落逻辑未改动。
+
+### English
+
+This privacy-hardened fork patch (based on upstream `2.1.2`) fixes a single regression.
+
+#### Fixes
+
+- **Remote host connections failed while a VPN was on**: with an Android VPN using TUN / fake-IP DNS, public hostnames can resolve into `198.18.0.0/15`; the Relay endpoint check treated that as a private address and failed with `CONNECTION_FAILED: Relay endpoint is not allowed.`. DNS results in that range are now accepted, while literal IPs (e.g. `wss://198.18.0.7/...`) and all other private, loopback and link-local addresses stay rejected.
+
+All other behavior and privacy defaults are unchanged from `2.1.2`, and the Relay / TURN / P2P fallback logic is untouched.
+
 ## 2.1.2 · 2026-12-19
 
 ### 中文
