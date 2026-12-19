@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('joined masks Bearer credentials, provider keys and private-key blocks', () {
-    final bearer = 'SYNTHETIC' + '_BEARER_VALUE';
-    final sk = 'sk-' + 'SYNTHETIC' + '1234567890' + 'abcdefghij';
-    final body = 'SYNTHETIC' + '_PRIVATE_MATERIAL';
+    final bearer = 'SYNTHETIC' '_BEARER_VALUE';
+    final sk = 'sk-' 'SYNTHETIC' '1234567890' 'abcdefghij';
+    final body = 'SYNTHETIC' '_PRIVATE_MATERIAL';
     final joined = LogActions.joined([
       '\x1B[32mAuthorization: Bearer $bearer\x1B[0m',
       'key=$sk',
