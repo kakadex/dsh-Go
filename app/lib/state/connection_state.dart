@@ -18,6 +18,7 @@ import '../runtime/container_paths.dart';
 import 'workspaces_state.dart';
 import '../runtime/runtime_state.dart';
 import '../usage/usage_stats.dart';
+import 'agent_backend_state.dart' show agentBackendChoiceProvider;
 import 'agent_host_state.dart';
 import 'computers_state.dart';
 import 'hosts_state.dart';
@@ -218,6 +219,10 @@ final sshLinkFactoryProvider = Provider<SshLinkFactory>(
 /// Where the app reaches this computer's own host (desktop; its app overrides it).
 final thisHostPlaceProvider = Provider<Future<AgentHostPlace> Function()?>((ref) => null);
 
+/// Direct connection to this computer's own agent host (desktop only), so external agent
+/// scanning and installs do not wait for `dsh web` to boot.
+final thisHostAgentsConnectionProvider = Provider<HostConnection?>((ref) => null);
+
 /// The way to a computer: its loopback for this one, its gateway for a paired one; null for one
 /// that is not known.
 final computerRoadProvider = Provider.autoDispose.family<ComputerRoad?, HostRef>((ref, host) {
@@ -263,9 +268,32 @@ final hostLinkProvider = Provider.autoDispose.family<HostLink?, HostRef>((ref, h
         road: road,
         name: ref.read(hostNameProvider(host)) ?? '',
         kicks: ref.read(networkKicksProvider),
+        autoStartDsh: !host.isThisComputer || ref.read(agentBackendChoiceProvider) == null,
+        shouldStartDsh: host.isThisComputer ? () => ref.read(agentBackendChoiceProvider) == null : null,
       );
+      StreamSubscription<HostLinkStatus>? dshStartSub;
+      if (host.isThisComputer) {
+        void maybeStartDsh({required bool onlyIfSkipped}) {
+          if (ref.read(agentBackendChoiceProvider) == null &&
+              link.status.isConnected &&
+              !link.hasDsh &&
+              (!onlyIfSkipped || link.dshStartSkipped)) {
+            unawaited(link.useDsh().catchError((_) {}));
+          }
+        }
+
+        ref.listen(agentBackendChoiceProvider, (_, next) {
+          if (next == null) maybeStartDsh(onlyIfSkipped: false);
+        });
+        dshStartSub = link.statuses.listen((status) {
+          if (status.isConnected) maybeStartDsh(onlyIfSkipped: true);
+        });
+      }
       _observeRemoteLink(ref, link, host.kind);
-      ref.onDispose(() => unawaited(link.close()));
+      ref.onDispose(() {
+        unawaited(dshStartSub?.cancel());
+        unawaited(link.close());
+      });
       return link;
     case HostKind.relay:
       final backend = ref.watch(relayBackendProvider);
@@ -378,7 +406,11 @@ class RemoteConnectionController extends AsyncNotifier<HostConnection?> {
       kind: host.kind,
       hostId: host.id,
       workingDirectory: link is SshHostLink ? link.resolvedWorkingDirectory : null,
-      hasDsh: link is! ComputerLink || link.hasDsh,
+      hasDsh: switch (link) {
+        ComputerLink() => link.hasDsh,
+        SshHostLink() => link.hasDsh,
+        _ => true,
+      },
     );
 
     Future<void> pushKey(DshClient client, String key) async {

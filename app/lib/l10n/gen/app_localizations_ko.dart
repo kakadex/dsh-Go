@@ -2372,6 +2372,24 @@ class L10nKo extends L10n {
   }
 
   @override
+  String get agentStartupTitle => '기본 시작 에이전트';
+
+  @override
+  String get agentStartupSubtitle => '앱 시작 시 바로 열 엔진';
+
+  @override
+  String get agentStartupNote => '호스트별로 저장되며, 채팅을 전환하거나 기록을 열어도 덮어쓰지 않습니다.';
+
+  @override
+  String get agentStartupLastUsed => '이전 사용 유지';
+
+  @override
+  String get agentStartupLastUsedSubtitle => '마지막으로 사용한 엔진으로 시작';
+
+  @override
+  String get agentStartupUnavailable => '현재 감지되지 않음';
+
+  @override
   String get channelOfficial => '공식 로그인';
 
   @override
@@ -11179,6 +11197,91 @@ class L10nKo extends L10n {
   String get desktopFoldersNotSupported => '폴더는 직접 첨부할 수 없어요';
 
   @override
+  String get desktopStepPrefs => '환경 설정';
+
+  @override
+  String get desktopBack => '이전';
+
+  @override
+  String get desktopAutoStart => '로그인 시 자동 시작';
+
+  @override
+  String get desktopAutoStartHint => 'Windows 로그인 시 트레이로 최소화해 실행하여 호스트를 항상 준비합니다';
+
+  @override
+  String get desktopReopenWizard => '설치 마법사 다시 열기';
+
+  @override
+  String get desktopReopenWizardHint => '로컬 Agent, 데스크톱 설정, 휴대폰 페어링 및 방화벽을 다시 확인합니다';
+
+  @override
+  String get desktopPrefsTitle => '작업 방식에 맞게 데스크톱 설정';
+
+  @override
+  String get desktopPrefsText => '테마와 백그라운드 동작을 바로 미리 볼 수 있으며, 설정에서 언제든 바꿀 수 있습니다.';
+
+  @override
+  String get desktopPrefsAutoUpdate => '데스크톱 업데이트 자동 확인';
+
+  @override
+  String get desktopPrefsAutoUpdateHint => '매일 새 버전을 조용히 확인하고 앱 안에서 원클릭 업데이트를 지원합니다';
+
+  @override
+  String desktopScanSummaryReady(int count) {
+    return '$count개 준비됨';
+  }
+
+  @override
+  String desktopScanSummaryInstallable(int count) {
+    return '$count개 설치 가능';
+  }
+
+  @override
+  String desktopScanSummarySignIn(int count) {
+    return '$count개 로그인 필요';
+  }
+
+  @override
+  String get desktopPhoneStepsTitle => '3단계로 페어링';
+
+  @override
+  String get desktopPhoneStep1 => '휴대폰에서 DSH Go를 열고 \'기기\' 탭으로 이동하세요';
+
+  @override
+  String get desktopPhoneStep2 => '스캔을 눌러 왼쪽 QR 코드를 비추세요';
+
+  @override
+  String get desktopPhoneStep3 => '같은 LAN에서는 직접 연결되고 외출 시 암호화 릴레이로 자동 전환됩니다';
+
+  @override
+  String get desktopFirewallAllowed => 'LAN 인바운드 규칙이 허용되었습니다';
+
+  @override
+  String get desktopReadyCardAgents => '로컬 Agent';
+
+  @override
+  String get desktopReadyCardAgentsNone => 'Agent 화면에서 언제든 설치';
+
+  @override
+  String get desktopReadyCardDesktop => '데스크톱 설정';
+
+  @override
+  String get desktopReadyCardPhone => '휴대폰 페어링';
+
+  @override
+  String get desktopReadyCardPhoneLater => '기기 화면에서 나중에 스캔';
+
+  @override
+  String desktopUpdateAvailablePill(String version) {
+    return '새 버전 $version 사용 가능';
+  }
+
+  @override
+  String desktopUpdateReadyPill(String version) {
+    return '새 버전 $version 준비됨';
+  }
+
+  @override
   String get desktopWindowTrayHardwareRender => '하드웨어 렌더링으로 복원 후 다시 시작';
 
   @override
@@ -11195,6 +11298,9 @@ class L10nKo extends L10n {
 
   @override
   String get desktopWindowTrayTip => 'DSH Go';
+
+  @override
+  String get desktopWindowTrayCheckUpdate => '업데이트 확인';
 
   @override
   String get automaticDiagnosticsRecover => '로컬 기록 복구';
@@ -15051,6 +15157,23 @@ class L10nKo extends L10n {
   String roomSeatActions(String name) {
     return '$name 관리';
   }
+
+  @override
+  String get roomManage => '룸 관리';
+
+  @override
+  String get roomSeatRename => '이름 변경';
+
+  @override
+  String roomSeatRenameTitle(String name) {
+    return '$name 이름 변경';
+  }
+
+  @override
+  String get roomSeatRenameHint => '새 이름 입력';
+
+  @override
+  String get roomSeatRenameCaption => '비워 두면 기본 이름으로 돌아가요. @멘션을 위해 공백은 피해주세요';
 
   @override
   String get roomSeatRebind => '새 세션으로 다시 연결';
@@ -23488,10 +23611,19 @@ class L10nKo extends L10n {
   String get remoteAttachOnly => '연결만';
 
   @override
+  String get remoteAgentsOnly => 'Agent 전용';
+
+  @override
   String get remoteManagedHelp => '앱에서 관리하는 DSH를 자동으로 시작하거나 재사용해요. 재사용할 수 없는 기존 인스턴스는 자동으로 교체하지 않아요.';
 
   @override
   String get remoteAttachOnlyHelp => '원격 127.0.0.1의 지정 포트에만 포워딩하며, DSH를 시작·중지·재시작하지 않아요.';
+
+  @override
+  String get remoteAgentsOnlyHelp => 'DSH를 건너뛰고 원격 에이전트 호스트만 사용해요(Antigravity, Codex, Claude, Hive 등). Node 22+가 필요해요.';
+
+  @override
+  String get remoteAgentsOnlyConnected => 'SSH 연결됨(Agent 전용)';
 
   @override
   String get remoteDshPort => '원격 DSH 포트';
@@ -34017,6 +34149,15 @@ class L10nKo extends L10n {
   String updateDownloadingPercent(int percent) {
     return '다운로드 중 $percent%';
   }
+
+  @override
+  String get updateDesktopInstallRestart => '설치 후 재시작';
+
+  @override
+  String get updateDesktopInstallingNote => '설치 프로그램을 시작하고 있습니다. 업데이트가 끝나면 앱이 자동으로 다시 열립니다.';
+
+  @override
+  String get updateDesktopOpenInstaller => '설치 프로그램 직접 열기';
 
   @override
   String get usageStatsTitle => '익명 사용 통계 보내기';

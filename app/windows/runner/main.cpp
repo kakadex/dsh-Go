@@ -105,39 +105,49 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // the UI look at a fraction of the memory and frame time.
   project.set_impeller_switch(flutter::ImpellerSwitch::Disabled);
 
-  FlutterWindow window(project, render_resolution, config_path, diag_path);
-  Win32Window::Point origin(10, 10);
-  Win32Window::Size size(1280, 720);
-  if (!window.Create(L"DSH Go", origin, size)) {
-    render_config::AppendDiagEvent(diag_path, "window_create=failed");
-    // Hard EGL/ANGLE init failure on default hardware rendering: retry once
-    // with SwiftShader without altering healthy GPUs or persisting blindly.
-    if (render_resolution.source == render_config::Source::kDefault &&
-        !render_resolution.is_fallback_retry) {
-      std::wstring exe_path = GetExecutablePath();
-      if (render_config::RelaunchSelf(exe_path, ::GetCurrentProcessId(),
-                                      /*clear_angle_env=*/true,
-                                      /*software_fallback_retry=*/true)) {
-        render_config::AppendDiagEvent(diag_path, "fallback_relaunch=started");
+  bool start_minimized = false;
+  for (const auto& arg : command_line_arguments) {
+    if (arg == "--minimized") {
+      start_minimized = true;
+      break;
+    }
+  }
+
+  int exit_code = EXIT_SUCCESS;
+  {
+    // Destroy FlutterWindow (drop target, tray, channel, engine, HWND) before OleUninitialize.
+    FlutterWindow window(project, render_resolution, config_path, diag_path,
+                         start_minimized);
+    Win32Window::Point origin(10, 10);
+    Win32Window::Size size(1280, 720);
+    if (!window.Create(L"DSH Go", origin, size)) {
+      render_config::AppendDiagEvent(diag_path, "window_create=failed");
+      // Hard EGL/ANGLE init failure on default hardware rendering: retry once
+      // with SwiftShader without altering healthy GPUs or persisting blindly.
+      if (render_resolution.source == render_config::Source::kDefault &&
+          !render_resolution.is_fallback_retry) {
+        std::wstring exe_path = GetExecutablePath();
+        if (render_config::RelaunchSelf(exe_path, ::GetCurrentProcessId(),
+                                        /*clear_angle_env=*/true,
+                                        /*software_fallback_retry=*/true)) {
+          render_config::AppendDiagEvent(diag_path, "fallback_relaunch=started");
+        }
+      }
+      exit_code = EXIT_FAILURE;
+    } else {
+      window.SetQuitOnClose(true);
+
+      ::MSG msg;
+      while (::GetMessage(&msg, nullptr, 0, 0)) {
+        ::TranslateMessage(&msg);
+        ::DispatchMessage(&msg);
       }
     }
-    if (SUCCEEDED(ole_hr)) {
-      ::OleUninitialize();
-    }
-    ::CloseHandle(instance_mutex);
-    return EXIT_FAILURE;
-  }
-  window.SetQuitOnClose(true);
-
-  ::MSG msg;
-  while (::GetMessage(&msg, nullptr, 0, 0)) {
-    ::TranslateMessage(&msg);
-    ::DispatchMessage(&msg);
   }
 
   if (SUCCEEDED(ole_hr)) {
     ::OleUninitialize();
   }
   ::CloseHandle(instance_mutex);
-  return EXIT_SUCCESS;
+  return exit_code;
 }

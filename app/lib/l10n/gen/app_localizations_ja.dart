@@ -2372,6 +2372,24 @@ class L10nJa extends L10n {
   }
 
   @override
+  String get agentStartupTitle => '既定の起動エージェント';
+
+  @override
+  String get agentStartupSubtitle => '起動時に開くエンジン';
+
+  @override
+  String get agentStartupNote => 'ホストごとに保存されます。チャット切替や履歴の閲覧では上書きされません。';
+
+  @override
+  String get agentStartupLastUsed => '前回を継続';
+
+  @override
+  String get agentStartupLastUsedSubtitle => '前回使っていたエンジンを開き直す';
+
+  @override
+  String get agentStartupUnavailable => '現在は未検出です';
+
+  @override
   String get channelOfficial => '公式ログイン';
 
   @override
@@ -11153,6 +11171,91 @@ class L10nJa extends L10n {
   String get desktopFoldersNotSupported => 'フォルダは直接添付できません';
 
   @override
+  String get desktopStepPrefs => '設定';
+
+  @override
+  String get desktopBack => '戻る';
+
+  @override
+  String get desktopAutoStart => 'ログイン時に自動起動';
+
+  @override
+  String get desktopAutoStartHint => 'Windows サインイン時にトレイへ最小化して起動し、ホストを待機させます';
+
+  @override
+  String get desktopReopenWizard => 'セットアップウィザードをもう一度開く';
+
+  @override
+  String get desktopReopenWizardHint => 'ローカル Agent・設定・スマホ連携・ファイアウォールを再確認します';
+
+  @override
+  String get desktopPrefsTitle => 'デスクトップを自分好みに';
+
+  @override
+  String get desktopPrefsText => '外観や常駐動作を今すぐプレビューできます。後から設定でいつでも変更可能です。';
+
+  @override
+  String get desktopPrefsAutoUpdate => 'アップデートを自動確認';
+
+  @override
+  String get desktopPrefsAutoUpdateHint => '毎日バックグラウンドで新版を確認し、アプリ内からワンクリック更新できます';
+
+  @override
+  String desktopScanSummaryReady(int count) {
+    return '$count 件利用可能';
+  }
+
+  @override
+  String desktopScanSummaryInstallable(int count) {
+    return '$count 件インストール可能';
+  }
+
+  @override
+  String desktopScanSummarySignIn(int count) {
+    return '$count 件サインイン待ち';
+  }
+
+  @override
+  String get desktopPhoneStepsTitle => '3ステップでペアリング';
+
+  @override
+  String get desktopPhoneStep1 => 'スマホ版 DSH Go を開き「デバイス」へ進みます';
+
+  @override
+  String get desktopPhoneStep2 => 'スキャンをタップして左の QR コードを読み取ります';
+
+  @override
+  String get desktopPhoneStep3 => '同じ LAN では直接接続、外出時は自動で暗号化リレーに切り替わります';
+
+  @override
+  String get desktopFirewallAllowed => 'LAN 着信ルールを許可しました';
+
+  @override
+  String get desktopReadyCardAgents => 'ローカル Agent';
+
+  @override
+  String get desktopReadyCardAgentsNone => 'Agent 画面からいつでも追加可能';
+
+  @override
+  String get desktopReadyCardDesktop => 'デスクトップ設定';
+
+  @override
+  String get desktopReadyCardPhone => 'スマホ連携';
+
+  @override
+  String get desktopReadyCardPhoneLater => 'デバイス画面から後でスキャン可能';
+
+  @override
+  String desktopUpdateAvailablePill(String version) {
+    return '新版 $version が利用可能';
+  }
+
+  @override
+  String desktopUpdateReadyPill(String version) {
+    return '新版 $version の準備完了';
+  }
+
+  @override
   String get desktopWindowTrayHardwareRender => 'ハードウェア描画に戻して再起動';
 
   @override
@@ -11169,6 +11272,9 @@ class L10nJa extends L10n {
 
   @override
   String get desktopWindowTrayTip => 'DSH Go';
+
+  @override
+  String get desktopWindowTrayCheckUpdate => 'アップデートを確認';
 
   @override
   String get automaticDiagnosticsRecover => 'ローカル記録を復元';
@@ -15023,6 +15129,23 @@ class L10nJa extends L10n {
   String roomSeatActions(String name) {
     return '$name を管理';
   }
+
+  @override
+  String get roomManage => 'ルームを管理';
+
+  @override
+  String get roomSeatRename => '名前を変更';
+
+  @override
+  String roomSeatRenameTitle(String name) {
+    return '$name の名前を変更';
+  }
+
+  @override
+  String get roomSeatRenameHint => '新しい名前を入力';
+
+  @override
+  String get roomSeatRenameCaption => '空欄でデフォルト名に戻ります。@メンション用に空白は避けてください';
 
   @override
   String get roomSeatRebind => '新しいセッションに再接続';
@@ -23447,10 +23570,20 @@ class L10nJa extends L10n {
   String get remoteAttachOnly => '接続のみ';
 
   @override
+  String get remoteAgentsOnly => 'Agent のみ';
+
+  @override
   String get remoteManagedHelp => 'アプリ管理の DSH を自動起動または再利用します。再利用できない既存インスタンスを自動で置き換えることはありません。';
 
   @override
   String get remoteAttachOnlyHelp => 'リモートの 127.0.0.1 の指定ポートへ転送のみ行い、DSH の起動・停止・再起動は行いません。';
+
+  @override
+  String get remoteAgentsOnlyHelp =>
+      'DSH をスキップし、リモートのエージェントホストのみを使用します（Antigravity、Codex、Claude、Hive など）。Node 22+ が必要です。';
+
+  @override
+  String get remoteAgentsOnlyConnected => 'SSH 接続済み（Agent のみ）';
 
   @override
   String get remoteDshPort => 'リモート DSH ポート';
@@ -33959,6 +34092,15 @@ class L10nJa extends L10n {
   String updateDownloadingPercent(int percent) {
     return 'ダウンロード中 $percent%';
   }
+
+  @override
+  String get updateDesktopInstallRestart => 'インストールして再起動';
+
+  @override
+  String get updateDesktopInstallingNote => 'インストーラーを起動しています。更新完了後にアプリは自動で再起動します。';
+
+  @override
+  String get updateDesktopOpenInstaller => 'インストーラーを手動で開く';
 
   @override
   String get usageStatsTitle => '匿名の利用統計を送信';

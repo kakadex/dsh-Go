@@ -2372,6 +2372,24 @@ class L10nZh extends L10n {
   }
 
   @override
+  String get agentStartupTitle => '默认启动项';
+
+  @override
+  String get agentStartupSubtitle => '打开应用时直接进入的引擎';
+
+  @override
+  String get agentStartupNote => '按主机单独保存；临时切换聊天或打开历史会话不会覆盖此设置。';
+
+  @override
+  String get agentStartupLastUsed => '跟随上次';
+
+  @override
+  String get agentStartupLastUsedSubtitle => '启动时回到上次使用的引擎';
+
+  @override
+  String get agentStartupUnavailable => '当前未检测到，可保留或重新选择';
+
+  @override
   String get channelOfficial => '官方登录';
 
   @override
@@ -11132,6 +11150,91 @@ class L10nZh extends L10n {
   String get desktopFoldersNotSupported => '暂不支持直接附加文件夹';
 
   @override
+  String get desktopStepPrefs => '偏好';
+
+  @override
+  String get desktopBack => '上一步';
+
+  @override
+  String get desktopAutoStart => '开机自动启动';
+
+  @override
+  String get desktopAutoStartHint => '登录 Windows 时自动启动并最小化到系统托盘，保持本机主机随时在线';
+
+  @override
+  String get desktopReopenWizard => '重新打开安装向导';
+
+  @override
+  String get desktopReopenWizardHint => '再次检查本机 Agent、桌面偏好、手机配对与防火墙设置';
+
+  @override
+  String get desktopPrefsTitle => '按你的习惯配置桌面端';
+
+  @override
+  String get desktopPrefsText => '现在就能即时预览外观与后台习惯，之后随时可在设置里调整。';
+
+  @override
+  String get desktopPrefsAutoUpdate => '自动检查桌面端更新';
+
+  @override
+  String get desktopPrefsAutoUpdateHint => '每天静默检查新版本，支持应用内一键下载并无感覆盖升级';
+
+  @override
+  String desktopScanSummaryReady(int count) {
+    return '$count 个已就绪';
+  }
+
+  @override
+  String desktopScanSummaryInstallable(int count) {
+    return '$count 个可一键安装';
+  }
+
+  @override
+  String desktopScanSummarySignIn(int count) {
+    return '$count 个待登录';
+  }
+
+  @override
+  String get desktopPhoneStepsTitle => '三步完成配对';
+
+  @override
+  String get desktopPhoneStep1 => '打开手机端 DSH Go，进入「设备」页';
+
+  @override
+  String get desktopPhoneStep2 => '点右上角扫码，对准左侧二维码';
+
+  @override
+  String get desktopPhoneStep3 => '同一局域网直连，外出自动切换加密中继';
+
+  @override
+  String get desktopFirewallAllowed => '已放行局域网入站连接';
+
+  @override
+  String get desktopReadyCardAgents => '本机 Agent';
+
+  @override
+  String get desktopReadyCardAgentsNone => '随时可在 Agent 页一键安装';
+
+  @override
+  String get desktopReadyCardDesktop => '桌面偏好';
+
+  @override
+  String get desktopReadyCardPhone => '手机配对';
+
+  @override
+  String get desktopReadyCardPhoneLater => '稍后可在设备页扫码';
+
+  @override
+  String desktopUpdateAvailablePill(String version) {
+    return '发现新版本 $version';
+  }
+
+  @override
+  String desktopUpdateReadyPill(String version) {
+    return '新版本 $version 已就绪';
+  }
+
+  @override
   String get desktopWindowTrayHardwareRender => '恢复硬件渲染并重启';
 
   @override
@@ -11148,6 +11251,9 @@ class L10nZh extends L10n {
 
   @override
   String get desktopWindowTrayTip => 'DSH Go';
+
+  @override
+  String get desktopWindowTrayCheckUpdate => '检查更新';
 
   @override
   String get automaticDiagnosticsRecover => '恢复本地记录';
@@ -14991,6 +15097,23 @@ class L10nZh extends L10n {
   String roomSeatActions(String name) {
     return '管理成员 $name';
   }
+
+  @override
+  String get roomManage => '管理群';
+
+  @override
+  String get roomSeatRename => '改名';
+
+  @override
+  String roomSeatRenameTitle(String name) {
+    return '重命名 $name';
+  }
+
+  @override
+  String get roomSeatRenameHint => '输入新昵称';
+
+  @override
+  String get roomSeatRenameCaption => '留空可恢复默认名称；不含空格便于 @提及';
 
   @override
   String get roomSeatRebind => '重绑新会话';
@@ -23378,10 +23501,19 @@ class L10nZh extends L10n {
   String get remoteAttachOnly => '只连接';
 
   @override
+  String get remoteAgentsOnly => '仅 Agent';
+
+  @override
   String get remoteManagedHelp => '自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。';
 
   @override
   String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。';
+
+  @override
+  String get remoteAgentsOnlyHelp => '跳过 DSH，仅连接远端 Agent 主机（Antigravity、Codex、Claude、蜂群等），需要 Node 22+。';
+
+  @override
+  String get remoteAgentsOnlyConnected => '已连接 SSH（仅 Agent）';
 
   @override
   String get remoteDshPort => '远端 DSH 端口';
@@ -33853,6 +33985,15 @@ class L10nZh extends L10n {
   String updateDownloadingPercent(int percent) {
     return '正在下载 $percent%';
   }
+
+  @override
+  String get updateDesktopInstallRestart => '安装并重启';
+
+  @override
+  String get updateDesktopInstallingNote => '正在启动安装程序，应用将自动关闭并在更新完成后重新打开。';
+
+  @override
+  String get updateDesktopOpenInstaller => '手动打开安装程序';
 
   @override
   String get usageStatsTitle => '发送匿名使用统计';
