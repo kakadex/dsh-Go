@@ -114,24 +114,24 @@ export function verifyIntegrity(bytes, integrity) {
   if (typeof integrity !== 'string' || !/^sha512-[A-Za-z0-9+/]{86}==$/.test(integrity)) return false;
   return 'sha512-' + createHash('sha512').update(bytes).digest('base64') === integrity;
 }
-export function unpack(bytes) {
-  return new Promise((resolve, reject) => {
-    const files = new Map();
-    const paths = new Set();
-    let total = 0;
-    let count = 0;
-    let stopped = false;
-    const fail = (e) => {
-      if (!stopped) {
-        stopped = true;
-        reject(e);
-        parser.abort(e);
-      }
-    };
-    const parser = new Parser({
-      strict: true,
-      maxMetaEntrySize: 1024 * 1024,
-      onReadEntry: (entry) => {
+export async function unpack(bytes) {
+  const files = new Map();
+  const paths = new Set();
+  let total = 0;
+  let count = 0;
+  let current;
+  try {
+    // Bound decompression before parsing; compressed bombs never expand without limit.
+    const tar = gunzipSync(bytes, { maxOutputLength: MAX_BYTES + 16 * 1024 * 1024 });
+    // tar 8's Parser is a pull parser: push all input, end it, then read every event.
+    const parser = new Parser({ strict: true, maxMetaEntrySize: 1024 * 1024 });
+    parser.push(tar);
+    parser.end();
+    for (;;) {
+      const event = parser.next();
+      if (event === undefined) break;
+      if (event.type === 'entry') {
+        const entry = event.entry;
         const path = entry.path;
         // Match the eventual extraction target. Directory suffixes share an unsuffixed target;
         // Empty segments and Windows filename rules can alias another name after extraction.
@@ -144,45 +144,36 @@ export function unpack(bytes) {
           target.split('/').some((s) => s === '' || s === '..' || s === '.' || /[. ]$/.test(s) || s.includes(':')) ||
           paths.has(targetKey)
         ) {
-          entry.resume();
-          return fail(new Error('unsafe-tarball'));
+          throw new Error('unsafe-tarball');
         }
         paths.add(targetKey);
         if (entry.type === 'Directory') {
-          entry.resume();
-          return;
+          current = undefined;
+          continue;
         }
         if (entry.type !== 'File' && entry.type !== 'OldFile') {
-          entry.resume();
-          return fail(new Error('unsafe-tarball-link'));
+          throw new Error('unsafe-tarball-link');
         }
         total += entry.size;
-        if (total > MAX_BYTES) {
-          entry.resume();
-          return fail(new Error('package-too-large'));
+        if (total > MAX_BYTES) throw new Error('package-too-large');
+        current = { path: path.slice(8), size: entry.size, chunks: [], actual: 0 };
+      } else if (event.type === 'body') {
+        if (!current) throw new Error('unsafe-tarball');
+        current.actual += event.data.length;
+        if (current.actual > current.size) throw new Error('unsafe-tarball');
+        current.chunks.push(event.data);
+      } else if (event.type === 'entryEnd') {
+        if (current) {
+          files.set(current.path, Buffer.concat(current.chunks));
+          current = undefined;
         }
-        const chunks = [];
-        let actual = 0;
-        entry.on('data', (chunk) => {
-          actual += chunk.length;
-          if (actual > entry.size) return fail(new Error('unsafe-tarball'));
-          chunks.push(chunk);
-        });
-        entry.on('end', () => files.set(path.slice(8), Buffer.concat(chunks)));
-      },
-    });
-    parser.on('error', reject);
-    parser.on('end', () => {
-      if (!stopped) resolve({ files, size: total });
-    });
-    try {
-      // Bound decompression before parsing; compressed bombs never expand without limit.
-      const tar = gunzipSync(bytes, { maxOutputLength: MAX_BYTES + 16 * 1024 * 1024 });
-      parser.end(tar);
-    } catch (e) {
-      fail(new Error(e.code === 'ERR_BUFFER_TOO_LARGE' ? 'package-too-large' : 'invalid-tarball'));
+      }
     }
-  });
+  } catch (e) {
+    if (['unsafe-tarball', 'unsafe-tarball-link', 'package-too-large'].includes(e.message)) throw e;
+    throw new Error(e.code === 'ERR_BUFFER_TOO_LARGE' ? 'package-too-large' : 'invalid-tarball');
+  }
+  return { files, size: total };
 }
 export function scan(files, pkg) {
   const evidence = {};
