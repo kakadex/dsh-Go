@@ -219,23 +219,20 @@ void main() {
     });
   }
 
-  test('opt-in keeps custom postJson override and incoming tracer mutation', () async {
+  test('opt-in keeps custom postJson override; RPC bodies are redacted from tracers', () async {
     final connection = _CustomConnection();
+    Object? tracedBody = 'not called';
     connection.tracer = (entry) {
       if (entry.direction == 'in' && entry.channel == 'rpc') {
         final root = entry.data as Map;
-        final body = root['body'] as Map;
-        (body['result'] as Map)['value'] = {
-          'items': [
-            {'sessionId': 'mutated'},
-          ],
-        };
+        tracedBody = root['body'];
       }
     };
     final c = DshClient(connection, backgroundSessionLists: true);
     addTearDown(c.close);
-    expect((await c.listSessions()).single.sessionId, 'mutated');
+    expect((await c.listSessions()).single.sessionId, 'original');
     expect(connection.calls, 1);
+    expect(tracedBody, '<redacted>');
   });
 
   test('a connection created under HttpOverrides retains that transport outside its zone', () async {
