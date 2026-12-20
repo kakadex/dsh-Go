@@ -7088,6 +7088,15 @@ class L10nKo extends L10n {
   String get chatDeepSeekKeyMissing => '아직 DeepSeek API 키가 없어요';
 
   @override
+  String get chatStillOnApiKeyChannel => '이 채팅은 아직 API 키 채널을 사용하고 있어요';
+
+  @override
+  String get chatUseDeepSeekAccount => 'DeepSeek 계정 사용';
+
+  @override
+  String get chatMovedToDeepSeekAccount => 'API 키가 없어 DeepSeek 계정으로 전환했어요';
+
+  @override
   String get chatOutputLimitReached => '단일 출력 한도에 도달했어요';
 
   @override
@@ -10807,7 +10816,7 @@ class L10nKo extends L10n {
   String get computerSectionFooter => '데스크톱용 DSH Go가 설치된 컴퓨터는 표시되는 페어링 QR 코드를 스캔하면 돼요. 계정이나 SSH는 필요하지 않아요.';
 
   @override
-  String get computerPairEntry => 'QR 스캔으로 컴퓨터 페어링';
+  String get computerPairEntry => 'QR 스캔으로 컴퓨터 연결';
 
   @override
   String get computerPairSubtitle => '컴퓨터의 DSH Go에 표시된 QR 코드를 스캔하거나 페어링 링크를 붙여넣으세요';
@@ -10843,6 +10852,80 @@ class L10nKo extends L10n {
 
   @override
   String get computerRename => '이름';
+
+  @override
+  String get computerScanConnectSubtitle => '데스크톱 페어링 코드와 DSH Remote QR 코드를 자동으로 인식해요';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return '$name의 릴레이 액세스 토큰이 유효하지 않거나 누락되었어요. 토큰을 확인하고 다시 페어링해 주세요.';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return '$name의 릴레이가 혼잡해요. 잠시 후 다시 시도해 주세요.';
+  }
+
+  @override
+  String get computerPairRelay => '릴레이';
+
+  @override
+  String get computerPairRelayTokenTitle => '릴레이 액세스 토큰 필요';
+
+  @override
+  String get computerPairRelayTokenBody => '이 자체 호스팅 릴레이는 액세스 토큰이 필요해요. 페어링을 계속하려면 입력하세요. 토큰은 이 기기의 보안 저장소에만 저장돼요.';
+
+  @override
+  String get computerPairRelayTokenHint => '릴레이 액세스 토큰 입력';
+
+  @override
+  String get computerPairRelayTokenSubmit => '페어링 계속';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => '릴레이 액세스 토큰이 올바르지 않아요. 확인 후 다시 시도해 주세요.';
+
+  @override
+  String get computerPairErrRelayBusy => '릴레이 연결 수가 한도에 도달했어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get computerPairErrRelayUnreachable => '이 컴퓨터에 연결할 수 없어요. 온라인 상태이고 릴레이 서비스에 연결 가능한지 확인해 주세요.';
+
+  @override
+  String get computerRelayUrlLabel => '자체 릴레이 URL (선택)';
+
+  @override
+  String get computerRelayUrlHelp => '비워 두면 LAN만 사용해요 — 로그인 불필요, DSH Remote와 무관해요';
+
+  @override
+  String get computerRelayTokenLabel => '릴레이 액세스 토큰 (선택)';
+
+  @override
+  String get computerScopeLanOnly => 'LAN 전용';
+
+  @override
+  String get computerScopeCrossNetwork => '원격 지원';
+
+  @override
+  String get computerScopeRelay => '자체 릴레이';
+
+  @override
+  String get computerPairScope => '연결 범위';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      '이 QR 코드는 같은 LAN에서만 연결됩니다. 모바일 네트워크 등 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)를 켜거나 DSH Remote에 로그인하세요.';
+
+  @override
+  String get computerPairRelayCrossNetHint => '같은 LAN에서는 직접 연결되고, 외부 네트워크에서는 암호화된 자체 릴레이로 자동 전환됩니다.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      '‘LAN 전용’ 컴퓨터는 휴대폰과 같은 Wi-Fi가 필요합니다. 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)나 DSH Remote를 켜거나 오른쪽 설정에서 릴레이 주소를 입력하세요.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return '‘$name’ 연결됨(LAN 전용) · 외부 접속은 PC에서 자체 릴레이 또는 DSH Remote를 켜세요';
+  }
 
   @override
   String get desktopChats => '채팅';
@@ -11251,7 +11334,7 @@ class L10nKo extends L10n {
   String get desktopPhoneStep2 => '스캔을 눌러 왼쪽 QR 코드를 비추세요';
 
   @override
-  String get desktopPhoneStep3 => '같은 LAN에서는 직접 연결되고 외출 시 암호화 릴레이로 자동 전환됩니다';
+  String get desktopPhoneStep3 => '같은 LAN에서는 바로 연결되며, 외부 접속은 ‘기기’에서 자체 릴레이나 DSH Remote를 켜면 됩니다';
 
   @override
   String get desktopFirewallAllowed => 'LAN 인바운드 규칙이 허용되었습니다';
@@ -11280,6 +11363,176 @@ class L10nKo extends L10n {
   String desktopUpdateReadyPill(String version) {
     return '새 버전 $version 준비됨';
   }
+
+  @override
+  String get desktopCrossNetworkSection => '네트워크 간 연결';
+
+  @override
+  String get desktopRelayTitle => '자체 호스팅 릴레이';
+
+  @override
+  String get desktopRelayNoLoginBadge => '로그인 불필요';
+
+  @override
+  String get desktopRelayHint => '계정 없이 자체 릴레이 URL만 입력하면 다른 네트워크에서도 암호화 연결돼요';
+
+  @override
+  String get desktopRelayDeployNote => 'Docker 또는 Cloudflare Workers로 단독 배포할 수 있으며 DSH Remote에 의존하지 않아요';
+
+  @override
+  String get desktopRelayStatusOff => '꺼짐';
+
+  @override
+  String get desktopRelayStatusStandby => '대기 중';
+
+  @override
+  String get desktopRelayStatusConnecting => '연결 중…';
+
+  @override
+  String get desktopRelayStatusConnected => '연결됨';
+
+  @override
+  String get desktopRelayStatusError => '오류';
+
+  @override
+  String get desktopRelayConfigure => '설정';
+
+  @override
+  String get desktopRelayUrlLabel => '릴레이 URL';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl => '올바른 https:// 릴레이 URL을 입력하세요 (http://는 로컬/사설 네트워크에서만 허용)';
+
+  @override
+  String get desktopRelayTokenLabel => '액세스 토큰 (선택)';
+
+  @override
+  String get desktopRelayTokenHint => '릴레이에서 RELAY_TOKEN이 필요한 경우에만 입력';
+
+  @override
+  String get desktopRelayTokenKeepHint => '설정됨 — 비워 두면 유지됩니다';
+
+  @override
+  String get desktopRelayTokenConfigured => '토큰 설정됨';
+
+  @override
+  String get desktopRelayTokenClear => '토큰 지우기';
+
+  @override
+  String get desktopRelayTokenWillClear => '저장 시 설정된 토큰이 삭제됩니다';
+
+  @override
+  String get desktopRelaySaveFailed => '릴레이 설정을 저장하지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get desktopJoinRelayTokenBody => '이 링크의 릴레이에는 액세스 토큰이 필요해요. 계속 참여하려면 입력하세요.';
+
+  @override
+  String get desktopJoinRelayAuthFailed => '릴레이 액세스 토큰이 거부되어 참여하지 못했어요';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => '선택';
+
+  @override
+  String get desktopRemoteAccountHint => '같은 계정으로 여러 컴퓨터에 다른 네트워크에서 연결하고 자체 서버도 지원해요';
+
+  @override
+  String get desktopRemoteHostOnline => '호스트 온라인';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => '페어링 호스트 모드';
+
+  @override
+  String get desktopRemoteHostOnlyHint => '모바일 QR 페어링으로 온라인 상태예요. 다른 호스트 하이브에 참여하려면 계정으로 로그인하세요.';
+
+  @override
+  String get desktopRemoteServerLabel => '서버 URL';
+
+  @override
+  String get desktopRemoteServerApply => '적용';
+
+  @override
+  String get desktopRemoteInvalidServer => '올바른 https:// 서버 URL을 입력하세요 (http://는 로컬/사설 네트워크에서만 허용)';
+
+  @override
+  String get desktopRemoteOAuthWaiting => '브라우저에서 로그인을 완료해 주세요…';
+
+  @override
+  String get desktopRemotePairStart => '모바일 QR로 페어링';
+
+  @override
+  String get desktopRemotePairQrHint => '모바일 DSH Go로 스캔한 뒤 휴대폰에 표시된 8자리 코드를 입력하세요';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return '‘$name’에서 스캔함';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => '8자리 코드 입력';
+
+  @override
+  String get desktopRemotePairConfirm => '페어링 확인';
+
+  @override
+  String get desktopRemotePasswordLogin => '이메일 및 비밀번호';
+
+  @override
+  String get desktopRemote2faHint => '2단계 인증 코드를 입력하세요';
+
+  @override
+  String get desktopRemote2faSubmit => '인증 후 로그인';
+
+  @override
+  String get desktopRemoteSiblingHosts => '같은 계정의 다른 호스트';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => '아직 다른 호스트가 없어요. 새로고침해서 확인하세요';
+
+  @override
+  String get desktopRemoteJoinHive => '하이브 합류';
+
+  @override
+  String get desktopRemoteDisconnectHive => '연결 해제';
+
+  @override
+  String get desktopRemoteInHive => '하이브 연결됨';
+
+  @override
+  String get desktopRemoteActionFailed => '작업을 완료하지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get desktopRemoteCollapse => '접기';
+
+  @override
+  String get desktopSshTitle => 'SSH 호스트';
+
+  @override
+  String get desktopSshHint => '직접 서버에 연결해요 — 릴레이 없이, DSH를 설치하지 않아도 돼요';
+
+  @override
+  String get desktopSshLeaveHive => '하이브 제외';
+
+  @override
+  String get desktopSshHiveEnabled => '하이브 켜짐';
+
+  @override
+  String get desktopSshHiveUnverified => '지문 미확인';
+
+  @override
+  String get desktopPairScopeLanOnly => 'LAN 전용 QR · 오른쪽에서 자체 릴레이 또는 DSH Remote를 켜면 원격 연결 가능';
+
+  @override
+  String get desktopPairScopeRelay => '자체 릴레이 포함 · 원격 연결 지원';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'LAN QR · DSH Remote로 원격 연결 활성화됨';
 
   @override
   String get desktopWindowTrayHardwareRender => '하드웨어 렌더링으로 복원 후 다시 시작';
@@ -18417,6 +18670,249 @@ class L10nKo extends L10n {
   String get modeStartup => '시작 시 열기';
 
   @override
+  String get plugslotsSurfaceSettingsItems => '설정 항목';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => '채팅 상단 버튼';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => '새 대화 추천';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => '빠른 패널 항목';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => '사이드바 바로가기';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => '대화 목록 배지';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => '개요 카드';
+
+  @override
+  String get plugslotsSurfaceFilesActions => '파일 작업';
+
+  @override
+  String get plugslotsSurfaceDiffActions => '변경 비교 작업';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => '결과물 작업';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => '터미널 도구 모음';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => '슬래시 명령어';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => '@ 멘션 소스';
+
+  @override
+  String get plugslotsSurfaceMessageFences => '메시지 뷰 블록';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => '입력창 도크';
+
+  @override
+  String get plugslotsSurfaceThemes => '테마';
+
+  @override
+  String get plugslotsSurfaceCanvases => '오프라인 캔버스';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return '\'$plugin\' 제공';
+  }
+
+  @override
+  String get plugslotsMoreSettings => '플러그인 설정 더 보기';
+
+  @override
+  String get plugslotsHeaderMore => '플러그인 작업 더 보기';
+
+  @override
+  String get plugslotsQuickPanelSection => '플러그인 바로가기';
+
+  @override
+  String get plugslotsDrawerShortcuts => '플러그인 바로가기';
+
+  @override
+  String get plugslotsTerminalToolbar => '플러그인 명령';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => '터미널에서 명령을 실행할까요?';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '\'$plugin\'에서 $cwd 경로로 다음을 실행하려고 합니다:\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => '실행';
+
+  @override
+  String get plugslotsFilesActions => '플러그인 파일 작업';
+
+  @override
+  String get plugslotsDiffActions => '플러그인 diff 작업';
+
+  @override
+  String get plugslotsArtifactsActions => '플러그인 결과물 작업';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '\'$plugin\'에서 이 diff를 읽으려고 합니다';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return '\'$plugin\' 뷰 펼치기';
+  }
+
+  @override
+  String get plugslotsFenceSource => '소스 보기';
+
+  @override
+  String get plugslotsFenceLoading => '플러그인 뷰 불러오는 중…';
+
+  @override
+  String get plugslotsDockPin => '도크 고정';
+
+  @override
+  String get plugslotsHeaderPin => '상단 버튼 고정';
+
+  @override
+  String get plugslotsDrawerPin => '사이드바 바로가기 고정';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return '여기에는 최대 $max개까지 고정할 수 있어요';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => '현재 호스트 브리지의 플러그인 사용 중';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return '\'$plugin\'의 파일을 첨부하지 못했습니다';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return '한 번에 최대 $count개, 파일당 8 MiB까지 첨부할 수 있어요';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => '확인';
+
+  @override
+  String get plugslotsPromptCancel => '취소';
+
+  @override
+  String get plugslotsBeforeSendSwitch => '전송 전 메시지 확인';
+
+  @override
+  String get plugslotsBeforeSendSubtitle => '전송 전에 초안을 검토하거나 수정할 수 있도록 허용 (기본 꺼짐)';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '\'$plugin\'에서 전송을 막았습니다: $warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => '무시하고 전송';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return '\'$plugin\'의 전송 전 확인';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => '변경 내용으로 전송';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => '원문 전송';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '\'$plugin\'에서 초안을 수정했어요. 확인 후 전송해 주세요';
+  }
+
+  @override
+  String get plugslotsClearData => '플러그인 데이터 지우기';
+
+  @override
+  String get plugslotsClearDataDone => '플러그인 데이터를 지웠습니다';
+
+  @override
+  String get plugslotsThemesSection => '플러그인 테마';
+
+  @override
+  String get plugslotsThemesEmpty => '플러그인에서 제공하는 테마가 없습니다';
+
+  @override
+  String get plugslotsThemePreview => '미리보기';
+
+  @override
+  String get plugslotsThemeApply => '테마 적용';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => '안전 모드에서는 플러그인 테마가 잠시 중단됩니다';
+
+  @override
+  String get plugslotsThemeUnavailableFallback => '플러그인 테마를 사용할 수 없어 기본 외관으로 복원했습니다';
+
+  @override
+  String get plugslotsCanvasLoading => '플러그인 캔버스 불러오는 중…';
+
+  @override
+  String get plugslotsCanvasUnavailable => '이 플랫폼에서는 플러그인 캔버스를 지원하지 않습니다';
+
+  @override
+  String get plugslotsCanvasFallbackAction => '네이티브 패널 열기';
+
+  @override
+  String get plugslotsCanvasCrashed => '플러그인 캔버스가 응답하지 않습니다';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return '\'$plugin\' 캔버스에서 오류가 반복되어 잠시 중단했습니다';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => '지금은 플러그인 캔버스 리소스를 불러올 수 없습니다';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return '외부 링크 $host을(를) 열까요?';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => '다시 불러오기';
+
+  @override
+  String get marketFlagBeforeSend => '전송 전 메시지 확인';
+
+  @override
+  String get marketFlagBeforeSendBody => '전송 전 훅을 선언하며, 사용자가 직접 허용한 경우 초안을 읽거나 수정할 수 있습니다';
+
+  @override
+  String get marketFlagCanvas => '오프라인 샌드박스 캔버스';
+
+  @override
+  String get marketFlagCanvasBody => '네트워크 접근 없이 포함된 로컬 정적 리소스만 사용하는 사용자 지정 캔버스 뷰입니다';
+
+  @override
+  String get marketFeatureNativeCanvas => '오프라인 캔버스';
+
+  @override
+  String get marketFeatureNativeTheme => '테마';
+
+  @override
+  String get marketFeatureNativeHooks => '이벤트 훅';
+
+  @override
   String get nearbyThisChat => '이 채팅';
 
   @override
@@ -23605,10 +24101,10 @@ class L10nKo extends L10n {
   String get remoteDshMode => '인스턴스 관리';
 
   @override
-  String get remoteManaged => '관리형 실행';
+  String get remoteManaged => '관리형 DSH';
 
   @override
-  String get remoteAttachOnly => '연결만';
+  String get remoteAttachOnly => '기존 DSH';
 
   @override
   String get remoteAgentsOnly => 'Agent 전용';
@@ -23618,9 +24114,6 @@ class L10nKo extends L10n {
 
   @override
   String get remoteAttachOnlyHelp => '원격 127.0.0.1의 지정 포트에만 포워딩하며, DSH를 시작·중지·재시작하지 않아요.';
-
-  @override
-  String get remoteAgentsOnlyHelp => 'DSH를 건너뛰고 원격 에이전트 호스트만 사용해요(Antigravity, Codex, Claude, Hive 등). Node 22+가 필요해요.';
 
   @override
   String get remoteAgentsOnlyConnected => 'SSH 연결됨(Agent 전용)';
@@ -24418,9 +24911,6 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DSH Remote는 한 번에 한 호스트만 연결해요. 전환하면 이전 호스트 연결이 끊어져요.';
-
-  @override
   String get remoteConnectComputer => '컴퓨터 또는 서버 연결';
 
   @override
@@ -24466,7 +24956,7 @@ class L10nKo extends L10n {
   String get remoteSshHosts => 'SSH 호스트';
 
   @override
-  String get remoteSshRequirements => '호스트에 SSH가 켜져 있고 DSH가 설치되어 있어야 해요';
+  String get remoteSshRequirements => '호스트에 SSH만 켜져 있으면 돼요 — 에이전트 전용(DSH 불필요) 또는 전체 DSH 지원';
 
   @override
   String get remoteAddSshHost => 'SSH 호스트 추가';
@@ -24531,9 +25021,6 @@ class L10nKo extends L10n {
   String get remoteErrRefreshHosts => '호스트 목록을 새로고침하지 못했어요';
 
   @override
-  String get remoteSwitchWarning => '한 번에 한 호스트만 연결해요. 전환하면 이전 호스트 연결이 끊어져요.';
-
-  @override
   String remoteHostOfflineHint(String name) {
     return '\'$name\' 호스트가 오프라인이에요. 컴퓨터에서 DSH를 시작한 뒤 다시 시도하세요.';
   }
@@ -24563,7 +25050,7 @@ class L10nKo extends L10n {
   String get remoteRelaySignInTitle => 'DSH Remote 로그인';
 
   @override
-  String get remoteRelaySignInHelp => '네트워크 설정이 필요 없으며 종단간 암호화로 연결돼요';
+  String get remoteRelaySignInHelp => 'DSH Remote 계정으로 여러 컴퓨터를 다른 네트워크에서 동기화해요 (선택)';
 
   @override
   String get remoteBrowserSignIn => '브라우저에서 로그인';
@@ -24942,6 +25429,9 @@ class L10nKo extends L10n {
 
   @override
   String get remoteDirectoryErrUnavailable => '이 호스트에서는 여기서 폴더를 탐색할 수 없어요';
+
+  @override
+  String get remoteDirectorySystemPicker => '시스템 창에서 선택';
 
   @override
   String get remoteWorkspaceErrUnsupported => '이 호스트는 이 작업을 지원하지 않아요';
@@ -25460,13 +25950,44 @@ class L10nKo extends L10n {
   String get execHostErrUnavailable => '이 컴퓨터에 연결할 수 없어요';
 
   @override
+  String get remoteSshConnectionMode => '연결 방식';
+
+  @override
+  String get remoteSshModeAgentHostHelp => 'DSH 설치 없이 호스트에 Node 22+만 있으면 에이전트를 자동 관리하고 하이브에도 합류해요';
+
+  @override
+  String get remoteSshAgentHostFooter => '호스트에 Node 22+만 있으면 첫 연결 시 경량 에이전트 호스트를 자동으로 배치해요.';
+
+  @override
+  String get remoteSshJoinHive => '하이브 자동 합류';
+
+  @override
+  String get remoteSshJoinHiveHelp => '호스트를 전환하지 않고도 하이브에서 이 호스트의 에이전트를 바로 호출할 수 있어요';
+
+  @override
+  String get remoteRemoveHost => '호스트 제거';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '‘$name’을(를) 제거할까요?';
+  }
+
+  @override
+  String get remoteRemoveHostBody => '이 기기와 호스트 간의 연결 권한을 해제합니다. 계정의 다른 기기에는 영향을 주지 않습니다. 다시 연결하려면 재페어링하거나 로그인하세요.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return '‘$name’을(를) 제거했습니다';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported => '이 서버는 아직 호스트 직접 제거를 지원하지 않습니다. 웹 콘솔에서 관리해 주세요.';
+
+  @override
+  String get remoteOpenConsoleShort => '웹 콘솔';
+
+  @override
   String get remotePairEntry => 'QR 코드로 컴퓨터 페어링';
-
-  @override
-  String get remotePairEntryHint => '컴퓨터의 Remote 플러그인 QR 코드를 스캔하세요. Remote 계정이 필요 없어요 (먼저 DeepSeek 로그인 필요).';
-
-  @override
-  String get remotePairAddComputer => 'QR 코드로 컴퓨터 추가';
 
   @override
   String get remotePairTitle => '컴퓨터 페어링';
@@ -25789,6 +26310,157 @@ class L10nKo extends L10n {
 
   @override
   String get askAiQuestionRemote => '내 컴퓨터나 서버는 어떻게 연결하고, 이 기기에서 직접 실행하는 것과 무엇이 다른가요?';
+
+  @override
+  String get rootTerminalTitle => 'Root 터미널';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Root 권한이 회수되었습니다';
+
+  @override
+  String get rootTerminalRevokedBody =>
+      'Root 플러그인이 꺼지거나 삭제되었거나 엔진이 안전 모드로 전환되어 모든 Root 프로세스를 종료했습니다. Root 플러그인을 다시 켠 뒤 여세요.';
+
+  @override
+  String get rootTerminalDenied => 'Root 관리자가 권한을 거부했습니다';
+
+  @override
+  String get rootSettingsTitle => 'Root 권한';
+
+  @override
+  String get rootSettingsProviders => '잠금 해제한 플러그인';
+
+  @override
+  String get rootSettingsAuthorized => 'Root 허용';
+
+  @override
+  String get rootSettingsAuthorizedYes => '허용됨';
+
+  @override
+  String get rootSettingsAuthorizedNo => '허용 안 됨';
+
+  @override
+  String get rootSettingsAuthorizedDone => 'Root 권한을 받았습니다';
+
+  @override
+  String get rootSettingsActivePty => '실행 중인 Root 터미널';
+
+  @override
+  String get rootSettingsPolicy => '플러그인 요청 확인 방식';
+
+  @override
+  String get rootPolicyAskEveryTime => '매번 확인';
+
+  @override
+  String get rootPolicyAskForWrites => '쓰기와 명령만 확인';
+
+  @override
+  String get rootPolicyTimedSession => '15분 동안 확인 안 함';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return '$time까지 확인하지 않음(화면을 잠그면 끝남)';
+  }
+
+  @override
+  String get rootSettingsBridge => '플러그인의 Root 요청 허용';
+
+  @override
+  String get rootSettingsBridgeHint => '끄면 플러그인이 Root 요청을 전혀 보낼 수 없습니다. 켜도 각 요청은 위에서 정한 방식으로 확인합니다.';
+
+  @override
+  String get rootSettingsOpenTerminal => 'Root 터미널 열기';
+
+  @override
+  String get rootSettingsRevokeAll => '모든 Root 프로세스 종료';
+
+  @override
+  String get rootSettingsRevoked => '모든 Root 프로세스를 종료했습니다';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return '완료하지 못했습니다($code)';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => 'DSH Go에 Root 권한을 줄까요?';
+
+  @override
+  String get rootAuthorizeRiskBody =>
+      '이어서 Root 관리자가 허용을 요청합니다. 허용하면 켜져 있는 Root 플러그인이 UID 0으로 시스템 파일을 읽고 쓰며 명령을 실행할 수 있고, 매번 정한 방식대로 확인합니다.';
+
+  @override
+  String get rootAuthorizeRiskAction => 'Root 허용';
+
+  @override
+  String get rootPolicyRiskTitle => 'Root 요청 확인을 완화할까요?';
+
+  @override
+  String get rootPolicyRiskBody =>
+      '플러그인의 일부 Root 작업은 더 이상 하나씩 묻지 않습니다. 실수로 시스템이 망가지거나 데이터가 유출될 수 있습니다. 언제든 \'매번 확인\'으로 되돌릴 수 있습니다.';
+
+  @override
+  String get rootPolicyRiskAction => '확인 완화';
+
+  @override
+  String get rootTerminalRiskTitle => 'Root 터미널을 열까요?';
+
+  @override
+  String get rootTerminalRiskBody => '이 휴대전화의 UID 0 터미널로, 샌드박스 밖에 있습니다. 입력하는 명령은 시스템에 바로 적용되어 휴대전화가 부팅되지 않을 수도 있습니다.';
+
+  @override
+  String get rootTerminalRiskAction => 'Root 터미널 열기';
+
+  @override
+  String get androidShellRootRiskTitle => 'AI Shell이 Root로 명령을 실행하게 할까요?';
+
+  @override
+  String get androidShellRootRiskBody =>
+      'AI가 시작한 명령은 UID 0으로 실행되어 어떤 시스템 파일이든 바꿀 수 있습니다. 명령마다 확인은 필요하지만, 확인 전에 내용을 꼭 살펴보세요.';
+
+  @override
+  String get androidShellRootRiskAction => 'Root 사용';
+
+  @override
+  String get selfUpdateRootRiskTitle => 'Root로 업데이트를 조용히 설치할까요?';
+
+  @override
+  String get selfUpdateRootRiskBody =>
+      '서명을 확인한 이 업데이트를 UID 0으로 바로 설치하며, 시스템 설치 확인 창은 뜨지 않습니다. Root 관리자가 먼저 허용을 요청할 수 있습니다.';
+
+  @override
+  String get selfUpdateRootRiskAction => 'Root로 설치';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired => 'Root 플러그인이 꺼지거나 삭제되었습니다. 다시 켜거나 Shizuku / ADB로 바꾸세요.';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Root 허용이 취소되었습니다';
+
+  @override
+  String get androidShellErrorRootStartFailed => 'Root 채널을 시작하지 못했습니다. Root 관리자가 허용했는지 확인하세요';
+
+  @override
+  String get androidShellRootHint => 'Root 백엔드는 UID 0으로 명령을 실행하며 하나씩 확인해야 합니다. Root 플러그인이 켜져 있을 때만 쓸 수 있습니다.';
+
+  @override
+  String get androidShellConnectRoot => 'Root 채널 연결';
+
+  @override
+  String get androidShellRootAvailable => 'Root 플러그인 켜짐';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot =>
+      '모든 방식은 서명과 시스템 보안 정책을 따르며 검사 생략을 보장하지 않습니다. Root 방식은 켜져 있는 Root 플러그인이 제공하며, 실패해도 방식을 자동으로 바꾸지 않습니다.';
+
+  @override
+  String get selfUpdateRootHint => '검증된 이 앱의 업데이트만 UID 0으로 설치합니다. Root 관리자가 허용을 요청할 수 있습니다.';
 
   @override
   String get phoneRuntimeUpgradeBase =>

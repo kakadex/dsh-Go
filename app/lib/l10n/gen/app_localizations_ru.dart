@@ -7785,6 +7785,15 @@ class L10nRu extends L10n {
   String get chatDeepSeekKeyMissing => 'API-ключ DeepSeek ещё не задан';
 
   @override
+  String get chatStillOnApiKeyChannel => 'Этот чат всё ещё использует канал с API-ключом';
+
+  @override
+  String get chatUseDeepSeekAccount => 'Использовать аккаунт DeepSeek';
+
+  @override
+  String get chatMovedToDeepSeekAccount => 'Нет API-ключа; чат переведён на аккаунт DeepSeek';
+
+  @override
   String get chatOutputLimitReached => 'Достигнут лимит длины ответа';
 
   @override
@@ -11776,7 +11785,7 @@ class L10nRu extends L10n {
       'Для компьютера с DSH Go для ПК просто отсканируйте его QR-код сопряжения — без аккаунта и SSH.';
 
   @override
-  String get computerPairEntry => 'Сопрячь компьютер по QR';
+  String get computerPairEntry => 'Сканировать QR для подключения компьютера';
 
   @override
   String get computerPairSubtitle => 'Отсканируйте QR-код в DSH Go на компьютере или вставьте ссылку сопряжения';
@@ -11815,6 +11824,83 @@ class L10nRu extends L10n {
 
   @override
   String get computerRename => 'Название';
+
+  @override
+  String get computerScanConnectSubtitle => 'Автоматически распознаёт QR-коды DSH Go для ПК и DSH Remote';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return 'Ретранслятор отклонил токен доступа для $name. Проверьте токен и выполните сопряжение заново.';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return 'Ретранслятор для $name перегружен. Повторите попытку позже.';
+  }
+
+  @override
+  String get computerPairRelay => 'Ретранслятор';
+
+  @override
+  String get computerPairRelayTokenTitle => 'Требуется токен доступа ретранслятора';
+
+  @override
+  String get computerPairRelayTokenBody =>
+      'Этот собственный ретранслятор требует токен доступа. Введите его для продолжения сопряжения — токен хранится только в защищённом хранилище этого устройства.';
+
+  @override
+  String get computerPairRelayTokenHint => 'Введите токен доступа ретранслятора';
+
+  @override
+  String get computerPairRelayTokenSubmit => 'Продолжить сопряжение';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => 'Неверный токен доступа ретранслятора. Проверьте и повторите попытку.';
+
+  @override
+  String get computerPairErrRelayBusy => 'Ретранслятор сейчас перегружен. Повторите попытку чуть позже.';
+
+  @override
+  String get computerPairErrRelayUnreachable =>
+      'Не удаётся подключиться к компьютеру. Убедитесь, что он в сети и ретранслятор доступен.';
+
+  @override
+  String get computerRelayUrlLabel => 'URL своего ретранслятора (необязательно)';
+
+  @override
+  String get computerRelayUrlHelp => 'Пусто — только локальная сеть; без входа и независимо от DSH Remote';
+
+  @override
+  String get computerRelayTokenLabel => 'Токен доступа ретранслятора (необязательно)';
+
+  @override
+  String get computerScopeLanOnly => 'Только LAN';
+
+  @override
+  String get computerScopeCrossNetwork => 'Удалённый доступ';
+
+  @override
+  String get computerScopeRelay => 'Свой ретранслятор';
+
+  @override
+  String get computerPairScope => 'Доступ';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'Этот QR-код работает только в одной локальной сети. Для доступа из других сетей включите «Свой ретранслятор» (без входа) или войдите в DSH Remote в разделе «Устройства» на компьютере.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Подключено к «$name» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере';
+  }
 
   @override
   String get desktopChats => 'Чаты';
@@ -12254,7 +12340,8 @@ class L10nRu extends L10n {
   String get desktopPhoneStep2 => 'Нажмите «Сканировать» и наведите камеру на QR-код слева';
 
   @override
-  String get desktopPhoneStep3 => 'Прямое соединение в локальной сети и зашифрованный ретранслятор вне дома';
+  String get desktopPhoneStep3 =>
+      'Мгновенное подключение в одной LAN; для доступа извне включите свой ретранслятор или DSH Remote в «Устройствах»';
 
   @override
   String get desktopFirewallAllowed => 'Входящее правило LAN разрешено';
@@ -12283,6 +12370,183 @@ class L10nRu extends L10n {
   String desktopUpdateReadyPill(String version) {
     return 'Версия $version готова';
   }
+
+  @override
+  String get desktopCrossNetworkSection => 'Между сетями';
+
+  @override
+  String get desktopRelayTitle => 'Свой ретранслятор';
+
+  @override
+  String get desktopRelayNoLoginBadge => 'Без входа';
+
+  @override
+  String get desktopRelayHint => 'Без аккаунта — укажите свой URL ретранслятора для шифрованного доступа между сетями';
+
+  @override
+  String get desktopRelayDeployNote =>
+      'Разворачивается отдельно в Docker или Cloudflare Workers, не зависит от DSH Remote';
+
+  @override
+  String get desktopRelayStatusOff => 'Выкл.';
+
+  @override
+  String get desktopRelayStatusStandby => 'Ожидание';
+
+  @override
+  String get desktopRelayStatusConnecting => 'Подключение…';
+
+  @override
+  String get desktopRelayStatusConnected => 'Подключено';
+
+  @override
+  String get desktopRelayStatusError => 'Ошибка';
+
+  @override
+  String get desktopRelayConfigure => 'Настроить';
+
+  @override
+  String get desktopRelayUrlLabel => 'URL ретранслятора';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl =>
+      'Введите корректный https:// URL ретранслятора (http:// разрешён только для локальных адресов)';
+
+  @override
+  String get desktopRelayTokenLabel => 'Токен доступа (необязательно)';
+
+  @override
+  String get desktopRelayTokenHint => 'Только если ретранслятор требует RELAY_TOKEN';
+
+  @override
+  String get desktopRelayTokenKeepHint => 'Настроен — оставьте пустым, чтобы сохранить';
+
+  @override
+  String get desktopRelayTokenConfigured => 'Токен настроен';
+
+  @override
+  String get desktopRelayTokenClear => 'Очистить токен';
+
+  @override
+  String get desktopRelayTokenWillClear => 'Токен будет удалён после сохранения';
+
+  @override
+  String get desktopRelaySaveFailed => 'Не удалось сохранить настройки ретранслятора. Повторите попытку.';
+
+  @override
+  String get desktopJoinRelayTokenBody =>
+      'Ретранслятор из этой ссылки требует токен доступа. Введите его для продолжения.';
+
+  @override
+  String get desktopJoinRelayAuthFailed => 'Не удалось присоединиться — ретранслятор отклонил токен доступа';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => 'Необязательно';
+
+  @override
+  String get desktopRemoteAccountHint =>
+      'Подключайте несколько компьютеров между сетями под одним аккаунтом или на своём сервере';
+
+  @override
+  String get desktopRemoteHostOnline => 'Хост в сети';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => 'Режим привязанного хоста';
+
+  @override
+  String get desktopRemoteHostOnlyHint =>
+      'В сети через QR-сопряжение с телефоном. Войдите в аккаунт, чтобы подключать другие хосты в Улей.';
+
+  @override
+  String get desktopRemoteServerLabel => 'Адрес сервера';
+
+  @override
+  String get desktopRemoteServerApply => 'Применить';
+
+  @override
+  String get desktopRemoteInvalidServer =>
+      'Введите корректный https:// адрес сервера (http:// разрешён только для локальных адресов)';
+
+  @override
+  String get desktopRemoteOAuthWaiting => 'Завершите вход в браузере…';
+
+  @override
+  String get desktopRemotePairStart => 'Привязать по QR с телефона';
+
+  @override
+  String get desktopRemotePairQrHint => 'Отсканируйте в DSH Go на телефоне и введите показанный 8-значный код';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return 'Отсканировано: «$name»';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => 'Введите 8-значный код';
+
+  @override
+  String get desktopRemotePairConfirm => 'Подтвердить привязку';
+
+  @override
+  String get desktopRemotePasswordLogin => 'Почта и пароль';
+
+  @override
+  String get desktopRemote2faHint => 'Введите код двухфакторной аутентификации';
+
+  @override
+  String get desktopRemote2faSubmit => 'Подтвердить и войти';
+
+  @override
+  String get desktopRemoteSiblingHosts => 'Другие хосты этого аккаунта';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => 'Других хостов пока нет — нажмите «Обновить»';
+
+  @override
+  String get desktopRemoteJoinHive => 'В Улей';
+
+  @override
+  String get desktopRemoteDisconnectHive => 'Отключить';
+
+  @override
+  String get desktopRemoteInHive => 'В Улье';
+
+  @override
+  String get desktopRemoteActionFailed => 'Не удалось выполнить действие. Повторите попытку.';
+
+  @override
+  String get desktopRemoteCollapse => 'Скрыть';
+
+  @override
+  String get desktopSshTitle => 'SSH-хосты';
+
+  @override
+  String get desktopSshHint => 'Прямое подключение к своим серверам — без ретранслятора и без установки DSH';
+
+  @override
+  String get desktopSshLeaveHive => 'Из Улья';
+
+  @override
+  String get desktopSshHiveEnabled => 'Улей включён';
+
+  @override
+  String get desktopSshHiveUnverified => 'Отпечаток не подтверждён';
+
+  @override
+  String get desktopPairScopeLanOnly =>
+      'QR только для LAN · Включите справа «Свой ретранслятор» или DSH Remote для доступа извне';
+
+  @override
+  String get desktopPairScopeRelay => 'Со своим ретранслятором · Доступ из других сетей';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'QR для LAN · Удалённый доступ работает через DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Вернуть аппаратный рендеринг и перезапустить';
@@ -19989,6 +20253,251 @@ class L10nRu extends L10n {
   String get modeStartup => 'Открывать при запуске';
 
   @override
+  String get plugslotsSurfaceSettingsItems => 'Пункты настроек';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => 'Кнопки в шапке чата';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => 'Подсказки нового чата';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => 'Пункты быстрой панели';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => 'Ярлыки в боковой панели';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => 'Значки списка чатов';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => 'Карточки обзора';
+
+  @override
+  String get plugslotsSurfaceFilesActions => 'Действия с файлами';
+
+  @override
+  String get plugslotsSurfaceDiffActions => 'Действия с diff';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => 'Действия с артефактами';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => 'Панель терминала';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => 'Слэш-команды';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => 'Источники @-упоминаний';
+
+  @override
+  String get plugslotsSurfaceMessageFences => 'Блоки в сообщениях';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => 'Панели над полем ввода';
+
+  @override
+  String get plugslotsSurfaceThemes => 'Темы оформления';
+
+  @override
+  String get plugslotsSurfaceCanvases => 'Офлайн-холсты';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return 'От «$plugin»';
+  }
+
+  @override
+  String get plugslotsMoreSettings => 'Другие настройки плагинов';
+
+  @override
+  String get plugslotsHeaderMore => 'Другие действия плагинов';
+
+  @override
+  String get plugslotsQuickPanelSection => 'Ярлыки плагинов';
+
+  @override
+  String get plugslotsDrawerShortcuts => 'Ярлыки плагинов';
+
+  @override
+  String get plugslotsTerminalToolbar => 'Команды плагинов';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => 'Выполнить команду в терминале?';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '«$plugin» хочет выполнить в $cwd:\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => 'Выполнить';
+
+  @override
+  String get plugslotsFilesActions => 'Действия плагинов с файлом';
+
+  @override
+  String get plugslotsDiffActions => 'Действия плагинов с diff';
+
+  @override
+  String get plugslotsArtifactsActions => 'Действия плагинов с артефактом';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '«$plugin» запрашивает чтение этого diff';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return 'Развернуть блок «$plugin»';
+  }
+
+  @override
+  String get plugslotsFenceSource => 'Исходный код';
+
+  @override
+  String get plugslotsFenceLoading => 'Загрузка блока плагина…';
+
+  @override
+  String get plugslotsDockPin => 'Закрепить панель';
+
+  @override
+  String get plugslotsHeaderPin => 'Закрепить кнопку в шапке';
+
+  @override
+  String get plugslotsDrawerPin => 'Закрепить ярлык в меню';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return 'Здесь можно закрепить не более $max';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => 'Используются плагины активного хоста';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return 'Не удалось прикрепить файл от «$plugin»';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return 'До $count файлов за раз, не более 8 МиБ каждый';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => 'ОК';
+
+  @override
+  String get plugslotsPromptCancel => 'Отмена';
+
+  @override
+  String get plugslotsBeforeSendSwitch => 'Проверка перед отправкой';
+
+  @override
+  String get plugslotsBeforeSendSubtitle =>
+      'Разрешить проверку или правку черновика перед отправкой (выкл. по умолчанию)';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '«$plugin» остановил отправку: $warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => 'Отправить всё равно';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return 'Предупреждение от «$plugin»';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => 'Применить и отправить';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => 'Отправить исходный';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '«$plugin» изменил черновик; проверьте перед отправкой';
+  }
+
+  @override
+  String get plugslotsClearData => 'Очистить данные плагина';
+
+  @override
+  String get plugslotsClearDataDone => 'Данные плагина очищены';
+
+  @override
+  String get plugslotsThemesSection => 'Темы плагинов';
+
+  @override
+  String get plugslotsThemesEmpty => 'Нет тем от плагинов';
+
+  @override
+  String get plugslotsThemePreview => 'Предпросмотр';
+
+  @override
+  String get plugslotsThemeApply => 'Применить тему';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => 'Темы плагинов приостановлены в безопасном режиме';
+
+  @override
+  String get plugslotsThemeUnavailableFallback => 'Тема плагина недоступна; возвращён стандартный вид';
+
+  @override
+  String get plugslotsCanvasLoading => 'Загрузка холста плагина…';
+
+  @override
+  String get plugslotsCanvasUnavailable => 'Холст плагина не поддерживается на этой платформе';
+
+  @override
+  String get plugslotsCanvasFallbackAction => 'Открыть нативную панель';
+
+  @override
+  String get plugslotsCanvasCrashed => 'Холст плагина перестал отвечать';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return 'Холст «$plugin» временно отключён после повторных сбоев';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => 'Не удалось загрузить ресурсы холста плагина';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return 'Открыть внешнюю ссылку $host?';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => 'Перезагрузить';
+
+  @override
+  String get marketFlagBeforeSend => 'Проверка перед отправкой';
+
+  @override
+  String get marketFlagBeforeSendBody =>
+      'Объявляет перехватчик отправки; может читать или менять черновики только после явного разрешения';
+
+  @override
+  String get marketFlagCanvas => 'Офлайн-холст в песочнице';
+
+  @override
+  String get marketFlagCanvasBody => 'Содержит локальный холст только со встроенными ресурсами без доступа к сети';
+
+  @override
+  String get marketFeatureNativeCanvas => 'Офлайн-холст';
+
+  @override
+  String get marketFeatureNativeTheme => 'Темы';
+
+  @override
+  String get marketFeatureNativeHooks => 'Хуки событий';
+
+  @override
   String get nearbyThisChat => 'Этот чат';
 
   @override
@@ -25637,10 +26146,10 @@ class L10nRu extends L10n {
   String get remoteDshMode => 'Управление экземпляром';
 
   @override
-  String get remoteManaged => 'Запуск';
+  String get remoteManaged => 'Управляемый DSH';
 
   @override
-  String get remoteAttachOnly => 'Подключение';
+  String get remoteAttachOnly => 'Готовый DSH';
 
   @override
   String get remoteAgentsOnly => 'Агенты';
@@ -25652,10 +26161,6 @@ class L10nRu extends L10n {
   @override
   String get remoteAttachOnlyHelp =>
       'Только перенаправляет трафик на заданный порт 127.0.0.1 на сервере — не запускает, не останавливает и не перезапускает DSH.';
-
-  @override
-  String get remoteAgentsOnlyHelp =>
-      'Пропускает DSH и использует только удалённый хост агентов (Antigravity, Codex, Claude, Hive и др.). Требуется Node 22+.';
 
   @override
   String get remoteAgentsOnlyConnected => 'Подключено по SSH (только Agent)';
@@ -26530,10 +27035,6 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning =>
-      'DSH Remote подключается к одному хосту за раз. Переключение отключит предыдущий.';
-
-  @override
   String get remoteConnectComputer => 'Подключить компьютер или сервер';
 
   @override
@@ -26580,7 +27081,8 @@ class L10nRu extends L10n {
   String get remoteSshHosts => 'SSH-хосты';
 
   @override
-  String get remoteSshRequirements => 'На хосте должен быть включён SSH и установлен DSH';
+  String get remoteSshRequirements =>
+      'Достаточно SSH на хосте — поддерживается режим «Только агенты» (без DSH) или полный DSH';
 
   @override
   String get remoteAddSshHost => 'Добавить SSH-хост';
@@ -26645,10 +27147,6 @@ class L10nRu extends L10n {
   String get remoteErrRefreshHosts => 'Не удалось обновить список хостов';
 
   @override
-  String get remoteSwitchWarning =>
-      'Подключение возможно только к одному хосту за раз. Переключение отключит предыдущий.';
-
-  @override
   String remoteHostOfflineHint(String name) {
     return '«$name» не в сети. Запустите DSH на этом компьютере и попробуйте снова.';
   }
@@ -26679,7 +27177,8 @@ class L10nRu extends L10n {
   String get remoteRelaySignInTitle => 'Вход в DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => 'Без настройки сети. Сквозное шифрование.';
+  String get remoteRelaySignInHelp =>
+      'Синхронизация нескольких компьютеров между сетями через аккаунт DSH Remote (необязательно)';
 
   @override
   String get remoteBrowserSignIn => 'Войти в браузере';
@@ -27079,6 +27578,9 @@ class L10nRu extends L10n {
 
   @override
   String get remoteDirectoryErrUnavailable => 'Этот хост не может просматривать папки здесь';
+
+  @override
+  String get remoteDirectorySystemPicker => 'Выбрать в системном окне';
 
   @override
   String get remoteWorkspaceErrUnsupported => 'Этот хост не поддерживает это действие';
@@ -27709,14 +28211,48 @@ class L10nRu extends L10n {
   String get execHostErrUnavailable => 'Не удаётся связаться с этим компьютером';
 
   @override
+  String get remoteSshConnectionMode => 'Режим подключения';
+
+  @override
+  String get remoteSshModeAgentHostHelp =>
+      'Без установки DSH — нужен только Node 22+ на хосте; автоматически управляет агентами и может войти в Улей';
+
+  @override
+  String get remoteSshAgentHostFooter =>
+      'Достаточно Node 22+ на хосте — лёгкий хост агентов развернётся при первом подключении.';
+
+  @override
+  String get remoteSshJoinHive => 'Автоматически входить в Улей';
+
+  @override
+  String get remoteSshJoinHiveHelp => 'Позволяет вызывать агентов этого хоста прямо в Улье без переключения хоста';
+
+  @override
+  String get remoteRemoveHost => 'Удалить хост';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'Это отзовёт авторизацию между этим устройством и хостом, не затрагивая другие устройства аккаунта. Позже можно снова выполнить сопряжение или вход.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Хост «$name» удалён';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'Этот сервер пока не поддерживает прямое удаление хостов. Управляйте ими в веб-консоли.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Веб-консоль';
+
+  @override
   String get remotePairEntry => 'Сопрячь компьютер по QR';
-
-  @override
-  String get remotePairEntryHint =>
-      'Отсканируйте QR-код в плагине Remote на компьютере. Аккаунт Remote не нужен (сначала войдите в DeepSeek).';
-
-  @override
-  String get remotePairAddComputer => 'Добавить компьютер по QR';
 
   @override
   String get remotePairTitle => 'Сопряжение с компьютером';
@@ -28058,6 +28594,162 @@ class L10nRu extends L10n {
   @override
   String get askAiQuestionRemote =>
       'Как подключить свой компьютер или сервер и чем это отличается от работы на этом телефоне?';
+
+  @override
+  String get rootTerminalTitle => 'Root-терминал';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Доступ Root отозван';
+
+  @override
+  String get rootTerminalRevokedBody =>
+      'Плагин Root выключен или удалён, либо движок перешёл в безопасный режим, поэтому все процессы Root завершены. Снова включите плагин Root, чтобы открыть терминал.';
+
+  @override
+  String get rootTerminalDenied => 'Root-менеджер отказал в доступе';
+
+  @override
+  String get rootSettingsTitle => 'Доступ Root';
+
+  @override
+  String get rootSettingsProviders => 'Разблокировано плагином';
+
+  @override
+  String get rootSettingsAuthorized => 'Разрешение Root';
+
+  @override
+  String get rootSettingsAuthorizedYes => 'Выдано';
+
+  @override
+  String get rootSettingsAuthorizedNo => 'Не выдано';
+
+  @override
+  String get rootSettingsAuthorizedDone => 'Доступ Root получен';
+
+  @override
+  String get rootSettingsActivePty => 'Запущенные Root-терминалы';
+
+  @override
+  String get rootSettingsPolicy => 'Подтверждение запросов плагинов';
+
+  @override
+  String get rootPolicyAskEveryTime => 'Спрашивать каждый раз';
+
+  @override
+  String get rootPolicyAskForWrites => 'Спрашивать только про запись и команды';
+
+  @override
+  String get rootPolicyTimedSession => 'Не спрашивать 15 минут';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return 'Без подтверждений до $time; блокировка экрана это прекращает';
+  }
+
+  @override
+  String get rootSettingsBridge => 'Разрешить плагинам запросы Root';
+
+  @override
+  String get rootSettingsBridgeHint =>
+      'Когда выключено, плагины не могут отправить ни одного запроса Root. Когда включено, каждый запрос подтверждается так, как выбрано выше.';
+
+  @override
+  String get rootSettingsOpenTerminal => 'Открыть Root-терминал';
+
+  @override
+  String get rootSettingsRevokeAll => 'Завершить все процессы Root';
+
+  @override
+  String get rootSettingsRevoked => 'Все процессы Root завершены';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return 'Не получилось ($code)';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => 'Дать DSH Go доступ Root?';
+
+  @override
+  String get rootAuthorizeRiskBody =>
+      'Дальше разрешение запросит Root-менеджер. После этого включённые плагины Root смогут читать и менять системные файлы и выполнять команды от UID 0 — с подтверждением так, как вы настроили.';
+
+  @override
+  String get rootAuthorizeRiskAction => 'Разрешить Root';
+
+  @override
+  String get rootPolicyRiskTitle => 'Ослабить подтверждение запросов Root?';
+
+  @override
+  String get rootPolicyRiskBody =>
+      'Часть действий Root от плагинов больше не будет спрашивать вас по одному. Ошибка может сломать систему или привести к утечке данных. Вернуться к «Спрашивать каждый раз» можно в любой момент.';
+
+  @override
+  String get rootPolicyRiskAction => 'Ослабить подтверждение';
+
+  @override
+  String get rootTerminalRiskTitle => 'Открыть Root-терминал?';
+
+  @override
+  String get rootTerminalRiskBody =>
+      'Это терминал UID 0 этого телефона вне песочницы. Каждая команда действует прямо на систему и может сделать телефон незагружаемым.';
+
+  @override
+  String get rootTerminalRiskAction => 'Открыть Root-терминал';
+
+  @override
+  String get androidShellRootRiskTitle => 'Разрешить AI Shell выполнять команды от Root?';
+
+  @override
+  String get androidShellRootRiskBody =>
+      'Команды, запущенные ИИ, будут выполняться от UID 0 и смогут менять любые системные файлы. Каждую всё равно нужно подтвердить — прочитайте её перед этим.';
+
+  @override
+  String get androidShellRootRiskAction => 'Использовать Root';
+
+  @override
+  String get selfUpdateRootRiskTitle => 'Тихо установить обновление через Root?';
+
+  @override
+  String get selfUpdateRootRiskBody =>
+      'Это обновление с проверенной подписью будет установлено напрямую от UID 0, без системного окна установки. Root-менеджер может сначала запросить разрешение.';
+
+  @override
+  String get selfUpdateRootRiskAction => 'Установить через Root';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired =>
+      'Плагин Root выключен или удалён. Включите его снова или вернитесь к Shizuku / ADB.';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Разрешение Root отменено';
+
+  @override
+  String get androidShellErrorRootStartFailed => 'Канал Root не запустился; проверьте, выдал ли Root-менеджер доступ';
+
+  @override
+  String get androidShellRootHint =>
+      'Бэкенд Root выполняет команды от UID 0, каждую нужно подтвердить; доступен, только пока включён плагин Root.';
+
+  @override
+  String get androidShellConnectRoot => 'Подключить канал Root';
+
+  @override
+  String get androidShellRootAvailable => 'Плагин Root включён';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot =>
+      'Все способы ограничены подписью и политикой безопасности системы и не гарантируют пропуск проверки. Способ Root предоставляет включённый плагин Root; при ошибке способ сам не меняется.';
+
+  @override
+  String get selfUpdateRootHint =>
+      'Устанавливает от UID 0 только проверенные обновления этого приложения. Root-менеджер может запросить разрешение.';
 
   @override
   String get phoneRuntimeUpgradeBase =>

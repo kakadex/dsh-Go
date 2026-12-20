@@ -7062,6 +7062,15 @@ class L10nZh extends L10n {
   String get chatDeepSeekKeyMissing => '还没有 DeepSeek API Key';
 
   @override
+  String get chatStillOnApiKeyChannel => '这段对话还在走 API Key 渠道';
+
+  @override
+  String get chatUseDeepSeekAccount => '改用 DeepSeek 账号';
+
+  @override
+  String get chatMovedToDeepSeekAccount => '没有 API Key，已改走 DeepSeek 账号';
+
+  @override
   String get chatOutputLimitReached => '已达单次输出上限';
 
   @override
@@ -10762,7 +10771,7 @@ class L10nZh extends L10n {
   String get computerSectionFooter => '装有 DSH Go 桌面版的电脑，扫它的配对二维码即可，不需要账号和 SSH。';
 
   @override
-  String get computerPairEntry => '扫码配对电脑';
+  String get computerPairEntry => '扫一扫连接电脑';
 
   @override
   String get computerPairSubtitle => '扫描电脑上 DSH Go 显示的二维码，或粘贴它的配对链接';
@@ -10798,6 +10807,79 @@ class L10nZh extends L10n {
 
   @override
   String get computerRename => '名称';
+
+  @override
+  String get computerScanConnectSubtitle => '支持桌面版配对码与 DSH Remote 二维码，自动识别';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return '$name 的中继访问令牌无效或未提供，请检查令牌后重新配对。';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return '$name 的中继连接数已满，请稍后重试。';
+  }
+
+  @override
+  String get computerPairRelay => '中继';
+
+  @override
+  String get computerPairRelayTokenTitle => '需要中继访问令牌';
+
+  @override
+  String get computerPairRelayTokenBody => '该自建中继启用了访问令牌校验。请输入中继令牌以继续配对，令牌仅保存在本机安全存储中。';
+
+  @override
+  String get computerPairRelayTokenHint => '输入中继访问令牌';
+
+  @override
+  String get computerPairRelayTokenSubmit => '继续配对';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => '中继访问令牌无效，请检查后重试。';
+
+  @override
+  String get computerPairErrRelayBusy => '中继当前连接数已达上限，请稍后再试。';
+
+  @override
+  String get computerPairErrRelayUnreachable => '连不上这台电脑。请确认它在线，且中继服务可用。';
+
+  @override
+  String get computerRelayUrlLabel => '自建中继地址（可选）';
+
+  @override
+  String get computerRelayUrlHelp => '留空仅走局域网；免登录，不依赖 DSH Remote';
+
+  @override
+  String get computerRelayTokenLabel => '中继访问令牌（可选）';
+
+  @override
+  String get computerScopeLanOnly => '仅局域网';
+
+  @override
+  String get computerScopeCrossNetwork => '支持跨网';
+
+  @override
+  String get computerScopeRelay => '自建中继';
+
+  @override
+  String get computerPairScope => '范围';
+
+  @override
+  String get computerPairLanOnlyHint => '当前二维码仅支持同一局域网直连；如需移动网络跨网访问，请在电脑端「设备」开启「自建中继（免登录）」或登录「DSH Remote」。';
+
+  @override
+  String get computerPairRelayCrossNetHint => '同一局域网优先直连，切到外部网络时自动经自建中继端到端加密连接。';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      '标有「仅局域网」的电脑需与手机同 Wi-Fi；如需外出跨网，请在电脑端「设备」开启自建中继（免登录）或登录 DSH Remote，也可点右侧设置补填中继地址。';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return '已连接「$name」（仅局域网）· 跨网请在电脑端开启自建中继或 DSH Remote';
+  }
 
   @override
   String get desktopChats => '对话';
@@ -11204,7 +11286,7 @@ class L10nZh extends L10n {
   String get desktopPhoneStep2 => '点右上角扫码，对准左侧二维码';
 
   @override
-  String get desktopPhoneStep3 => '同一局域网直连，外出自动切换加密中继';
+  String get desktopPhoneStep3 => '同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote';
 
   @override
   String get desktopFirewallAllowed => '已放行局域网入站连接';
@@ -11233,6 +11315,176 @@ class L10nZh extends L10n {
   String desktopUpdateReadyPill(String version) {
     return '新版本 $version 已就绪';
   }
+
+  @override
+  String get desktopCrossNetworkSection => '跨网连接';
+
+  @override
+  String get desktopRelayTitle => '自建中继';
+
+  @override
+  String get desktopRelayNoLoginBadge => '免登录';
+
+  @override
+  String get desktopRelayHint => '无需账号，填自己的中继地址即可跨网加密直连';
+
+  @override
+  String get desktopRelayDeployNote => '支持 Docker 或 Cloudflare Worker 独立部署，不依赖 DSH Remote';
+
+  @override
+  String get desktopRelayStatusOff => '已关闭';
+
+  @override
+  String get desktopRelayStatusStandby => '待机';
+
+  @override
+  String get desktopRelayStatusConnecting => '正在连接…';
+
+  @override
+  String get desktopRelayStatusConnected => '已连接';
+
+  @override
+  String get desktopRelayStatusError => '连接出错';
+
+  @override
+  String get desktopRelayConfigure => '配置';
+
+  @override
+  String get desktopRelayUrlLabel => '中继地址';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl => '请输入有效的 https:// 中继地址（仅本机或局域网允许 http://）';
+
+  @override
+  String get desktopRelayTokenLabel => '访问令牌（可选）';
+
+  @override
+  String get desktopRelayTokenHint => '仅中继启用 RELAY_TOKEN 时填写';
+
+  @override
+  String get desktopRelayTokenKeepHint => '已配置，留空保持不变';
+
+  @override
+  String get desktopRelayTokenConfigured => '已配置令牌';
+
+  @override
+  String get desktopRelayTokenClear => '清除令牌';
+
+  @override
+  String get desktopRelayTokenWillClear => '保存后将清除已配置令牌';
+
+  @override
+  String get desktopRelaySaveFailed => '没能保存中继配置，请稍后再试';
+
+  @override
+  String get desktopJoinRelayTokenBody => '该链接指向的中继需要访问令牌，请输入后继续加入。';
+
+  @override
+  String get desktopJoinRelayAuthFailed => '中继访问令牌无效，没能加入';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => '可选';
+
+  @override
+  String get desktopRemoteAccountHint => '用同一账号跨网连多台电脑，也支持自建服务端';
+
+  @override
+  String get desktopRemoteHostOnline => '主机已上线';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => '配对主机模式';
+
+  @override
+  String get desktopRemoteHostOnlyHint => '当前通过手机扫码配对上线，手机可远程连接此电脑；完整账号登录后可加入其他主机的蜂巢';
+
+  @override
+  String get desktopRemoteServerLabel => '服务器地址';
+
+  @override
+  String get desktopRemoteServerApply => '应用';
+
+  @override
+  String get desktopRemoteInvalidServer => '请输入有效的 https:// 服务器地址（仅本机或局域网允许 http://）';
+
+  @override
+  String get desktopRemoteOAuthWaiting => '请在浏览器中完成授权登录…';
+
+  @override
+  String get desktopRemotePairStart => '手机扫码配对';
+
+  @override
+  String get desktopRemotePairQrHint => '用手机版 DSH Go 扫一扫，输入手机上显示的 8 位验证码完成绑定';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return '已由「$name」扫码';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => '输入 8 位验证码';
+
+  @override
+  String get desktopRemotePairConfirm => '确认绑定';
+
+  @override
+  String get desktopRemotePasswordLogin => '邮箱密码登录';
+
+  @override
+  String get desktopRemote2faHint => '请输入两步验证码';
+
+  @override
+  String get desktopRemote2faSubmit => '验证并登录';
+
+  @override
+  String get desktopRemoteSiblingHosts => '同账号的其他主机';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => '暂无其他主机，点刷新获取最新列表';
+
+  @override
+  String get desktopRemoteJoinHive => '加入蜂巢';
+
+  @override
+  String get desktopRemoteDisconnectHive => '断开';
+
+  @override
+  String get desktopRemoteInHive => '已加入蜂巢';
+
+  @override
+  String get desktopRemoteActionFailed => '操作没能完成，请稍后重试';
+
+  @override
+  String get desktopRemoteCollapse => '收起';
+
+  @override
+  String get desktopSshTitle => 'SSH 主机';
+
+  @override
+  String get desktopSshHint => '直连自有服务器，无需中继，也可免装 DSH';
+
+  @override
+  String get desktopSshLeaveHive => '移出蜂巢';
+
+  @override
+  String get desktopSshHiveEnabled => '已启用蜂巢';
+
+  @override
+  String get desktopSshHiveUnverified => '待验证指纹';
+
+  @override
+  String get desktopPairScopeLanOnly => '当前二维码仅限局域网 · 开启右侧「自建中继」或「DSH Remote」即可跨网';
+
+  @override
+  String get desktopPairScopeRelay => '已附带自建中继 · 支持跨网连接';
+
+  @override
+  String get desktopPairScopeLanWithRemote => '二维码仅局域网 · 已通过 DSH Remote 支持跨网';
 
   @override
   String get desktopWindowTrayHardwareRender => '恢复硬件渲染并重启';
@@ -18335,6 +18587,249 @@ class L10nZh extends L10n {
   String get modeStartup => '启动时进入';
 
   @override
+  String get plugslotsSurfaceSettingsItems => '设置项';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => '对话顶栏按钮';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => '新对话推荐';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => '快捷面板入口';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => '抽屉快捷入口';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => '会话列表徽标';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => '对话总览卡片';
+
+  @override
+  String get plugslotsSurfaceFilesActions => '文件操作';
+
+  @override
+  String get plugslotsSurfaceDiffActions => '代码差异操作';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => '产物操作';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => '终端工具栏';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => '斜杠命令';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => '@ 提及来源';
+
+  @override
+  String get plugslotsSurfaceMessageFences => '消息视图块';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => '输入框停靠条';
+
+  @override
+  String get plugslotsSurfaceThemes => '外观主题';
+
+  @override
+  String get plugslotsSurfaceCanvases => '离线画布';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return '来自「$plugin」';
+  }
+
+  @override
+  String get plugslotsMoreSettings => '更多插件设置';
+
+  @override
+  String get plugslotsHeaderMore => '更多插件操作';
+
+  @override
+  String get plugslotsQuickPanelSection => '插件快捷入口';
+
+  @override
+  String get plugslotsDrawerShortcuts => '插件快捷方式';
+
+  @override
+  String get plugslotsTerminalToolbar => '插件命令';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => '在终端执行命令？';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '「$plugin」想在 $cwd 执行：\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => '执行';
+
+  @override
+  String get plugslotsFilesActions => '插件文件操作';
+
+  @override
+  String get plugslotsDiffActions => '插件差异操作';
+
+  @override
+  String get plugslotsArtifactsActions => '插件产物操作';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '「$plugin」要读取这段差异';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return '展开「$plugin」视图';
+  }
+
+  @override
+  String get plugslotsFenceSource => '查看源码';
+
+  @override
+  String get plugslotsFenceLoading => '正在载入插件视图…';
+
+  @override
+  String get plugslotsDockPin => '置顶停靠条';
+
+  @override
+  String get plugslotsHeaderPin => '置顶顶栏按钮';
+
+  @override
+  String get plugslotsDrawerPin => '置顶抽屉快捷入口';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return '该位置最多置顶 $max 项';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => '使用当前主机桥接提供的插件';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return '没能附加来自「$plugin」的文件';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return '一次最多附加 $count 个文件，单个不超过 8 MiB';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => '确定';
+
+  @override
+  String get plugslotsPromptCancel => '取消';
+
+  @override
+  String get plugslotsBeforeSendSwitch => '发送前检查消息';
+
+  @override
+  String get plugslotsBeforeSendSubtitle => '允许在发送前审阅或提醒草稿，默认关闭';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '「$plugin」拦截了发送：$warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => '忽略并直接发送';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return '「$plugin」的发送前提醒';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => '采用修改并发送';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => '发原文';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '「$plugin」已修改草稿，请确认后再发';
+  }
+
+  @override
+  String get plugslotsClearData => '清除插件数据';
+
+  @override
+  String get plugslotsClearDataDone => '已清除插件数据';
+
+  @override
+  String get plugslotsThemesSection => '插件主题';
+
+  @override
+  String get plugslotsThemesEmpty => '暂无插件提供的主题';
+
+  @override
+  String get plugslotsThemePreview => '预览';
+
+  @override
+  String get plugslotsThemeApply => '应用主题';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => '安全模式下已暂时停用插件主题';
+
+  @override
+  String get plugslotsThemeUnavailableFallback => '插件主题不可用，已恢复默认外观';
+
+  @override
+  String get plugslotsCanvasLoading => '正在载入插件画布…';
+
+  @override
+  String get plugslotsCanvasUnavailable => '此平台暂不支持插件画布';
+
+  @override
+  String get plugslotsCanvasFallbackAction => '改用原生面板';
+
+  @override
+  String get plugslotsCanvasCrashed => '插件画布已停止响应';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return '「$plugin」画布多次异常，已暂时停用';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => '当前无法加载插件画布资源';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return '打开外部链接 $host？';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => '重新载入';
+
+  @override
+  String get marketFlagBeforeSend => '发送前检查消息';
+
+  @override
+  String get marketFlagBeforeSendBody => '声明了发送前拦截钩子，需你手动授权后才能读取或修改待发草稿';
+
+  @override
+  String get marketFlagCanvas => '离线沙箱画布';
+
+  @override
+  String get marketFlagCanvasBody => '包含仅加载本地静态资源、无外网权限的自定义画布视图';
+
+  @override
+  String get marketFeatureNativeCanvas => '离线画布';
+
+  @override
+  String get marketFeatureNativeTheme => '外观主题';
+
+  @override
+  String get marketFeatureNativeHooks => '事件钩子';
+
+  @override
   String get nearbyThisChat => '本对话';
 
   @override
@@ -23495,10 +23990,10 @@ class L10nZh extends L10n {
   String get remoteDshMode => '实例管理';
 
   @override
-  String get remoteManaged => '托管启动';
+  String get remoteManaged => '托管 DSH';
 
   @override
-  String get remoteAttachOnly => '只连接';
+  String get remoteAttachOnly => '已有 DSH';
 
   @override
   String get remoteAgentsOnly => '仅 Agent';
@@ -23508,9 +24003,6 @@ class L10nZh extends L10n {
 
   @override
   String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。';
-
-  @override
-  String get remoteAgentsOnlyHelp => '跳过 DSH，仅连接远端 Agent 主机（Antigravity、Codex、Claude、蜂群等），需要 Node 22+。';
 
   @override
   String get remoteAgentsOnlyConnected => '已连接 SSH（仅 Agent）';
@@ -24299,9 +24791,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DSH Remote 一次只连一台主机，切换会断开上一台';
-
-  @override
   String get remoteConnectComputer => '连接电脑或服务器';
 
   @override
@@ -24347,7 +24836,7 @@ class L10nZh extends L10n {
   String get remoteSshHosts => 'SSH 主机';
 
   @override
-  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 DSH';
+  String get remoteSshRequirements => '只需远端开启 SSH；支持仅 Agent（免装 DSH）或完整 DSH';
 
   @override
   String get remoteAddSshHost => '添加 SSH 主机';
@@ -24412,9 +24901,6 @@ class L10nZh extends L10n {
   String get remoteErrRefreshHosts => '没能刷新主机列表';
 
   @override
-  String get remoteSwitchWarning => '一次只连一台主机，切换会断开上一台';
-
-  @override
   String remoteHostOfflineHint(String name) {
     return '「$name」离线中，请在电脑上启动 DSH 后重试';
   }
@@ -24444,7 +24930,7 @@ class L10nZh extends L10n {
   String get remoteRelaySignInTitle => '登录 DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => '无需配置网络，连接端到端加密';
+  String get remoteRelaySignInHelp => '用 DSH Remote 账号跨网同步多台电脑（可选）';
 
   @override
   String get remoteBrowserSignIn => '在浏览器中登录';
@@ -24458,7 +24944,7 @@ class L10nZh extends L10n {
   String get remoteComingSoon => '即将接入';
 
   @override
-  String get remoteSelfHostedEmailSignIn => '自建服务器 · 邮箱登录';
+  String get remoteSelfHostedEmailSignIn => '自建服务端 · 邮箱登录';
 
   @override
   String get remoteBrowserSignInPending => '在浏览器里完成登录…';
@@ -24823,6 +25309,9 @@ class L10nZh extends L10n {
 
   @override
   String get remoteDirectoryErrUnavailable => '这台主机不能在这里浏览文件夹';
+
+  @override
+  String get remoteDirectorySystemPicker => '用系统窗口选择';
 
   @override
   String get remoteWorkspaceErrUnsupported => '这台主机不支持这个操作';
@@ -25340,13 +25829,44 @@ class L10nZh extends L10n {
   String get execHostErrUnavailable => '连不上这台电脑';
 
   @override
+  String get remoteSshConnectionMode => '连接方式';
+
+  @override
+  String get remoteSshModeAgentHostHelp => '免装 DSH，只需远端有 Node 22+，自动托管 Agent 并可加入蜂巢';
+
+  @override
+  String get remoteSshAgentHostFooter => '仅需远端已安装 Node 22+，首次连接时自动部署轻量 Agent 主机。';
+
+  @override
+  String get remoteSshJoinHive => '自动加入蜂巢';
+
+  @override
+  String get remoteSshJoinHiveHelp => '打开后无需切换主机，蜂巢里也能直接调度它的 Agent';
+
+  @override
+  String get remoteRemoveHost => '移除主机';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '移除「$name」？';
+  }
+
+  @override
+  String get remoteRemoveHostBody => '将解除当前设备与该主机的连接授权，不影响账号下的其他设备。需要重连时可重新配对或登录。';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return '已移除「$name」';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported => '当前服务器暂不支持直接移除设备，请前往网页控制台管理';
+
+  @override
+  String get remoteOpenConsoleShort => '网页控制台';
+
+  @override
   String get remotePairEntry => '扫码配对电脑';
-
-  @override
-  String get remotePairEntryHint => '扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepSeek）';
-
-  @override
-  String get remotePairAddComputer => '扫码添加电脑';
 
   @override
   String get remotePairTitle => '扫码配对电脑';
@@ -25667,6 +26187,151 @@ class L10nZh extends L10n {
 
   @override
   String get askAiQuestionRemote => '怎么连接自己的电脑或服务器？和用本机有什么不同？';
+
+  @override
+  String get rootTerminalTitle => 'Root 终端';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Root 权限已收回';
+
+  @override
+  String get rootTerminalRevokedBody => 'Root 插件已停用或卸载，或引擎进入了安全模式，所有 Root 进程都已结束。重新启用 Root 插件后再打开。';
+
+  @override
+  String get rootTerminalDenied => 'Root 管理器拒绝了授权';
+
+  @override
+  String get rootSettingsTitle => 'Root 权限';
+
+  @override
+  String get rootSettingsProviders => '解锁来源';
+
+  @override
+  String get rootSettingsAuthorized => 'Root 授权';
+
+  @override
+  String get rootSettingsAuthorizedYes => '已授权';
+
+  @override
+  String get rootSettingsAuthorizedNo => '未授权';
+
+  @override
+  String get rootSettingsAuthorizedDone => '已获得 Root 授权';
+
+  @override
+  String get rootSettingsActivePty => '运行中的 Root 终端';
+
+  @override
+  String get rootSettingsPolicy => '插件请求的确认方式';
+
+  @override
+  String get rootPolicyAskEveryTime => '每次都确认';
+
+  @override
+  String get rootPolicyAskForWrites => '只确认写入和命令';
+
+  @override
+  String get rootPolicyTimedSession => '15 分钟内免确认';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return '免确认至 $time，锁屏即结束';
+  }
+
+  @override
+  String get rootSettingsBridge => '允许插件发起 Root 请求';
+
+  @override
+  String get rootSettingsBridgeHint => '关闭后插件发不出任何 Root 请求；打开时每个请求仍按上面的方式确认。';
+
+  @override
+  String get rootSettingsOpenTerminal => '打开 Root 终端';
+
+  @override
+  String get rootSettingsRevokeAll => '断开全部 Root 进程';
+
+  @override
+  String get rootSettingsRevoked => '已断开全部 Root 进程';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return '没有完成（$code）';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => '把 Root 权限交给 DSH Go？';
+
+  @override
+  String get rootAuthorizeRiskBody => 'Root 管理器会接着请求授权。授权后，已启用的 Root 插件能以 UID 0 读写系统文件、执行命令，每次仍按你设的方式确认。';
+
+  @override
+  String get rootAuthorizeRiskAction => '允许 Root';
+
+  @override
+  String get rootPolicyRiskTitle => '放宽 Root 请求的确认？';
+
+  @override
+  String get rootPolicyRiskBody => '插件的部分 Root 操作将不再逐条询问你，误操作可能改坏系统或泄露数据。随时可以改回每次都确认。';
+
+  @override
+  String get rootPolicyRiskAction => '放宽确认';
+
+  @override
+  String get rootTerminalRiskTitle => '打开 Root 终端？';
+
+  @override
+  String get rootTerminalRiskBody => '这是本机的 UID 0 终端，不在沙箱里。输入的每条命令都直接作用于系统，可能让手机无法启动。';
+
+  @override
+  String get rootTerminalRiskAction => '打开 Root 终端';
+
+  @override
+  String get androidShellRootRiskTitle => '让 AI Shell 用 Root 运行命令？';
+
+  @override
+  String get androidShellRootRiskBody => 'AI 发起的命令将以 UID 0 执行，能改动任何系统文件。每条命令仍需你确认，但确认前请看清内容。';
+
+  @override
+  String get androidShellRootRiskAction => '使用 Root';
+
+  @override
+  String get selfUpdateRootRiskTitle => '用 Root 静默安装更新？';
+
+  @override
+  String get selfUpdateRootRiskBody => '将以 UID 0 直接安装这个已校验签名的更新，不再弹出系统安装确认。Root 管理器可能会先请求授权。';
+
+  @override
+  String get selfUpdateRootRiskAction => '用 Root 安装';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired => 'Root 插件已停用或卸载。重新启用它，或切回 Shizuku / ADB。';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Root 授权已取消';
+
+  @override
+  String get androidShellErrorRootStartFailed => 'Root 通道没有启动，看看 Root 管理器是否已授权';
+
+  @override
+  String get androidShellRootHint => 'Root 后端以 UID 0 运行命令，仍需逐条确认；只在 Root 插件启用时可用。';
+
+  @override
+  String get androidShellConnectRoot => '连接 Root 通道';
+
+  @override
+  String get androidShellRootAvailable => 'Root 插件已启用';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot => '所有方式都受签名和系统安全策略限制，不保证跳过扫描。Root 路线由已启用的 Root 插件提供，失败也不会自动换路线。';
+
+  @override
+  String get selfUpdateRootHint => '仅以 UID 0 安装校验通过的本应用更新，Root 管理器可能会请求授权。';
 
   @override
   String get phoneRuntimeUpgradeBase => '新引擎和现有 Linux 环境可能不兼容，更新已暂停，原有环境和工具都完好。\n\n请先完整备份再联系维护者迁移，千万别直接重置或卸载 App。';

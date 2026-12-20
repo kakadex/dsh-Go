@@ -7497,6 +7497,15 @@ class L10nEs extends L10n {
   String get chatDeepSeekKeyMissing => 'Aún no hay clave API de DeepSeek';
 
   @override
+  String get chatStillOnApiKeyChannel => 'Este chat sigue usando un canal de clave API';
+
+  @override
+  String get chatUseDeepSeekAccount => 'Usar cuenta de DeepSeek';
+
+  @override
+  String get chatMovedToDeepSeekAccount => 'Sin clave API; se cambió a tu cuenta de DeepSeek';
+
+  @override
   String get chatOutputLimitReached => 'Límite de salida alcanzado';
 
   @override
@@ -11432,7 +11441,7 @@ class L10nEs extends L10n {
       'Equipos con DSH Go para escritorio: escanea el código QR de vinculación que muestra. No requiere cuenta ni SSH.';
 
   @override
-  String get computerPairEntry => 'Vincular equipo por QR';
+  String get computerPairEntry => 'Escanear QR para conectar equipo';
 
   @override
   String get computerPairSubtitle =>
@@ -11472,6 +11481,83 @@ class L10nEs extends L10n {
 
   @override
   String get computerRename => 'Nombre';
+
+  @override
+  String get computerScanConnectSubtitle => 'Detecta automáticamente códigos QR de DSH Go de escritorio y DSH Remote';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return 'El relé rechazó el token de acceso para $name. Comprueba el token y vuelve a vincular.';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return 'El relé de $name está ocupado. Inténtalo de nuevo en unos momentos.';
+  }
+
+  @override
+  String get computerPairRelay => 'Relé';
+
+  @override
+  String get computerPairRelayTokenTitle => 'Se requiere token de acceso del relé';
+
+  @override
+  String get computerPairRelayTokenBody =>
+      'Este relé propio requiere un token de acceso. Introdúcelo para continuar; solo se guarda en el almacenamiento seguro de este dispositivo.';
+
+  @override
+  String get computerPairRelayTokenHint => 'Introduce el token de acceso del relé';
+
+  @override
+  String get computerPairRelayTokenSubmit => 'Continuar vinculación';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => 'Token de acceso del relé no válido. Compruébalo e inténtalo de nuevo.';
+
+  @override
+  String get computerPairErrRelayBusy => 'El relé está ocupado en este momento. Inténtalo de nuevo en breve.';
+
+  @override
+  String get computerPairErrRelayUnreachable =>
+      'No se puede conectar con este equipo. Comprueba que esté en línea y que el relé esté disponible.';
+
+  @override
+  String get computerRelayUrlLabel => 'URL de relé propio (opcional)';
+
+  @override
+  String get computerRelayUrlHelp => 'Déjalo vacío para usar solo LAN — sin cuenta ni DSH Remote';
+
+  @override
+  String get computerRelayTokenLabel => 'Token de acceso del relé (opcional)';
+
+  @override
+  String get computerScopeLanOnly => 'Solo LAN';
+
+  @override
+  String get computerScopeCrossNetwork => 'Fuera de LAN';
+
+  @override
+  String get computerScopeRelay => 'Relevo propio';
+
+  @override
+  String get computerPairScope => 'Alcance';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'Este código QR solo funciona en la misma red local. Para acceso remoto o por datos móviles, activa el relevo propio (sin inicio de sesión) o inicia sesión en DSH Remote desde Dispositivos en tu ordenador.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'Conecta directamente en la misma LAN y cambia automáticamente a tu relevo cifrado propio fuera de casa.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Los ordenadores marcados como Solo LAN requieren el mismo Wi-Fi que este teléfono. Para acceso remoto, activa el relevo propio (sin inicio de sesión) o DSH Remote en Dispositivos del ordenador, o edita el relevo a la derecha.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Conectado a «$name» (solo LAN) · Activa el relevo propio o DSH Remote en el ordenador para acceso remoto';
+  }
 
   @override
   String get desktopChats => 'Chats';
@@ -11909,7 +11995,8 @@ class L10nEs extends L10n {
   String get desktopPhoneStep2 => 'Pulsa Escanear y apunta al código QR de la izquierda';
 
   @override
-  String get desktopPhoneStep3 => 'Conexión directa en red local y relevo cifrado automático fuera de casa';
+  String get desktopPhoneStep3 =>
+      'Conexión inmediata en la misma LAN; activa el relevo propio o DSH Remote en Dispositivos para acceso remoto';
 
   @override
   String get desktopFirewallAllowed => 'Regla de entrada LAN permitida';
@@ -11938,6 +12025,183 @@ class L10nEs extends L10n {
   String desktopUpdateReadyPill(String version) {
     return 'Actualización $version lista';
   }
+
+  @override
+  String get desktopCrossNetworkSection => 'Entre redes';
+
+  @override
+  String get desktopRelayTitle => 'Relé propio';
+
+  @override
+  String get desktopRelayNoLoginBadge => 'Sin cuenta';
+
+  @override
+  String get desktopRelayHint => 'Sin cuenta: introduce la URL de tu relé para conectar cifrado entre redes';
+
+  @override
+  String get desktopRelayDeployNote =>
+      'Despliegue independiente con Docker o Cloudflare Workers, sin depender de DSH Remote';
+
+  @override
+  String get desktopRelayStatusOff => 'Desactivado';
+
+  @override
+  String get desktopRelayStatusStandby => 'En espera';
+
+  @override
+  String get desktopRelayStatusConnecting => 'Conectando…';
+
+  @override
+  String get desktopRelayStatusConnected => 'Conectado';
+
+  @override
+  String get desktopRelayStatusError => 'Error';
+
+  @override
+  String get desktopRelayConfigure => 'Configurar';
+
+  @override
+  String get desktopRelayUrlLabel => 'URL del relé';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl =>
+      'Introduce una URL https:// válida (http:// solo se permite en redes locales o privadas)';
+
+  @override
+  String get desktopRelayTokenLabel => 'Token de acceso (opcional)';
+
+  @override
+  String get desktopRelayTokenHint => 'Solo si el relé requiere RELAY_TOKEN';
+
+  @override
+  String get desktopRelayTokenKeepHint => 'Configurado — deja vacío para mantenerlo';
+
+  @override
+  String get desktopRelayTokenConfigured => 'Token configurado';
+
+  @override
+  String get desktopRelayTokenClear => 'Borrar token';
+
+  @override
+  String get desktopRelayTokenWillClear => 'El token se borrará al guardar';
+
+  @override
+  String get desktopRelaySaveFailed => 'No se pudo guardar la configuración del relé. Inténtalo de nuevo.';
+
+  @override
+  String get desktopJoinRelayTokenBody =>
+      'El relé de este enlace requiere un token de acceso. Introdúcelo para continuar.';
+
+  @override
+  String get desktopJoinRelayAuthFailed => 'No se pudo unir; el relé rechazó el token de acceso';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => 'Opcional';
+
+  @override
+  String get desktopRemoteAccountHint =>
+      'Conecta varios equipos entre redes con una sola cuenta, o usa un servidor propio';
+
+  @override
+  String get desktopRemoteHostOnline => 'Host en línea';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => 'Modo host vinculado';
+
+  @override
+  String get desktopRemoteHostOnlyHint =>
+      'Conectado por QR móvil; los teléfonos pueden acceder de forma remota. Inicia sesión con una cuenta para unirte a otros hosts.';
+
+  @override
+  String get desktopRemoteServerLabel => 'URL del servidor';
+
+  @override
+  String get desktopRemoteServerApply => 'Aplicar';
+
+  @override
+  String get desktopRemoteInvalidServer =>
+      'Introduce una URL https:// válida (http:// solo se permite en redes locales o privadas)';
+
+  @override
+  String get desktopRemoteOAuthWaiting => 'Completa el inicio de sesión en tu navegador…';
+
+  @override
+  String get desktopRemotePairStart => 'Vincular con QR del teléfono';
+
+  @override
+  String get desktopRemotePairQrHint => 'Escanea con DSH Go en tu teléfono e introduce el código de 8 dígitos';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return 'Escaneado por “$name”';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => 'Introduce el código de 8 dígitos';
+
+  @override
+  String get desktopRemotePairConfirm => 'Confirmar vinculación';
+
+  @override
+  String get desktopRemotePasswordLogin => 'Correo y contraseña';
+
+  @override
+  String get desktopRemote2faHint => 'Introduce el código de verificación en dos pasos';
+
+  @override
+  String get desktopRemote2faSubmit => 'Verificar e iniciar sesión';
+
+  @override
+  String get desktopRemoteSiblingHosts => 'Otros hosts en esta cuenta';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => 'Aún no hay otros hosts — pulsa actualizar para comprobar';
+
+  @override
+  String get desktopRemoteJoinHive => 'Unir a Colmena';
+
+  @override
+  String get desktopRemoteDisconnectHive => 'Desconectar';
+
+  @override
+  String get desktopRemoteInHive => 'En Colmena';
+
+  @override
+  String get desktopRemoteActionFailed => 'No se pudo completar la acción. Inténtalo de nuevo.';
+
+  @override
+  String get desktopRemoteCollapse => 'Ocultar';
+
+  @override
+  String get desktopSshTitle => 'Hosts SSH';
+
+  @override
+  String get desktopSshHint => 'Conecta directo a tus servidores — sin relé y sin instalar DSH';
+
+  @override
+  String get desktopSshLeaveHive => 'Salir de Colmena';
+
+  @override
+  String get desktopSshHiveEnabled => 'Colmena activa';
+
+  @override
+  String get desktopSshHiveUnverified => 'Huella sin verificar';
+
+  @override
+  String get desktopPairScopeLanOnly =>
+      'QR solo LAN · Activa el relevo propio o DSH Remote a la derecha para acceso remoto';
+
+  @override
+  String get desktopPairScopeRelay => 'Incluye relevo propio · Listo para acceso remoto';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'QR de LAN · Acceso remoto activo vía DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Restaurar renderizado por hardware y reiniciar';
@@ -19428,6 +19692,253 @@ class L10nEs extends L10n {
   String get modeStartup => 'Abrir al iniciar';
 
   @override
+  String get plugslotsSurfaceSettingsItems => 'Ajustes';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => 'Botones de cabecera';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => 'Sugerencias iniciales';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => 'Accesos del panel rápido';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => 'Atajos del menú lateral';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => 'Insignias en la lista de chats';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => 'Tarjetas de resumen';
+
+  @override
+  String get plugslotsSurfaceFilesActions => 'Acciones de archivos';
+
+  @override
+  String get plugslotsSurfaceDiffActions => 'Acciones de diferencias';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => 'Acciones de artefactos';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => 'Barra de terminal';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => 'Comandos con barra';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => 'Fuentes de menciones @';
+
+  @override
+  String get plugslotsSurfaceMessageFences => 'Bloques de vista en mensajes';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => 'Barras ancladas del editor';
+
+  @override
+  String get plugslotsSurfaceThemes => 'Temas';
+
+  @override
+  String get plugslotsSurfaceCanvases => 'Lienzos sin conexión';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return 'De $plugin';
+  }
+
+  @override
+  String get plugslotsMoreSettings => 'Más ajustes de complementos';
+
+  @override
+  String get plugslotsHeaderMore => 'Más acciones de complementos';
+
+  @override
+  String get plugslotsQuickPanelSection => 'Atajos de complementos';
+
+  @override
+  String get plugslotsDrawerShortcuts => 'Atajos de complementos';
+
+  @override
+  String get plugslotsTerminalToolbar => 'Comandos de complementos';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => '¿Ejecutar comando en la terminal?';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '$plugin quiere ejecutar en $cwd:\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => 'Ejecutar';
+
+  @override
+  String get plugslotsFilesActions => 'Acciones de archivo del complemento';
+
+  @override
+  String get plugslotsDiffActions => 'Acciones de diff del complemento';
+
+  @override
+  String get plugslotsArtifactsActions => 'Acciones de artefacto del complemento';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '$plugin quiere leer estas diferencias';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return 'Expandir vista de $plugin';
+  }
+
+  @override
+  String get plugslotsFenceSource => 'Ver código';
+
+  @override
+  String get plugslotsFenceLoading => 'Cargando vista del complemento…';
+
+  @override
+  String get plugslotsDockPin => 'Fijar barra';
+
+  @override
+  String get plugslotsHeaderPin => 'Fijar botón en cabecera';
+
+  @override
+  String get plugslotsDrawerPin => 'Fijar atajo lateral';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return 'Como máximo $max elementos fijados aquí';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => 'Usando complementos del puente del host activo';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return 'No se pudo adjuntar el archivo de $plugin';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return 'Hasta $count archivos por vez, 8 MiB cada uno';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => 'Aceptar';
+
+  @override
+  String get plugslotsPromptCancel => 'Cancelar';
+
+  @override
+  String get plugslotsBeforeSendSwitch => 'Revisar mensajes antes de enviar';
+
+  @override
+  String get plugslotsBeforeSendSubtitle =>
+      'Permitir revisar o editar borradores antes de enviar (desactivado por defecto)';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '$plugin detuvo el envío: $warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => 'Ignorar y enviar';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return 'Aviso previo al envío de $plugin';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => 'Usar cambios y enviar';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => 'Enviar original';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '$plugin modificó el borrador; revísalo antes de enviar';
+  }
+
+  @override
+  String get plugslotsClearData => 'Borrar datos del complemento';
+
+  @override
+  String get plugslotsClearDataDone => 'Datos del complemento borrados';
+
+  @override
+  String get plugslotsThemesSection => 'Temas de complementos';
+
+  @override
+  String get plugslotsThemesEmpty => 'No hay temas de complementos';
+
+  @override
+  String get plugslotsThemePreview => 'Vista previa';
+
+  @override
+  String get plugslotsThemeApply => 'Aplicar tema';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => 'Los temas de complementos están pausados en modo seguro';
+
+  @override
+  String get plugslotsThemeUnavailableFallback =>
+      'Tema del complemento no disponible; se restauró el aspecto predeterminado';
+
+  @override
+  String get plugslotsCanvasLoading => 'Cargando lienzo del complemento…';
+
+  @override
+  String get plugslotsCanvasUnavailable => 'El lienzo de complementos no es compatible en esta plataforma';
+
+  @override
+  String get plugslotsCanvasFallbackAction => 'Abrir panel nativo';
+
+  @override
+  String get plugslotsCanvasCrashed => 'El lienzo del complemento dejó de responder';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return 'El lienzo de $plugin falló repetidamente y se pausó';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => 'No se pueden cargar los recursos del lienzo ahora';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return '¿Abrir enlace externo $host?';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => 'Recargar';
+
+  @override
+  String get marketFlagBeforeSend => 'Revisa mensajes antes de enviar';
+
+  @override
+  String get marketFlagBeforeSendBody =>
+      'Declara un gancho previo al envío que puede leer o modificar borradores tras tu autorización';
+
+  @override
+  String get marketFlagCanvas => 'Lienzo aislado sin conexión';
+
+  @override
+  String get marketFlagCanvasBody =>
+      'Incluye un lienzo local personalizado solo con recursos incluidos y sin acceso a la red';
+
+  @override
+  String get marketFeatureNativeCanvas => 'Lienzo sin conexión';
+
+  @override
+  String get marketFeatureNativeTheme => 'Temas';
+
+  @override
+  String get marketFeatureNativeHooks => 'Ganchos de eventos';
+
+  @override
   String get nearbyThisChat => 'Este chat';
 
   @override
@@ -24904,10 +25415,10 @@ class L10nEs extends L10n {
   String get remoteDshMode => 'Gestión de instancia';
 
   @override
-  String get remoteManaged => 'Gestionado';
+  String get remoteManaged => 'DSH gestionado';
 
   @override
-  String get remoteAttachOnly => 'Conectar';
+  String get remoteAttachOnly => 'DSH existente';
 
   @override
   String get remoteAgentsOnly => 'Agentes';
@@ -24919,10 +25430,6 @@ class L10nEs extends L10n {
   @override
   String get remoteAttachOnlyHelp =>
       'Solo reenvía a un puerto fijo en 127.0.0.1 remoto; nunca inicia, detiene ni reinicia DSH.';
-
-  @override
-  String get remoteAgentsOnlyHelp =>
-      'Omite DSH y usa solo el host de agentes remoto (Antigravity, Codex, Claude, Hive, etc.). Requiere Node 22+.';
 
   @override
   String get remoteAgentsOnlyConnected => 'Conectado por SSH (solo agentes)';
@@ -25753,9 +26260,6 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DSH Remote se conecta a un host a la vez; cambiar desconectará el anterior.';
-
-  @override
   String get remoteConnectComputer => 'Conectar equipo o servidor';
 
   @override
@@ -25802,7 +26306,8 @@ class L10nEs extends L10n {
   String get remoteSshHosts => 'Hosts SSH';
 
   @override
-  String get remoteSshRequirements => 'El host necesita SSH activo y DSH instalado';
+  String get remoteSshRequirements =>
+      'Solo requiere SSH activo en el host: admite Solo agente (sin DSH) o DSH completo';
 
   @override
   String get remoteAddSshHost => 'Añadir host SSH';
@@ -25867,9 +26372,6 @@ class L10nEs extends L10n {
   String get remoteErrRefreshHosts => 'No se pudo actualizar la lista de hosts';
 
   @override
-  String get remoteSwitchWarning => 'Solo se conecta a un host a la vez; cambiar desconectará el anterior.';
-
-  @override
   String remoteHostOfflineHint(String name) {
     return '\"$name\" está sin conexión. Inicia DSH en ese equipo e inténtalo de nuevo.';
   }
@@ -25900,7 +26402,7 @@ class L10nEs extends L10n {
   String get remoteRelaySignInTitle => 'Iniciar sesión en DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => 'Sin configurar la red; conexión cifrada de extremo a extremo.';
+  String get remoteRelaySignInHelp => 'Sincroniza varios equipos entre redes con una cuenta DSH Remote (opcional)';
 
   @override
   String get remoteBrowserSignIn => 'Iniciar sesión en el navegador';
@@ -26290,6 +26792,9 @@ class L10nEs extends L10n {
 
   @override
   String get remoteDirectoryErrUnavailable => 'Este host no permite explorar carpetas aquí';
+
+  @override
+  String get remoteDirectorySystemPicker => 'Elegir en una ventana del sistema';
 
   @override
   String get remoteWorkspaceErrUnsupported => 'Este host no admite esta acción';
@@ -26902,14 +27407,48 @@ class L10nEs extends L10n {
   String get execHostErrUnavailable => 'No se puede conectar con este equipo';
 
   @override
+  String get remoteSshConnectionMode => 'Modo de conexión';
+
+  @override
+  String get remoteSshModeAgentHostHelp =>
+      'Sin instalar DSH: solo requiere Node 22+ en el host, gestiona agentes automáticamente y puede unirse a Colmena';
+
+  @override
+  String get remoteSshAgentHostFooter =>
+      'Solo requiere Node 22+ en el host; instala el host de agentes ligero al conectar por primera vez.';
+
+  @override
+  String get remoteSshJoinHive => 'Unirse a Colmena automáticamente';
+
+  @override
+  String get remoteSshJoinHiveHelp => 'Usa sus agentes directamente en Colmena sin cambiar de host';
+
+  @override
+  String get remoteRemoveHost => 'Quitar host';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return '¿Quitar «$name»?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'Esto revoca la autorización entre este dispositivo y el host sin afectar a otros dispositivos de tu cuenta. Podrás volver a emparejar o iniciar sesión más adelante.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Se quitó «$name»';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'Este servidor aún no admite quitar hosts directamente. Adminístralo en la consola web.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Consola web';
+
+  @override
   String get remotePairEntry => 'Emparejar equipo con QR';
-
-  @override
-  String get remotePairEntryHint =>
-      'Escanea el código QR del plugin Remote en tu equipo; sin cuenta Remote (inicia sesión en DeepSeek primero).';
-
-  @override
-  String get remotePairAddComputer => 'Añadir equipo con QR';
 
   @override
   String get remotePairTitle => 'Emparejar un equipo';
@@ -27255,6 +27794,163 @@ class L10nEs extends L10n {
   @override
   String get askAiQuestionRemote =>
       '¿Cómo conecto mi computadora o servidor y en qué se diferencia de usar este teléfono?';
+
+  @override
+  String get rootTerminalTitle => 'Terminal root';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Se retiró el acceso root';
+
+  @override
+  String get rootTerminalRevokedBody =>
+      'El plugin de root se desactivó o se quitó, o el motor entró en modo seguro, así que todos los procesos root terminaron. Vuelve a activar el plugin de root para abrirlo de nuevo.';
+
+  @override
+  String get rootTerminalDenied => 'El gestor de root denegó el acceso';
+
+  @override
+  String get rootSettingsTitle => 'Acceso root';
+
+  @override
+  String get rootSettingsProviders => 'Desbloqueado por';
+
+  @override
+  String get rootSettingsAuthorized => 'Permiso root';
+
+  @override
+  String get rootSettingsAuthorizedYes => 'Concedido';
+
+  @override
+  String get rootSettingsAuthorizedNo => 'No concedido';
+
+  @override
+  String get rootSettingsAuthorizedDone => 'Acceso root concedido';
+
+  @override
+  String get rootSettingsActivePty => 'Terminales root en ejecución';
+
+  @override
+  String get rootSettingsPolicy => 'Cómo confirmar las solicitudes de plugins';
+
+  @override
+  String get rootPolicyAskEveryTime => 'Preguntar siempre';
+
+  @override
+  String get rootPolicyAskForWrites => 'Preguntar solo por escrituras y comandos';
+
+  @override
+  String get rootPolicyTimedSession => 'No preguntar durante 15 minutos';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return 'Sin preguntar hasta las $time; bloquear la pantalla lo termina';
+  }
+
+  @override
+  String get rootSettingsBridge => 'Permitir solicitudes root de plugins';
+
+  @override
+  String get rootSettingsBridgeHint =>
+      'Desactivado, los plugins no pueden enviar ninguna solicitud root. Activado, cada solicitud se confirma como elegiste arriba.';
+
+  @override
+  String get rootSettingsOpenTerminal => 'Abrir terminal root';
+
+  @override
+  String get rootSettingsRevokeAll => 'Terminar todos los procesos root';
+
+  @override
+  String get rootSettingsRevoked => 'Se terminaron todos los procesos root';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return 'No se completó ($code)';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => '¿Dar acceso root a DSH Go?';
+
+  @override
+  String get rootAuthorizeRiskBody =>
+      'Después lo pedirá tu gestor de root. Con el permiso, los plugins de root activos podrán leer y escribir archivos del sistema y ejecutar comandos como UID 0, confirmándolo como hayas elegido.';
+
+  @override
+  String get rootAuthorizeRiskAction => 'Permitir root';
+
+  @override
+  String get rootPolicyRiskTitle => '¿Relajar la confirmación de solicitudes root?';
+
+  @override
+  String get rootPolicyRiskBody =>
+      'Algunas acciones root de los plugins ya no te preguntarán una por una. Un error podría dañar el sistema o filtrar datos. Puedes volver a «Preguntar siempre» cuando quieras.';
+
+  @override
+  String get rootPolicyRiskAction => 'Relajar confirmación';
+
+  @override
+  String get rootTerminalRiskTitle => '¿Abrir el terminal root?';
+
+  @override
+  String get rootTerminalRiskBody =>
+      'Es el terminal UID 0 de este teléfono, fuera de cualquier sandbox. Cada comando actúa directamente sobre el sistema y podría impedir que el teléfono arranque.';
+
+  @override
+  String get rootTerminalRiskAction => 'Abrir terminal root';
+
+  @override
+  String get androidShellRootRiskTitle => '¿Dejar que AI Shell ejecute comandos como root?';
+
+  @override
+  String get androidShellRootRiskBody =>
+      'Los comandos que inicie la IA se ejecutarán como UID 0 y podrán cambiar cualquier archivo del sistema. Cada uno sigue necesitando tu confirmación; léelo antes de confirmar.';
+
+  @override
+  String get androidShellRootRiskAction => 'Usar root';
+
+  @override
+  String get selfUpdateRootRiskTitle => '¿Instalar la actualización en silencio con root?';
+
+  @override
+  String get selfUpdateRootRiskBody =>
+      'Esta actualización con firma verificada se instalará directamente como UID 0, sin el aviso de instalación del sistema. Tu gestor de root puede pedir permiso antes.';
+
+  @override
+  String get selfUpdateRootRiskAction => 'Instalar con root';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired =>
+      'El plugin de root se desactivó o se quitó. Vuelve a activarlo o cambia a Shizuku / ADB.';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Se canceló el permiso root';
+
+  @override
+  String get androidShellErrorRootStartFailed =>
+      'El canal root no arrancó; comprueba que el gestor de root concedió el acceso';
+
+  @override
+  String get androidShellRootHint =>
+      'El backend root ejecuta comandos como UID 0 y cada uno se confirma; solo está disponible mientras un plugin de root esté activo.';
+
+  @override
+  String get androidShellConnectRoot => 'Conectar el canal root';
+
+  @override
+  String get androidShellRootAvailable => 'Plugin de root activo';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot =>
+      'Todas las vías respetan la firma y la política de seguridad del sistema, y ninguna garantiza saltarse el análisis. La vía root la ofrece un plugin de root activo; un fallo nunca cambia de vía por sí solo.';
+
+  @override
+  String get selfUpdateRootHint =>
+      'Instala como UID 0 solo actualizaciones verificadas de esta app. Tu gestor de root puede pedir permiso.';
 
   @override
   String get phoneRuntimeUpgradeBase =>
