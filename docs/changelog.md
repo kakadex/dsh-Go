@@ -2,6 +2,28 @@
 
 每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 2.2.1 · 2026-12-21
+
+### 中文
+
+这是隐私收紧分支合并上游 `2.2.0` 的版本：包含 `2.2.0` 的全部新功能与修复（跨网自建盲中继、P2P 直连、内置 DSH Remote、SSH 蜂巢、NA v1.5 插件与多项修复，详见 `2.2.0`），并保留本分支的隐私默认设置与安全收紧。
+
+#### 隐私与安全
+
+- **默认不对外连接、不主动采集**：匿名使用统计默认关闭（关闭后不统计也不上报）；远程主机在启动时不自动连接，仍从本机开始；手机技能学习默认关闭；相册工具只返回条目标识与时间，不返回文件名与相册名。
+- **更新源仅指向本分支发布**：更新检查与下载指向本分支的 GitHub Release，不请求上游下载源；社区、Star 提示与分享链接仍保留上游署名。
+- **保留既有安全修复**：跨站请求防护、中继端点与响应大小校验、更新包签名与版本校验、酒馆脚本隔离、第三方域名等价改写已移除等；并保留 Windows 构建兼容与依赖钉版等构建补丁。
+
+### English
+
+This privacy-hardened fork release merges upstream `2.2.0`: it includes all `2.2.0` features and fixes (self-hosted blind relay, P2P upgrade, built-in DSH Remote, SSH Hive, NA v1.5 plugins and more; see `2.2.0`), while keeping this branch's privacy-first defaults and security hardening.
+
+#### Privacy and security
+
+- **No automatic external connections or collection by default:** anonymous usage statistics stay off unless you enable them (when off, nothing is collected or sent); remote hosts are not auto-connected on startup; phone skill learning stays off by default; gallery tools return only item ids and timestamps, not file or album names.
+- **Updates come only from this branch's releases:** update checks and downloads point to this branch's GitHub Releases and never request the upstream download origin; community, Star and share links keep upstream attribution.
+- **Existing security fixes retained:** cross-site request protection, relay endpoint and response-size checks, update signature and version verification, Tavern script isolation, removal of third-party domain aliasing, plus Windows build compatibility and dependency pins.
+
 ## 2.2.0 · 2026-12-20
 
 ### 中文
