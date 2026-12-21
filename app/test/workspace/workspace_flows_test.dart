@@ -4,6 +4,7 @@
 // removes, and remote hosts only get what their carrier serves.
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:ui' show Tristate;
 
 import 'package:dsh_app/state/connection_state.dart';
@@ -61,7 +62,7 @@ class _FakeSystemDirectoryPicker extends FilePickerPlatform {
   final List<({String? title, String? initialDirectory})> calls = [];
 
   @override
-  Future<String?> getDirectoryPath({
+  Future<Uri?> pickDirectory({
     String? dialogTitle,
     String? initialDirectory,
     AndroidOptions androidOptions = const AndroidOptions(),
@@ -70,8 +71,15 @@ class _FakeSystemDirectoryPicker extends FilePickerPlatform {
     WebOptions webOptions = const WebOptions(),
   }) async {
     calls.add((title: dialogTitle, initialDirectory: initialDirectory));
-    if (pending.isNotEmpty) return pending.removeAt(0).future;
-    return queue.isEmpty ? null : queue.removeAt(0);
+    final String? path;
+    if (pending.isNotEmpty) {
+      path = await pending.removeAt(0).future;
+    } else {
+      path = queue.isEmpty ? null : queue.removeAt(0);
+    }
+    if (path == null) return null;
+    final windowsPath = RegExp(r'^[A-Za-z]:[\\/]').hasMatch(path);
+    return Uri.file(path, windows: windowsPath);
   }
 }
 
@@ -528,8 +536,9 @@ void main() {
     testWidgets('this computer falls back to the system folder picker on pickerUnavailable and retries after cancel', (
       tester,
     ) async {
-      final picker = _installFakeSystemPicker()..queue.addAll([null, r'C:\work\proj']);
-      final host = FakeWorkspaceHost(browse: false, folders: [r'C:\work\proj']);
+      final pickedPath = Platform.isWindows ? r'C:\work\proj' : '/work/proj';
+      final picker = _installFakeSystemPicker()..queue.addAll([null, pickedPath]);
+      final host = FakeWorkspaceHost(browse: false, folders: [pickedPath]);
       final container = await _pump(
         tester,
         Scaffold(
@@ -563,10 +572,10 @@ void main() {
       expect(find.byType(DirectoryBrowserPage), findsNothing);
       expect(find.byType(DirectoryLocationsSheet), findsNothing);
       expect(host.argsOf('workspace/create').single, {
-        'request': {'path': r'C:\work\proj'},
+        'request': {'path': pickedPath},
       });
       final selected = container.read(workspacePrefsProvider).selected;
-      expect(container.read(workspacesProvider).byId(selected)?.path, r'C:\work\proj');
+      expect(container.read(workspacesProvider).byId(selected)?.path, pickedPath);
     });
 
     testWidgets('system folder picker ignores concurrent taps and survives unmount while pending', (tester) async {

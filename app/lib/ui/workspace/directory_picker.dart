@@ -432,7 +432,9 @@ class _DirectoryBrowserPageState extends ConsumerState<DirectoryBrowserPage> {
     setState(() => _pickingSystem = true);
     String? path;
     try {
-      path = await FilePicker.getDirectoryPath(dialogTitle: title, initialDirectory: widget.start);
+      // Top-level fallback only runs on this computer (desktop), where the native
+      // picker returns a file URI; Android's content:// trees stay on the host path.
+      path = (await FilePicker.pickDirectory(dialogTitle: title, initialDirectory: widget.start))?.toFilePath();
     } catch (e) {
       if (mounted) _toast(workspaceErrorText(e));
       return;
