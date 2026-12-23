@@ -19,7 +19,12 @@ export function managerCommand(name, { env = process.env, fallback = true } = {}
   const bin = dirname(process.execPath);
   const entryAt = directory => entries.map(entry => join(directory, 'node_modules', name, 'bin', entry)).find(existsSync);
   const bundled = entryAt(join(bin, '..', 'lib')) ?? entryAt(bin);
-  if (bundled) return { name, file: process.execPath, args: [bundled] };
+  // The Mac app carries its own Node and npm. Nothing may be installed into a signed bundle, and an
+  // npm the person already has knows where its own globals go: that one comes first. npm takes that
+  // place from the Node it runs on, so it must not run on ours.
+  const inApp = /\.app\/Contents\//.test(bin);
+  const outside = ['--prefix', join(homedir(), '.local')];
+  if (bundled && !inApp) return { name, file: process.execPath, args: [bundled] };
   const rawPath = env[pathKeyOf(env)] ?? '';
   const pathDirs = splitPathEnv(rawPath);
   const home = homedir();
@@ -48,7 +53,13 @@ export function managerCommand(name, { env = process.env, fallback = true } = {}
         if (!statSync(file).isFile()) continue;
         accessSync(file, process.platform === 'win32' ? constants.F_OK : constants.X_OK);
         const target = realpathSync(file);
-        if (/\.[cm]?js$/.test(target)) return { name, file: process.execPath, args: [target] };
+        if (/\.[cm]?js$/.test(target)) {
+          if (!inApp) return { name, file: process.execPath, args: [target] };
+          const node = join(directory, 'node');
+          return existsSync(node)
+            ? { name, file: node, args: [target] }
+            : { name, file: process.execPath, args: [target, ...(name === 'npm' ? outside : [])] };
+        }
         if (suffix === '.cmd' || suffix === '.bat') {
           const cli = entryAt(directory) ?? (name === 'pnpm' && join(directory, 'node_modules', 'corepack', 'dist', 'pnpm.js'));
           if (cli && existsSync(cli)) return { name, file: process.execPath, args: [cli] };
@@ -58,6 +69,7 @@ export function managerCommand(name, { env = process.env, fallback = true } = {}
       } catch { /* Another PATH entry may contain the command. */ }
     }
   }
+  if (bundled) return { name, file: process.execPath, args: [bundled, ...outside] };
   return undefined;
 }
 
