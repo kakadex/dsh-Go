@@ -6,19 +6,18 @@
  import z from "@deepseek-ai/schemastery";
  import { isAbsolute, posix, sep } from "node:path";
  import { HostUnavailableError, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError, defineTool } from "@deepseek-ai/dsh-tools";
-@@ -964,7 +965,7 @@
- 				...stopped !== void 0 ? { stopped } : {}
- 			};
- 		};
--		return defineTool({
-+		const definition = defineTool({
- 			name: "bash",
- 			description: bashDescription(),
- 			parameters: {
-@@ -1206,6 +1207,7 @@
+@@ -1210,13 +1211,14 @@
  			presentCall: presentBashCall,
  			presentResult: presentBashResult
  		});
+-		return {
++		const definition = {
+ 			...tool,
+ 			parameters: {
+ 				...tool.parameters,
+ 				required: ["description", "command"]
+ 			}
+ 		};
 +		return ctx.tools.dshGoCompanionResults?.bash(definition) ?? definition;
  	};
  	if (!backgroundEnabled) {
