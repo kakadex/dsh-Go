@@ -38,7 +38,7 @@ async function fixture(t, broker = { open: async () => { throw new Error('Unexpe
   const [{ Context, symbols }, { default: Registry }, { SubprocessRuntime }, ssh] = await Promise.all([
     load('cordis'), load('dsh-exec-host'), load('dsh-subprocess'), load('dsh-exec-host-ssh'),
   ]);
-  assert.equal(JSON.parse(await readFile(require.resolve('@deepseek-ai/dsh-exec-host-ssh/package.json'), 'utf8')).version, '0.3.0-rc.2');
+  assert.equal(JSON.parse(await readFile(require.resolve('@deepseek-ai/dsh-exec-host-ssh/package.json'), 'utf8')).version, '0.3.0-rc.5');
   const root = await mkdtemp(join(tmpdir(), 'app-exec-provider-'));
   const previousHome = process.env.DSH_HOME;
   process.env.DSH_HOME = join(root, 'dsh-state');

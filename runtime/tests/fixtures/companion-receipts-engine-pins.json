@@ -1,5 +1,5 @@
 {
-  "engine": "0.3.0-rc.2",
+  "engine": "0.3.0-rc.5",
   "scope": "Explicit model-free receipt fixture: 35 selected package entrypoints and a JSONL helper; not a complete platform bundle.",
   "sources": {
     "node_modules/@deepseek-ai/cordis/lib/index.js": "22507e8afba2c336732120c55ca7e41e9a1bba6fed727f7e01446a521b3ec243",
@@ -22,7 +22,7 @@
     "node_modules/@deepseek-ai/dsh-session-format-catalog/lib/index.js": "73283df5e15aeeeddfc6e88572ba82cb95cafabafab309f900163a45b7cf4229",
     "node_modules/@deepseek-ai/dsh-session-format-v3-to-v4/lib/index.js": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
     "node_modules/@deepseek-ai/dsh-session-format/lib/index.js": "6c7417ec2cd555e2781197d91c4566c88ffcf2728f362d7a2937859be57226ec",
-    "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs": "ec16ee9056f6f0cfedd548081a7a1b9c19a25c82eed296198fc2fb3a2a8f294e",
+    "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs": "b33df7904733f51e4ce85d57004f0a1c0de77e4b717f6bcbbba51568af2de7ab",
     "node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js": "d64c7d1e897829c37a31625966662644bd674614366b4251b08b300e43033e5d",
     "node_modules/@deepseek-ai/dsh-session-persistence/lib/index.js": "cc0b6d3a224133af611b428d5a49020e300f86c3b4ba28037aeb219029bde3eb",
     "node_modules/@deepseek-ai/dsh-session-projection/lib/index.js": "f9d4a5b2de61fd5767885c190a0a3405bd2b78747e5037cba8cb9fc2b931b3ad",
@@ -32,7 +32,7 @@
     "node_modules/@deepseek-ai/dsh-storage-json/lib/index.js": "671c05f4b551f2bd81236904c12dd3e622c63e5b900baaf660d1647f1a03c705",
     "node_modules/@deepseek-ai/dsh-storage/lib/index.js": "1289574c24ecfa5b134e2750d578c00ae59654de7d00133e117c4cc34095f3a3",
     "node_modules/@deepseek-ai/dsh-system-prompt/lib/index.js": "d2f07177bf08949a855ef6a215c6f0ea30101ea771a2833662d3a13053fa0b8e",
-    "node_modules/@deepseek-ai/dsh-tool-registry-native/lib/index.js": "59aae95cdc712e67579e51d3b034a045cea24de45ef5287e94731eef37d0f382",
+    "node_modules/@deepseek-ai/dsh-tool-registry-native/lib/index.js": "0053269e4b34d53a249060f9b7df364fb1d0eba9425e29c35a84141e1683ca2a",
     "node_modules/@deepseek-ai/dsh-tools/lib/index.js": "d14d4585497633637f0d88dc0599735a42c48f5fcb21b24c7d08acd76f29874c",
     "node_modules/@deepseek-ai/dsh-typert-registry/lib/index.js": "03371d2381c56785ef0885810dd427820cc11b66b436025095f83f8a76c631ed",
     "node_modules/@deepseek-ai/dsh-user-approval/lib/index.js": "84c3289303e51cd44d54623a3b2ae7e83dbecc1502f591fc198b03922c56471e",
