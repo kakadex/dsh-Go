@@ -46,7 +46,8 @@ class InputStoreTest(unittest.TestCase):
         current = store.inventory(REPO)
         historical = store.inventory(REPO, all_locks=True)
         self.assertEqual(len(current), 800)
-        self.assertEqual(len(historical), 1946)
+        # all_locks also inventories the retained rc.2 lock beside the current rc.5 lock.
+        self.assertEqual(len(historical), 2347)
         npm = [obj for obj in current if obj["algorithm"] == "sha512"]
         self.assertEqual(len(npm), 738)
         self.assertEqual(sum(len(obj["refs"]) for obj in npm), 739)
