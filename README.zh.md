@@ -110,7 +110,7 @@
 
 ## 还有这些功能
 
-- **本机或远程都能跑**：移动端内置 DSH `0.3.0-rc.2` 引擎，覆盖 Android（Ubuntu）、iOS（NodeMobile + 可选 Alpine Linux）和鸿蒙（Node + 可选 Linux）；Windows / macOS / Linux 桌面端自带 Node 22 与加密局域网网关，也随时可经 SSH 或 [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) 切到远程电脑。
+- **本机或远程都能跑**：移动端内置 DSH `0.3.0-rc.5` 引擎，覆盖 Android（Ubuntu）、iOS（NodeMobile + 可选 Alpine Linux）和鸿蒙（Node + 可选 Linux）；Windows / macOS / Linux 桌面端自带 Node 22 与加密局域网网关，也随时可经 SSH 或 [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) 切到远程电脑。
 - **原生聊天体验**：干活中途随时插话或排队，同一个会话在原生界面和官方网页版之间一键互切，支持流式交互卡片、HTML 小应用、语音输入和实时语音通话。
 - **插件、连接器和 MCP**：内置插件市场，支持飞书、企业微信、钉钉、Notion、Linear 等连接器，也提供自定义 MCP 服务器的原生配置（可从 Codex / Claude Code 导入）。
 - **手机操控**：按需开启本机辅助操作（Android 无障碍 / Shizuku、iOS CoreDevice / XCTest、鸿蒙系统操作），密码、支付等敏感界面默认拦截交还本人。

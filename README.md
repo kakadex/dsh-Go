@@ -110,7 +110,7 @@
 
 ## What else is inside
 
-- **Local or remote:** Bundles DSH `0.3.0-rc.2` locally on Android (Ubuntu), iOS (NodeMobile + optional Alpine Linux), and HarmonyOS (Node + optional Linux), plus Windows / macOS / Linux Desktop (bundled Node 22 and an encrypted LAN gateway). Switch to SSH or [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) anytime.
+- **Local or remote:** Bundles DSH `0.3.0-rc.5` locally on Android (Ubuntu), iOS (NodeMobile + optional Alpine Linux), and HarmonyOS (Node + optional Linux), plus Windows / macOS / Linux Desktop (bundled Node 22 and an encrypted LAN gateway). Switch to SSH or [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) anytime.
 - **Native chat:** Steer or queue messages mid-run, flip between the native UI and official Web UI on the same session, render interactive cards and HTML mini-apps, or use voice input and live voice calls.
 - **Plugins and MCP:** Built-in Plugin Market, connectors for Feishu, WeCom, DingTalk, Notion, and Linear, plus native MCP server management (with import from Codex and Claude Code).
 - **Phone control:** Optional on-device automation (Android Accessibility / Shizuku, iOS CoreDevice / XCTest, HarmonyOS system actions). Sensitive steps like passwords and payments stay blocked by default.

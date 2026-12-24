@@ -110,7 +110,7 @@
 
 ## Qué más incluye
 
-- **Local o remoto:** motor DSH `0.3.0-rc.2` integrado en Android (Ubuntu), iOS (NodeMobile + Alpine Linux opcional) y HarmonyOS (Node + Linux opcional), además de escritorio Windows / macOS / Linux con Node 22 integrado y pasarela LAN cifrada. Cambia a SSH o [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) cuando quieras.
+- **Local o remoto:** motor DSH `0.3.0-rc.5` integrado en Android (Ubuntu), iOS (NodeMobile + Alpine Linux opcional) y HarmonyOS (Node + Linux opcional), además de escritorio Windows / macOS / Linux con Node 22 integrado y pasarela LAN cifrada. Cambia a SSH o [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) cuando quieras.
 - **Chat nativo:** redirige o encola mensajes a mitad de una respuesta, alterna entre la interfaz nativa y la Web UI oficial en la misma sesión, abre tarjetas interactivas y miniapps HTML, o usa dictado y llamadas de voz.
 - **Plugins y MCP:** tienda de plugins integrada, conectores para Feishu, WeCom, DingTalk, Notion y Linear, y gestión nativa de servidores MCP (con importación desde Codex y Claude Code).
 - **Control del teléfono:** automatización opcional en el dispositivo (Accesibilidad / Shizuku en Android, CoreDevice / XCTest en iOS, acciones del sistema en HarmonyOS); contraseñas y pagos quedan protegidos por defecto.

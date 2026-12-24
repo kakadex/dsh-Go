@@ -110,7 +110,7 @@
 
 ## 그 밖의 기능
 
-- **로컬과 원격 모두 지원:** DSH `0.3.0-rc.2` 엔진을 Android(Ubuntu), iOS(NodeMobile + 선택 Alpine Linux), HarmonyOS(Node + 선택 Linux)에 담았고, Windows / macOS / Linux 데스크톱도 Node 22와 암호화 LAN 게이트웨이를 내장합니다. SSH나 [DSHarness Remote](https://github.com/liguobao/ds-harness-remote)로 언제든 전환됩니다.
+- **로컬과 원격 모두 지원:** DSH `0.3.0-rc.5` 엔진을 Android(Ubuntu), iOS(NodeMobile + 선택 Alpine Linux), HarmonyOS(Node + 선택 Linux)에 담았고, Windows / macOS / Linux 데스크톱도 Node 22와 암호화 LAN 게이트웨이를 내장합니다. SSH나 [DSHarness Remote](https://github.com/liguobao/ds-harness-remote)로 언제든 전환됩니다.
 - **네이티브 채팅:** 실행 중 끼어들기·대기열 전송, 같은 세션에서 네이티브 UI와 공식 Web UI 전환, 인터랙티브 카드와 HTML 미니앱, 음성 입력과 실시간 음성 통화를 지원합니다.
 - **플러그인과 MCP:** 앱 내 플러그인 마켓, Feishu·WeCom·DingTalk·Notion·Linear 커넥터, 커스텀 MCP 서버 네이티브 관리(Codex / Claude Code 가져오기 지원).
 - **기기 제어:** 필요할 때만 기기 자동화를 켤 수 있습니다(Android 접근성 / Shizuku, iOS CoreDevice / XCTest, HarmonyOS 시스템 동작). 비밀번호나 결제 화면은 기본으로 차단됩니다.

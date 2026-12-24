@@ -33,7 +33,7 @@
 - Linux 桌面端（x64）：Ubuntu/Debian 上安装 `clang`、`cmake`、`ninja-build`、`pkg-config`、`libgtk-3-dev`、`liblzma-dev`、`libayatana-appindicator3-dev`、`libsecret-1-dev`、`libpulse-dev`、`patchelf`、`squashfs-tools`、`desktop-file-utils`（其余发行版装对应开发包）。打包脚本会自动下载并校验 Node.js `22.24.0`（`linux-x64`）与静态 AppImage Runtime 的 SHA-256。
 - macOS 桌面端：装了完整 Xcode 的 Mac（macOS 13 及以上）。打包脚本会自动下载并校验 Node.js `22.24.0`（`darwin-arm64`、`darwin-x64`）的 SHA-256。
 
-内置运行时使用 DSH `0.3.0-rc.2`，Android 的 Node.js 为 `24.22.3`。运行时构建和 CI 按 `runtime/build-runtime.sh` 的 `DSH_VERSION` 选择 lock；`runtime/locks/dsh-0.2.1-rc.4/` 和 `runtime/locks/dsh-0.2.2-rc.1/` 保留作旧主机兼容测试基线。
+内置运行时使用 DSH `0.3.0-rc.5`，Android 的 Node.js 为 `24.22.3`。运行时构建和 CI 按 `runtime/build-runtime.sh` 的 `DSH_VERSION` 选择 lock；`runtime/locks/dsh-0.2.1-rc.4/` 和 `runtime/locks/dsh-0.2.2-rc.1/` 保留作旧主机兼容测试基线。
 
 ## 修改范围
 

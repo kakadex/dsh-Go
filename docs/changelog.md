@@ -6,7 +6,11 @@
 
 ### 中文
 
-这是隐私收紧分支合并上游 `2.3.3` 的版本：包含 `2.3.3` 的全部新功能与修复（Android Skydive 实验室与后台屏、macOS 与 Linux x64 桌面端、蜂巢与伙伴小屋升级、媒体渠道扩展等，详见 `2.3.3`），并保留本分支的隐私默认设置与安全收紧。
+这是隐私收紧分支合并上游 `2.3.3`、并将内置引擎升级至 DSH `0.3.0-rc.5` 的版本：包含 `2.3.3` 的全部新功能与修复（Android Skydive 实验室与后台屏、macOS 与 Linux x64 桌面端、蜂巢与伙伴小屋升级、媒体渠道扩展等，详见 `2.3.3`），并保留本分支的隐私默认设置与安全收紧。
+
+#### 引擎
+
+- **内置引擎升级至 DSH `0.3.0-rc.5`**：Android 运行时升至 `r18`（Node.js `24.22.3`），同步官方插件插槽目录至 152 项（新增 `app-cast.overlay`，App 不为其提供原生座位）；模型调用、工具链与插件加载完成 rc.5 适配，并在 DSH Run 测试版真机回归通过后合入 GO 版。
 
 #### 隐私与安全
 
@@ -16,7 +20,11 @@
 
 ### English
 
-This privacy-hardened fork release merges upstream `2.3.3`: it includes all `2.3.3` features and fixes (Android Skydive Lab and background screen, macOS and Linux x64 desktop apps, Hive and Companion Room upgrades, expanded media channels and more; see `2.3.3`), while keeping this branch's privacy-first defaults and security hardening.
+This privacy-hardened fork release merges upstream `2.3.3` and upgrades the bundled engine to DSH `0.3.0-rc.5`: it includes all `2.3.3` features and fixes (Android Skydive Lab and background screen, macOS and Linux x64 desktop apps, Hive and Companion Room upgrades, expanded media channels and more; see `2.3.3`), while keeping this branch's privacy-first defaults and security hardening.
+
+#### Engine
+
+- **Bundled engine upgraded to DSH `0.3.0-rc.5`:** Android runtime moves to `r18` (Node.js `24.22.3`) and the official plugin slot catalog is refreshed to 152 slots (new `app-cast.overlay`, with no native seat in the app); model calls, tools and plugin loading were adapted for rc.5 and validated on a real device in the DSH Run test build before landing in DSH Go.
 
 #### Privacy and security
 

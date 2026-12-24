@@ -110,7 +110,7 @@
 
 ## Что ещё внутри
 
-- **Локально или удалённо:** движок DSH `0.3.0-rc.2` встроен для Android (Ubuntu), iOS (NodeMobile + опционально Alpine Linux) и HarmonyOS (Node + опционально Linux), а версии для Windows / macOS / Linux Desktop включают Node 22 и шифрованный LAN-шлюз. Переключайтесь на SSH или [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) в любой момент.
+- **Локально или удалённо:** движок DSH `0.3.0-rc.5` встроен для Android (Ubuntu), iOS (NodeMobile + опционально Alpine Linux) и HarmonyOS (Node + опционально Linux), а версии для Windows / macOS / Linux Desktop включают Node 22 и шифрованный LAN-шлюз. Переключайтесь на SSH или [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) в любой момент.
 - **Нативный чат:** можно вмешиваться и ставить сообщения в очередь прямо во время генерации, переключаться между нативным интерфейсом и официальным Web UI в той же сессии, открывать интерактивные карточки, HTML-мини-приложения, голосовой ввод и звонки.
 - **Плагины и MCP:** встроенный магазин плагинов, коннекторы для Feishu, WeCom, DingTalk, Notion и Linear, а также нативное управление MCP-серверами (с импортом из Codex и Claude Code).
 - **Управление телефоном:** опциональная автоматизация на устройстве (Android Accessibility / Shizuku, iOS CoreDevice / XCTest, системные действия HarmonyOS); экраны паролей и оплаты по умолчанию защищены.

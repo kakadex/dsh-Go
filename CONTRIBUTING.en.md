@@ -33,7 +33,7 @@ Follow [README.md](README.md) to prepare the toolchain and runtime. Ordinary app
 - Linux desktop (x64): on Ubuntu/Debian, install `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`, `liblzma-dev`, `libayatana-appindicator3-dev`, `libsecret-1-dev`, `libpulse-dev`, `patchelf`, `squashfs-tools`, and `desktop-file-utils` (or distro equivalents). Packaging automatically downloads and SHA-256-verifies Node.js `22.24.0` (`linux-x64`) and the static AppImage runtime.
 - macOS desktop: a Mac (macOS 13 or newer) with a full Xcode. Packaging automatically downloads and SHA-256-verifies Node.js `22.24.0` (`darwin-arm64`, `darwin-x64`).
 
-The bundled runtime uses DSH `0.3.0-rc.2`, with Node.js `24.22.3` on Android. Runtime builds and CI select the lock from `DSH_VERSION` in `runtime/build-runtime.sh`; `runtime/locks/dsh-0.2.1-rc.4/` and `runtime/locks/dsh-0.2.2-rc.1/` remain as baselines for compatibility tests against older hosts.
+The bundled runtime uses DSH `0.3.0-rc.5`, with Node.js `24.22.3` on Android. Runtime builds and CI select the lock from `DSH_VERSION` in `runtime/build-runtime.sh`; `runtime/locks/dsh-0.2.1-rc.4/` and `runtime/locks/dsh-0.2.2-rc.1/` remain as baselines for compatibility tests against older hosts.
 
 ## Keep changes focused
 
